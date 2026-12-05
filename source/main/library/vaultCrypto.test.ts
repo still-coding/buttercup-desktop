@@ -59,3 +59,14 @@ test("legacy CBC payloads (old clients' default) still decrypt", async () => {
     expect(payloadParams(legacy).method).toBe("cbc");
     expect(await createAdapter().decrypt(legacy, PASSWORD)).toBe("hello");
 });
+
+test("vaults with a truncated GCM tag are rejected (forked iocane >= 5.3.0)", async () => {
+    const vault = makeVault();
+    const ds = new TextDatasource(Credentials.fromPassword(PASSWORD));
+    const encrypted = await ds.save(vault.format.getHistory(), Credentials.fromPassword(PASSWORD));
+    const parts = encrypted.split("$");
+    parts[3] = parts[3].slice(0, 8); // 4-byte tag
+    const ds2 = new TextDatasource(Credentials.fromPassword(PASSWORD));
+    ds2.setContent(parts.join("$"));
+    await expect(ds2.load(Credentials.fromPassword(PASSWORD))).rejects.toThrow();
+}, 30000);
