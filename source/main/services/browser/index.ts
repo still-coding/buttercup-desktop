@@ -14,7 +14,7 @@ export async function start(): Promise<void> {
     logInfo(`Starting browser API (${Object.keys(apiClients).length} keys registered)`);
     __app = buildApplication();
     return new Promise<void>((resolve) => {
-        __server = __app.listen(BROWSER_API_HOST_PORT, resolve);
+        __server = __app.listen(BROWSER_API_HOST_PORT, "127.0.0.1", resolve);
     });
 }
 

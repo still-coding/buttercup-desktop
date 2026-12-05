@@ -1,5 +1,5 @@
 import path from "path";
-import { BrowserWindow, BrowserWindowConstructorOptions, shell } from "electron";
+import { BrowserWindow, BrowserWindowConstructorOptions } from "electron";
 import { enable as enableWebContents } from "@electron/remote/main";
 import { VaultSourceID } from "buttercup";
 import debounce from "debounce";
@@ -8,6 +8,7 @@ import { getIconPath } from "../library/tray";
 import { lockAllSources } from "./buttercup";
 import { setLastSourceID } from "./lastVault";
 import { logErr, logInfo } from "../library/log";
+import { openExternalSafely } from "../library/external";
 import { Preferences } from "../types";
 import { getRootProjectPath } from "../library/paths";
 import { sleep } from "../../shared/library/promise";
@@ -73,7 +74,7 @@ async function createVaultWindow() {
     );
     win.webContents.setWindowOpenHandler((details) => {
         logInfo(`Request to open external URL: ${details.url}`);
-        shell.openExternal(details.url);
+        openExternalSafely(details.url);
         return { action: "deny" };
     });
     const loadedPromise = new Promise<void>((resolve, reject) => {

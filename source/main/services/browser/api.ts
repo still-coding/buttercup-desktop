@@ -10,12 +10,19 @@ import { handleError } from "./error";
 import { requireClient, requireKeyAuth } from "./middleware";
 import { saveExistingEntry, saveNewEntry } from "./controllers/save";
 
+const EXTENSION_ORIGIN = /^(chrome|moz|safari-web|ms-browser)-extension:\/\/[a-zA-Z0-9.-]+\/?$/;
+
 export function buildApplication(): express.Application {
     const app = express();
     app.disable("x-powered-by");
     app.use(express.text());
     app.use(express.json());
-    app.use(cors());
+    app.use(
+        cors({
+            // Only browser extensions may call the API - never web pages
+            origin: (origin, cb) => cb(null, !origin || EXTENSION_ORIGIN.test(origin))
+        })
+    );
     app.use((req: Request, res: Response, next: NextFunction) => {
         res.set("Server", `ButtercupDesktop/${VERSION}`);
         next();

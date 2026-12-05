@@ -21,6 +21,7 @@ import {
 } from "buttercup";
 import { exportVaultToCSV } from "@buttercup/exporter";
 import { describeSource } from "../library/sources";
+import { mapVaultCryptoEnv } from "../library/vaultCrypto";
 import { clearFacadeCache } from "./facades";
 import { notifyWindowsOfSourceUpdate } from "./windows";
 import { getVaultCacheStorage, getVaultStorage } from "./storage";
@@ -241,7 +242,7 @@ export function getVaultFormat(sourceID: VaultSourceID): VaultFormatID {
 
 function getVaultManager(): VaultManager {
     if (!__vaultManager) {
-        init();
+        init(mapVaultCryptoEnv);
         __vaultManager = new VaultManager({
             cacheStorage: getVaultCacheStorage(),
             sourceStorage: getVaultStorage()

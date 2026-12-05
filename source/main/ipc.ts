@@ -1,5 +1,5 @@
 import { EntryID, VaultFacade, VaultFormatID, VaultSourceID, VaultSourceStatus } from "buttercup";
-import { BrowserWindow, clipboard, ipcMain, shell } from "electron";
+import { BrowserWindow, clipboard, ipcMain } from "electron";
 import { Layerr } from "layerr";
 import {
     addVaultFromPayload,
@@ -54,6 +54,7 @@ import { restartAutoClearClipboardTimer } from "./services/autoClearClipboard";
 import { startAutoVaultLockTimer } from "./services/autoLock";
 import { log as logRaw, logInfo, logErr } from "./library/log";
 import { isPortable } from "./library/portability";
+import { openExternalSafely } from "./library/external";
 import { convertVaultFormat } from "./services/format";
 import { clearCode } from "./services/browser/interaction";
 import {
@@ -283,7 +284,7 @@ ipcMain.handle("mute-current-update", muteUpdate);
 
 ipcMain.handle("open-link", (_, link: string) => {
     logInfo(`Opening external link: ${link}`);
-    shell.openExternal(link);
+    openExternalSafely(link);
 });
 
 ipcMain.handle(
