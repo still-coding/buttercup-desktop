@@ -30,6 +30,8 @@ export interface Config {
             publicKey: string;
         }
     >;
+    /** safeStorage-encrypted (base64) master passwords for biometric unlock, by source ID */
+    biometricPasswords: Record<string, string>;
     browserPrivateKey: string | null;
     browserPublicKey: string | null;
     fileHostKey: null | string;

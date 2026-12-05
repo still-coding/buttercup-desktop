@@ -23,8 +23,8 @@ if (!lock) {
 //   }
 // });
 
-app.on("window-all-closed", (event: Event) => {
-    event.preventDefault();
+app.on("window-all-closed", () => {
+    // Subscribing prevents the default quit behaviour
 });
 
 app.on("activate", () => {

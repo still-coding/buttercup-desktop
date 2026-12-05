@@ -1,8 +1,8 @@
-import { systemPreferences } from "electron";
+import { safeStorage, systemPreferences } from "electron";
 import { VaultSourceID } from "buttercup";
 import { Layerr } from "layerr";
-import keytar from "keytar";
 import { getSourceDescription, testSourceMasterPassword } from "./buttercup";
+import { getConfigValue, setConfigValue } from "./config";
 import { APP_ID } from "../../shared/symbols";
 import { updateAppMenu } from "../actions/appMenu";
 import { logInfo, logWarn } from "../library/log";
@@ -10,8 +10,8 @@ import { t } from "../../shared/i18n/trans";
 import { isOSX } from "../../shared/library/platform";
 
 export async function disableSourceBiometricUnlock(sourceID: VaultSourceID): Promise<void> {
-    logInfo(`Removing keychain source password (${sourceID}) for app: ${APP_ID}`);
-    const deleted = await keytar.deletePassword(APP_ID, sourceID);
+    logInfo(`Removing stored source password (${sourceID}) for app: ${APP_ID}`);
+    const deleted = await deletePassword(sourceID);
     if (!deleted) {
         logWarn(
             `System reported that it did not successfully delete biometric registration for source: ${sourceID}`
@@ -43,7 +43,7 @@ export async function getSourcePasswordViaBiometrics(sourceID: VaultSourceID): P
     const { name } = getSourceDescription(sourceID);
     try {
         await systemPreferences.promptTouchID(t("biometrics.prompt.unlock-vault", { name }));
-        return keytar.getPassword(APP_ID, sourceID);
+        return getPassword(sourceID);
     } catch (err) {
         if (/Canceled by user/i.test(err.message)) {
             logInfo(`Touch unlock cancelled by user for source: ${sourceID}`);
@@ -64,10 +64,10 @@ export async function getSourcePasswordViaBiometrics(sourceID: VaultSourceID): P
 
 export async function sourceEnabledForBiometricUnlock(sourceID: VaultSourceID): Promise<boolean> {
     try {
-        const password = await keytar.getPassword(APP_ID, sourceID);
-        return !!password;
+        const passwords = await getConfigValue("biometricPasswords");
+        return !!passwords?.[sourceID];
     } catch (e) {
-        logWarn("keytar.getPassword failed", e);
+        logWarn("Reading biometric registration failed", e);
     }
     return false;
 }
@@ -93,6 +93,41 @@ async function storePassword(sourceID: VaultSourceID, password: string): Promise
             `Storing biometric details failed for source: ${sourceID}`
         );
     }
-    logInfo(`Setting keychain source password (${sourceID}) for app: ${APP_ID}`);
-    await keytar.setPassword(APP_ID, sourceID, password);
+    logInfo(`Storing encrypted source password (${sourceID}) for app: ${APP_ID}`);
+    await setPassword(sourceID, password);
+}
+
+// Passwords are encrypted with Electron safeStorage (OS keychain-backed key:
+// macOS Keychain / Windows DPAPI / libsecret or kwallet) and only the
+// ciphertext is persisted in the app config.
+
+async function deletePassword(sourceID: VaultSourceID): Promise<boolean> {
+    const passwords = { ...((await getConfigValue("biometricPasswords")) ?? {}) };
+    if (!passwords[sourceID]) return false;
+    delete passwords[sourceID];
+    await setConfigValue("biometricPasswords", passwords);
+    return true;
+}
+
+async function getPassword(sourceID: VaultSourceID): Promise<string | null> {
+    const passwords = (await getConfigValue("biometricPasswords")) ?? {};
+    const encrypted = passwords[sourceID];
+    if (!encrypted) return null;
+    return safeStorage.decryptString(Buffer.from(encrypted, "base64"));
+}
+
+async function setPassword(sourceID: VaultSourceID, password: string): Promise<void> {
+    if (!safeStorage.isEncryptionAvailable()) {
+        throw new Layerr(
+            {
+                info: {
+                    i18n: "error.biometric-store-failed"
+                }
+            },
+            "Secure storage encryption is not available on this system"
+        );
+    }
+    const passwords = { ...((await getConfigValue("biometricPasswords")) ?? {}) };
+    passwords[sourceID] = safeStorage.encryptString(password).toString("base64");
+    await setConfigValue("biometricPasswords", passwords);
 }

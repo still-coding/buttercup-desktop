@@ -17,9 +17,6 @@ export function processLaunchConfiguration() {
     if (isOSX() && app.getLoginItemSettings().wasOpenedAtLogin) {
         __autostarted = true;
     }
-    if (isOSX() && app.getLoginItemSettings().wasOpenedAsHidden) {
-        __showMainWindow = false;
-    }
     if (cl.hasSwitch("autostart")) {
         __autostarted = true;
     }

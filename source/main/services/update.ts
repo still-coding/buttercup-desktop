@@ -1,7 +1,6 @@
 import path from "path";
 import { app } from "electron";
 import { UpdateInfo, autoUpdater } from "electron-updater";
-import isDev from "electron-is-dev";
 import debounce from "debounce-promise";
 import ms from "ms";
 import { clearDelayedInterval, setDelayedInterval } from "delayable-setinterval";
@@ -94,7 +93,7 @@ async function checkForUpdateInternal() {
         owner: "buttercup",
         repo: "buttercup-desktop"
     });
-    if (isDev) {
+    if (!app.isPackaged) {
         const hasDevConfig = await hasDevUpdate();
         if (!hasDevConfig) {
             logInfo("Updates: Will not check for updates: In dev mode with no dev-app-update.yml");

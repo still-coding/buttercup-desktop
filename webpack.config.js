@@ -20,10 +20,8 @@ module.exports = [
             "delayable-setinterval",
             "electron",
             "electron-builder",
-            "electron-is-dev",
             "electron-updater",
             "express",
-            "keytar",
             "os-locale",
             "stacktracey",
             "zod"

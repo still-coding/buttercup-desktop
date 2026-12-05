@@ -8,6 +8,7 @@ import { PREFERENCES_DEFAULT, VAULT_SETTINGS_DEFAULT } from "../../shared/symbol
 import { Config, VaultSettingsLocal } from "../types";
 
 const DEFAULT_CONFIG: Config = {
+    biometricPasswords: {},
     browserClients: {},
     browserPrivateKey: null,
     browserPublicKey: null,
