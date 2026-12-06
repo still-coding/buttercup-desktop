@@ -2,6 +2,8 @@ name: Release
 on:
     push:
         tags: ["v*"]
+        # Test builds (no release) from release-setup branches
+        branches: ["pq/release-*"]
     # Manual run: builds the installers as artifacts, no release
     workflow_dispatch:
 
