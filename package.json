@@ -221,7 +221,7 @@
       "<rootDir>/source/**/*.test.ts"
     ],
     "transform": {
-      "node_modules/.+\\.m?js$": [
+      "node_modules[\\\\/].+\\.m?js$": [
         "babel-jest",
         {
           "presets": [
