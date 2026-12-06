@@ -240,7 +240,7 @@ export function getVaultFormat(sourceID: VaultSourceID): VaultFormatID {
     return source.vault.format.getFormat().getFormatID();
 }
 
-function getVaultManager(): VaultManager {
+export function getVaultManager(): VaultManager {
     if (!__vaultManager) {
         init(mapVaultCryptoEnv);
         __vaultManager = new VaultManager({
