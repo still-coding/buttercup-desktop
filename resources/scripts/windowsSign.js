@@ -10,7 +10,9 @@ exports.default = async (configuration) => {
 
     if (!WIN_YUBIKEY_PIN) {
         // Fork builds (CI) have no code signing certificate: ship unsigned
-        console.log(` ${chalk.yellow("·")} not signing ${basename(configuration.path)} (no WIN_YUBIKEY_PIN)`);
+        console.log(
+            ` ${chalk.yellow("·")} not signing ${basename(configuration.path)} (no WIN_YUBIKEY_PIN)`
+        );
         return;
     }
 
