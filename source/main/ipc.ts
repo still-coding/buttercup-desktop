@@ -56,6 +56,7 @@ import { log as logRaw, logInfo, logErr } from "./library/log";
 import { isPortable } from "./library/portability";
 import { openExternalSafely } from "./library/external";
 import { convertVaultFormat } from "./services/format";
+import { FormatCProfile, upgradeVaultToFormatC } from "./services/formatC";
 import { clearCode } from "./services/browser/interaction";
 import {
     AppEnvironmentFlags,
@@ -213,6 +214,14 @@ ipcMain.handle(
     async (_, sourceID: VaultSourceID, format: VaultFormatID) => {
         const converted = await convertVaultFormat(sourceID, format);
         return converted;
+    }
+);
+
+ipcMain.handle(
+    "upgrade-vault-format-c",
+    async (_, sourceID: VaultSourceID, password: string, profile: FormatCProfile) => {
+        if (typeof password !== "string" || !password) throw new Error("Password required");
+        return upgradeVaultToFormatC(sourceID, password, profile);
     }
 );
 

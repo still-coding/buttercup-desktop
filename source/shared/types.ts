@@ -35,6 +35,8 @@ export interface Config {
     browserPrivateKey: string | null;
     browserPublicKey: string | null;
     fileHostKey: null | string;
+    /** Format-C (iocane/3) vaults seen, by file ID: highest save counter + last KDF (rollback detection) */
+    formatCRecords: Record<string, { seq: number; kdf: { m: number; t: number; p: number } }>;
     isMaximised: boolean;
     preferences: Preferences;
     selectedSource: null | string;

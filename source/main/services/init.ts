@@ -1,5 +1,6 @@
 import { session } from "electron";
 import { attachVaultManagerWatchers, loadVaultsFromDisk, onSourcesUpdated } from "./buttercup";
+import { initialiseFormatC, installFastArgon2 } from "./formatC";
 import { initialise as initialiseLogging } from "./log";
 import { logInfo } from "../library/log";
 import { applyCurrentTheme } from "./theme";
@@ -38,6 +39,8 @@ export async function initialise() {
     logInfo(`Starting with language: ${language}`);
     await initialiseI18n(language);
     await generateBrowserKeys();
+    initialiseFormatC();
+    await installFastArgon2();
     attachVaultManagerWatchers();
     await loadVaultsFromDisk();
     session.defaultSession.webRequest.onBeforeSendHeaders((details, callback) => {

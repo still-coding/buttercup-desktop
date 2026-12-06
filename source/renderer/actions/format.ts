@@ -1,7 +1,7 @@
 import { ipcRenderer } from "electron";
 import { VaultFormatID, VaultSourceID } from "buttercup";
 import { setBusy } from "../state/app";
-import { showError, showWarning } from "../services/notifications";
+import { showError, showSuccess, showWarning } from "../services/notifications";
 import { t } from "../../shared/i18n/trans";
 import { logErr, logInfo, logWarn } from "../library/log";
 
@@ -29,4 +29,36 @@ export async function convertVaultToFormat(
         setBusy(false);
     }
     logInfo(`Converted vault format: ${sourceID} (${format})`);
+}
+
+export async function upgradeVaultToFormatC(
+    sourceID: VaultSourceID,
+    password: string,
+    profile: "standard" | "mobile"
+): Promise<boolean> {
+    setBusy(true);
+    try {
+        const { backupPath } = await ipcRenderer.invoke(
+            "upgrade-vault-format-c",
+            sourceID,
+            password,
+            profile
+        );
+        logInfo(`Upgraded vault to format C: ${sourceID} (${profile}), backup: ${backupPath}`);
+        showSuccess(t("format-c.upgrade-success", { backup: backupPath }));
+        return true;
+    } catch (err) {
+        // ipcRenderer prefixes remote errors: keep only our message
+        const message = String(err?.message ?? "").replace(
+            /^Error invoking remote method '[^']+': (Error: )?/,
+            ""
+        );
+        showError(
+            `${t("notification.error.vault-format-upgrade-failed")}: ${message || t("notification.error.unknown-error")}`
+        );
+        logErr("Failed upgrading vault to format C:", err);
+        return false;
+    } finally {
+        setBusy(false);
+    }
 }

@@ -28,7 +28,8 @@ import { getVaultSettings, saveVaultSettings } from "../services/vaultSettings";
 import { logErr, logInfo } from "../library/log";
 import { VaultSettingsLocal } from "../types";
 import { showError, showSuccess } from "../services/notifications";
-import { convertVaultToFormat } from "../actions/format";
+import { convertVaultToFormat, upgradeVaultToFormatC } from "../actions/format";
+import { FormatCProfile, FormatCUpgradeDialog } from "./FormatCUpgradeDialog";
 
 const PAGE_BACKUP = "backup";
 const PAGE_FORMAT = "format";
@@ -112,6 +113,7 @@ export function VaultSettingsDialog() {
     ] = useSourceDetails(showSettingsState.get());
     const { id: sourceID, name: vaultName, format: vaultFormat, state = VaultSourceStatus.Locked } = sourceDetails || {};
     const [promptFormatB, setPromptFormatB] = useState<boolean>(false);
+    const [promptFormatC, setPromptFormatC] = useState<boolean>(false);
     const setSettings = useCallback((settings: VaultSettingsLocal) => {
         _setSettings(settings);
         setDirty(true);
@@ -141,6 +143,11 @@ export function VaultSettingsDialog() {
             updateSourceDescription();
         });
     }, [sourceID, updateSourceDescription]);
+    const changeFormatToC = useCallback(async (password: string, profile: FormatCProfile) => {
+        const ok = await upgradeVaultToFormatC(sourceID, password, profile);
+        updateSourceDescription();
+        return ok;
+    }, [sourceID, updateSourceDescription]);
     useEffect(() => {
         if (!sourceID) return;
         getVaultSettings(sourceID)
@@ -169,7 +176,11 @@ export function VaultSettingsDialog() {
                         </FormatContainer>
                         <FormatDescriptionContainer>
                             <FormatDescriptionText>
-                                {vaultFormat === VaultFormatID.A ? t("vault-settings.format.a-description") : t("vault-settings.format.b-description")}
+                                {vaultFormat === VaultFormatID.A
+                                    ? t("vault-settings.format.a-description")
+                                    : vaultFormat === VaultFormatID.C
+                                    ? t("vault-settings.format.c-description")
+                                    : t("vault-settings.format.b-description")}
                             </FormatDescriptionText>
                             {vaultFormat === VaultFormatID.A && (
                                 <>
@@ -179,6 +190,17 @@ export function VaultSettingsDialog() {
                                         icon="circle-arrow-up"
                                         intent={Intent.DANGER}
                                         onClick={() => setPromptFormatB(true)}
+                                    />
+                                </>
+                            )}
+                            {vaultFormat === VaultFormatID.B && (
+                                <>
+                                    <FormatDescriptionText dangerouslySetInnerHTML={{ __html: t("vault-settings.format.b-upgrade-c") }} />
+                                    <Button
+                                        text={t("vault-settings.format.upgrade-c-button")}
+                                        icon="shield"
+                                        intent={Intent.WARNING}
+                                        onClick={() => setPromptFormatC(true)}
                                     />
                                 </>
                             )}
@@ -337,6 +359,11 @@ export function VaultSettingsDialog() {
             >
                 <p>Changing format cannot be reversed: Ensure that you have a backup in place before performing this action.</p>
             </ConfirmDialog>
+            <FormatCUpgradeDialog
+                open={promptFormatC}
+                onClose={() => setPromptFormatC(false)}
+                onUpgrade={changeFormatToC}
+            />
         </Fragment>
     );
 }

@@ -13,6 +13,7 @@ const DEFAULT_CONFIG: Config = {
     browserPrivateKey: null,
     browserPublicKey: null,
     fileHostKey: null,
+    formatCRecords: {},
     isMaximised: false,
     preferences: naiveClone(PREFERENCES_DEFAULT),
     selectedSource: null,
