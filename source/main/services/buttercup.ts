@@ -66,7 +66,17 @@ export async function addVault(
     const source = new VaultSource(name, type, credsSecure);
     await vaultManager.interruptAutoUpdate(async () => {
         await vaultManager.addSource(source);
-        await source.unlock(passCredentials, { initialiseRemote: createNew });
+        try {
+            await source.unlock(passCredentials, { initialiseRemote: createNew });
+        } catch (err) {
+            // Don't keep a vault whose first unlock failed: its stored connection
+            // details are encrypted with the (possibly mistyped) password, so it
+            // could never be unlocked with the right one
+            await vaultManager.removeSource(source.id).catch((removeErr) => {
+                logErr(`Failed removing vault after failed add: ${source.id}`, removeErr);
+            });
+            throw err;
+        }
         await vaultManager.dehydrateSource(source);
     });
     return source.id;
