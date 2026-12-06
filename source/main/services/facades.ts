@@ -1,19 +1,26 @@
-import { VaultFacade, VaultSourceID } from "buttercup";
-import { getVaultFacadeBySource } from "./buttercup";
+import { Vault, VaultFacade, VaultSourceID } from "buttercup";
+import { getVaultFacadeBySource, getVaultManager } from "./buttercup";
 
-const __cachedFacades: Record<VaultSourceID, VaultFacade> = {};
-
-export function cacheFacade(sourceID: VaultSourceID, vaultFacade: VaultFacade): void {
-    __cachedFacades[sourceID] = vaultFacade;
+interface CachedFacade {
+    facade: VaultFacade;
+    // The vault the facade was built from: unlocking loads a new vault
+    // instance, so a facade from before a lock/unlock is never served
+    vault: Vault;
 }
+
+const __cachedFacades: Record<VaultSourceID, CachedFacade> = {};
 
 export function clearFacadeCache(sourceID: VaultSourceID): void {
     delete __cachedFacades[sourceID];
 }
 
 export function getVaultFacade(sourceID: VaultSourceID): VaultFacade {
-    if (!__cachedFacades[sourceID]) {
-        cacheFacade(sourceID, getVaultFacadeBySource(sourceID));
+    const vault = getVaultManager().getSourceForID(sourceID)?.vault ?? null;
+    const cached = __cachedFacades[sourceID];
+    if (cached && vault && cached.vault === vault) {
+        return cached.facade;
     }
-    return __cachedFacades[sourceID];
+    const facade = getVaultFacadeBySource(sourceID);
+    __cachedFacades[sourceID] = { facade, vault };
+    return facade;
 }
