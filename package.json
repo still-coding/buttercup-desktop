@@ -1,6 +1,6 @@
 {
   "name": "Buttercup",
-  "version": "2.28.1",
+  "version": "2.29.0",
   "description": "Buttercup Password Manager",
   "main": "build/main/index.js",
   "scripts": {
@@ -59,12 +59,11 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "buttercup",
+        "owner": "still-coding",
         "repo": "buttercup-desktop"
       }
     ],
     "afterPack": "./resources/scripts/afterPack.js",
-    "afterAllArtifactBuild": "./resources/scripts/afterAllArtifactBuild.js",
     "appId": "pw.buttercup.desktop",
     "asar": true,
     "productName": "Buttercup",
@@ -101,10 +100,12 @@
         "%u"
       ],
       "desktop": {
-        "Name": "Buttercup Password Manager",
-        "Type": "Application",
-        "Comment": "A free and open-source password management application",
-        "Terminal": "false"
+        "entry": {
+          "Name": "Buttercup Password Manager",
+          "Type": "Application",
+          "Comment": "A free and open-source password management application",
+          "Terminal": "false"
+        }
       }
     },
     "mac": {
@@ -115,9 +116,7 @@
       "gatekeeperAssess": false,
       "hardenedRuntime": true,
       "icon": "./resources/build/icon.icns",
-      "notarize": {
-        "teamId": "9D8F4J769D"
-      },
+      "notarize": false,
       "target": [
         {
           "target": "dmg",
@@ -188,11 +187,13 @@
           ]
         }
       ],
-      "sign": "./resources/scripts/windowsSign.js",
-      "publisherName": [
-        "MadDev Oy",
-        "Vault Garden Oy"
-      ]
+      "signtoolOptions": {
+        "sign": "./resources/scripts/windowsSign.js",
+        "publisherName": [
+          "MadDev Oy",
+          "Vault Garden Oy"
+        ]
+      }
     },
     "nsis": {
       "artifactName": "${productName}-${os}-x64-${version}-installer.${ext}",

@@ -73,8 +73,17 @@ function attachEventListeners(updater = autoUpdater) {
     });
 }
 
+// The fork has no signed update channel yet: never fetch or install updates
+// automatically. New versions are installed by hand from the fork's GitHub
+// releases. Re-enable once release manifests are signed (plan phase 6).
+const FORK_UPDATES_ENABLED = false;
+
 async function checkForUpdateInternal() {
     if (__updatesDisabled) return;
+    if (!FORK_UPDATES_ENABLED) {
+        logInfo("Updates: Automatic updates are off in this build; install new versions manually");
+        return;
+    }
     if (!__eventListenersAttached) {
         __eventListenersAttached = true;
         attachEventListeners();
@@ -90,7 +99,7 @@ async function checkForUpdateInternal() {
     autoUpdater.autoDownload = false;
     autoUpdater.setFeedURL({
         provider: "github",
-        owner: "buttercup",
+        owner: "still-coding",
         repo: "buttercup-desktop"
     });
     if (!app.isPackaged) {
