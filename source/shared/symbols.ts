@@ -60,3 +60,6 @@ export const VAULT_SETTINGS_DEFAULT: VaultSettingsLocal = {
     biometricLastManualUnlock: +Infinity,
     biometricUnlockCount: 0
 };
+
+/** Days a vault's weaker-format backups are kept after it moved to format C */
+export const FORMAT_C_WEAK_BACKUP_DAYS = 7;

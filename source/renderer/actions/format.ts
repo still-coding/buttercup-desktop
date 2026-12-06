@@ -3,6 +3,7 @@ import { VaultFormatID, VaultSourceID } from "buttercup";
 import { setBusy } from "../state/app";
 import { showError, showSuccess, showWarning } from "../services/notifications";
 import { t } from "../../shared/i18n/trans";
+import { FORMAT_C_WEAK_BACKUP_DAYS } from "../../shared/symbols";
 import { logErr, logInfo, logWarn } from "../library/log";
 
 export async function convertVaultToFormat(
@@ -45,7 +46,9 @@ export async function upgradeVaultToFormatC(
             profile
         );
         logInfo(`Upgraded vault to format C: ${sourceID} (${profile}), backup: ${backupPath}`);
-        showSuccess(t("format-c.upgrade-success", { backup: backupPath }));
+        showSuccess(
+            t("format-c.upgrade-success", { backup: backupPath, days: FORMAT_C_WEAK_BACKUP_DAYS })
+        );
         return true;
     } catch (err) {
         // ipcRenderer prefixes remote errors: keep only our message
