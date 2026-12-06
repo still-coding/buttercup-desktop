@@ -516,14 +516,14 @@
     "format-c": {
         "kdf-summary": "{{memory}} MiB memory, {{passes}} passes, {{lanes}} lanes",
         "kdf-title": "Unusually expensive vault unlock",
-        "kdf-limit-detail": "This vault asks for key derivation settings above this device's normal limit ({{current}}). Unlocking may take very long or exhaust memory. A tampered vault file could do this on purpose. Continue only if you set these values yourself.",
-        "kdf-increased-detail": "This vault's key derivation settings increased since it was last opened here ({{previous}} → {{current}}). Continue only if you changed them yourself.",
+        "kdf-limit-detail": "This vault asks for key derivation settings above this device's normal limit ({{- current}}). Unlocking may take very long or exhaust memory. A tampered vault file could do this on purpose. Continue only if you set these values yourself.",
+        "kdf-increased-detail": "This vault's key derivation settings increased since it was last opened here ({{- previous}} → {{- current}}). Continue only if you changed them yourself.",
         "kdf-cancel": "Cancel",
         "kdf-continue": "Unlock anyway",
         "rollback-title": "Older vault version detected",
         "rollback-detail": "This vault file is older (save #{{seq}}) than one this device has already opened (save #{{lastSeq}}). Your storage provider may be serving an outdated copy, or someone may have replaced the file — for example to undo a password change. Recent changes might be missing.",
         "rollback-ok": "OK",
-        "upgrade-success": "Vault upgraded to Format C. A backup of the previous version was saved to: {{backup}}",
+        "upgrade-success": "Vault upgraded to Format C. A backup of the previous version was saved to: {{- backup}}",
         "dialog": {
             "title": "Upgrade vault to Format C",
             "intro": "Format C protects the vault with <strong>Argon2id</strong> and <strong>XChaCha20-Poly1305</strong>, and prepares it for post-quantum device and recovery keys. The upgrade is <strong>one way</strong>; a backup of the current version is saved first.",
@@ -542,8 +542,8 @@
             "not-unlocked": "The vault must be unlocked",
             "already-c": "The vault already uses Format C",
             "wrong-password": "The password is incorrect; nothing was changed",
-            "write-failed": "Writing the upgraded vault failed. The vault was locked; the previous version is backed up at {{backup}}",
-            "verify-failed": "The upgraded vault could not be verified. The previous version is backed up at {{backup}}"
+            "write-failed": "Writing the upgraded vault failed. The vault was locked; the previous version is backed up at {{- backup}}",
+            "verify-failed": "The upgraded vault could not be verified. The previous version is backed up at {{- backup}}"
         }
     }
 }
