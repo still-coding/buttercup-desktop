@@ -24,17 +24,8 @@ export enum AppStartMode {
 }
 
 export interface Config {
-    browserClients: Record<
-        string,
-        {
-            publicKey: string;
-        }
-    >;
     /** safeStorage-encrypted (base64) master passwords for biometric unlock, by source ID */
     biometricPasswords: Record<string, string>;
-    browserPrivateKey: string | null;
-    browserPublicKey: string | null;
-    fileHostKey: null | string;
     /** Format-C (iocane/3) vaults seen, by file ID: highest save counter + last KDF (rollback detection) */
     /** Vaults that use format C: refuse to open them as an older format */
     formatCPins: Record<string, { fileId: string; pinnedAt: number }>;
@@ -74,7 +65,6 @@ export enum LogLevel {
 
 export interface Preferences {
     autoClearClipboard: false | number;
-    fileHostEnabled: boolean;
     language: null | string;
     lockVaultsAfterTime: false | number;
     lockVaultsOnWindowClose: boolean;

@@ -7,12 +7,17 @@ import { runConfigMigrations } from "./migration";
 import { PREFERENCES_DEFAULT, VAULT_SETTINGS_DEFAULT } from "../../shared/symbols";
 import { Config, VaultSettingsLocal } from "../types";
 
+// Left by the removed browser-extension access and secure file host (the
+// browser API private key was stored in plain text)
+const REMOVED_CONFIG_KEYS = [
+    "browserClients",
+    "browserPrivateKey",
+    "browserPublicKey",
+    "fileHostKey"
+];
+
 const DEFAULT_CONFIG: Config = {
     biometricPasswords: {},
-    browserClients: {},
-    browserPrivateKey: null,
-    browserPublicKey: null,
-    fileHostKey: null,
     formatCPins: {},
     formatCRecords: {},
     isMaximised: false,
@@ -47,6 +52,12 @@ export async function initialise(): Promise<void> {
     if (didMigrate) {
         logInfo("Detected config migration changes");
         await storage.setValues(updatedConfig);
+    }
+    for (const key of REMOVED_CONFIG_KEYS) {
+        if (key in config) {
+            logInfo(`Removing obsolete config value: ${key}`);
+            await storage.removeKey(key);
+        }
     }
     // Fill empty config values
     for (const key in DEFAULT_CONFIG) {

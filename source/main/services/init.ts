@@ -9,7 +9,6 @@ import { updateAppMenu } from "../actions/appMenu";
 import { getConfigValue, initialise as initialiseConfig } from "./config";
 import { getConfigPath, getVaultSettingsPath, getVaultStoragePath } from "./storage";
 import { getOSLocale } from "./locale";
-import { startFileHost } from "./fileHost";
 import { isPortable } from "../library/portability";
 import { getLogPath } from "./log";
 import { startUpdateWatcher } from "./update";
@@ -17,8 +16,6 @@ import { registerGoogleDriveAuthHandlers } from "./googleDrive";
 import { processLaunchConfiguration } from "./arguments";
 import { supportsBiometricUnlock } from "./biometrics";
 import { startAutoVaultLockTimer } from "./autoLock";
-import { start as startBrowserAPI } from "./browser/index";
-import { generateBrowserKeys } from "./browserAuth";
 import { initialise as initialiseI18n, onLanguageChanged } from "../../shared/i18n/trans";
 import { getLanguage } from "../../shared/library/i18n";
 import { closeAndReopenMainWindow } from "./windows";
@@ -38,7 +35,6 @@ export async function initialise() {
     const language = getLanguage(preferences, locale);
     logInfo(`Starting with language: ${language}`);
     await initialiseI18n(language);
-    await generateBrowserKeys();
     initialiseFormatC();
     await installFastArgon2();
     attachVaultManagerWatchers();
@@ -59,10 +55,6 @@ export async function initialise() {
         await closeAndReopenMainWindow();
     });
     await applyCurrentTheme();
-    if (preferences.fileHostEnabled) {
-        await startFileHost();
-        await startBrowserAPI();
-    }
     registerGoogleDriveAuthHandlers();
     logInfo(`Portable mode: ${isPortable() ? "yes" : "no"}`);
     logInfo(`Biometrics: ${supportsBiometricUnlock() ? "yes" : "no"}`);

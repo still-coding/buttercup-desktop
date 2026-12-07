@@ -11,9 +11,7 @@ import { LoadingScreen } from "./components/navigation/LoadingScreen";
 import { PasswordPrompt } from "./components/PasswordPrompt";
 import { AddVaultMenu } from "./components/AddVaultMenu";
 import { PreferencesDialog } from "./components/PreferencesDialog";
-import { BrowserAccessDialog } from "./components/standalone/BrowserAccessDialog";
 import { Notifications } from "./components/Notifications";
-import { FileHostConnectionNotice } from "./components/standalone/FileHostConnectionNotice";
 import { CreateNewFilePrompt } from "./components/standalone/CreateNewFilePrompt";
 import { UpdateDialog } from "./components/standalone/UpdateDialog";
 import { AboutDialog } from "./components/standalone/AboutDialog";
@@ -54,8 +52,6 @@ export function App() {
                             </Switch>
                             <>
                                 <PasswordPrompt />
-                                <FileHostConnectionNotice />
-                                <BrowserAccessDialog />
                                 <CreateNewFilePrompt />
                                 <AddVaultMenu />
                                 <PreferencesDialog />

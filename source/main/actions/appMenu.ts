@@ -2,7 +2,6 @@ import { Menu } from "electron";
 import { VaultSourceStatus } from "buttercup";
 import { getSourceDescriptions, lockAllSources, lockSource } from "../services/buttercup";
 import { closeWindows, getMainWindow, openMainWindow } from "../services/windows";
-import { getConfigValue, setConfigValue } from "../services/config";
 import { getLastSourceID } from "../services/lastVault";
 import {
     disableSourceBiometricUnlock,
@@ -11,7 +10,6 @@ import {
 } from "../services/biometrics";
 import { IMPORTERS, startImport } from "../services/import";
 import { exportVaultSource } from "../services/export";
-import { handleConfigUpdate } from "./config";
 import { t } from "../../shared/i18n/trans";
 import { isOSX } from "../../shared/library/platform";
 import { getIconForProvider, getNativeImageMenuIcon } from "../library/icons";
@@ -21,7 +19,6 @@ async function getContextMenu(): Promise<Menu> {
     const sources = getSourceDescriptions();
     const lastSourceID = getLastSourceID();
     const lastSource = sources.find((source) => source.id === lastSourceID) || null;
-    const preferences = await getConfigValue("preferences");
     const currentVaultPrefix = [];
     const biometricsSupported = await supportsBiometricUnlock();
     let biometricsEnabled = false,
@@ -181,23 +178,6 @@ async function getContextMenu(): Promise<Menu> {
                     enabled: !!lastSource && lastSourceUnlocked,
                     click: async () => {
                         await exportVaultSource(lastSourceID);
-                    }
-                }
-            ]
-        },
-        {
-            label: t("app-menu.connection"),
-            submenu: [
-                {
-                    label: t("app-menu.enable-secure-file-host"),
-                    type: "checkbox",
-                    checked: preferences.fileHostEnabled,
-                    click: async () => {
-                        const prefs = await getConfigValue("preferences");
-                        prefs.fileHostEnabled = !prefs.fileHostEnabled;
-                        await setConfigValue("preferences", prefs);
-                        await updateAppMenu();
-                        await handleConfigUpdate(prefs);
                     }
                 }
             ]
