@@ -48,10 +48,11 @@ async function handleSourceSave(sourceID: VaultSourceID, content: string): Promi
     const backupPath = path.join(backupRoot, getBackupFilename(sourceID, "save"));
     // Create folders
     await fs.mkdir(backupRoot, {
-        recursive: true
+        recursive: true,
+        mode: 0o700
     });
-    // Backup
+    // Backup (owner-only)
     logInfo(`Backing up source: ${sourceID} => ${backupPath}`);
-    await fs.writeFile(backupPath, content);
+    await fs.writeFile(backupPath, content, { mode: 0o600 });
     logInfo(`Source backup complete: ${sourceID}`);
 }

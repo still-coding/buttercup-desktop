@@ -14,6 +14,14 @@ The Buttercup project has come to an end, and these repositories are in transiti
 
 ---
 
+## This fork
+
+Maintained for personal use at [still-coding/buttercup-desktop](https://github.com/still-coding/buttercup-desktop), with post-quantum hardening and vault format C (iocane/3).
+
+Known issues:
+
+* **macOS only:** master passwords stored by the old keytar-based Touch ID feature stay in the macOS Keychain after updating (service `pw.buttercup.desktop`, one entry per vault ID). Delete them with Keychain Access, or `security delete-generic-password -s pw.buttercup.desktop -a <vault id>`. The fork isn't built or tested on macOS (audit 2026-12-06, finding 5).
+
 ## About
 
 Buttercup is a free, open-source and cross-platform **password manager**, built on NodeJS with Typescript. It uses strong industry-standard encryption to protect your passwords and credentials (among other data you store in Buttercup vaults) at rest, within vault files (`.bcup`). Vaults can be loaded from and saved to a number of sources, such as the **local filesystem**, **Dropbox**, **Google Drive** or any **WebDAV**-enabled service (like _ownCloud_ or _Nextcloud_ ¹).

@@ -523,10 +523,10 @@
         "rollback-title": "Older vault version detected",
         "rollback-detail": "This vault file is older (save #{{seq}}) than one this device has already opened (save #{{lastSeq}}). Your storage provider may be serving an outdated copy, or someone may have replaced the file — for example to undo a password change. Recent changes might be missing.",
         "rollback-ok": "OK",
-        "upgrade-success": "Vault upgraded to Format C. A backup of the previous version was saved to: {{- backup}}",
+        "upgrade-success": "Vault upgraded to Format C. A backup of the previous version is kept for {{days}} days at: {{- backup}}",
         "dialog": {
             "title": "Upgrade vault to Format C",
-            "intro": "Format C protects the vault with <strong>Argon2id</strong> and <strong>XChaCha20-Poly1305</strong>, and prepares it for post-quantum device and recovery keys. The upgrade is <strong>one way</strong>; a backup of the current version is saved first.",
+            "intro": "Format C protects the vault with <strong>Argon2id</strong> and <strong>XChaCha20-Poly1305</strong>, and prepares it for post-quantum device and recovery keys. The upgrade is <strong>one way</strong>. A backup of the current version is saved first and deleted automatically after {{days}} days, because it is only as strong as the old format.",
             "mobile-warning-title": "Mobile app compatibility",
             "mobile-warning": "The current Buttercup mobile app cannot open Format C vaults. Do not upgrade vaults you need on your phone until the updated mobile app is installed there.",
             "profile-label": "Key derivation strength",
@@ -543,7 +543,15 @@
             "already-c": "The vault already uses Format C",
             "wrong-password": "The password is incorrect; nothing was changed",
             "write-failed": "Writing the upgraded vault failed. The vault was locked; the previous version is backed up at {{- backup}}",
-            "verify-failed": "The upgraded vault could not be verified. The previous version is backed up at {{- backup}}"
-        }
+            "verify-failed": "The upgraded vault could not be verified. The previous version is backed up at {{- backup}}",
+            "downgraded": "This vault was upgraded to Format C, but its file now uses an older, weaker format. It may have been saved by an old Buttercup app or restored from an old copy. It was not opened. Restore the Format C version (for example from your storage provider's version history), or remove and re-add the vault if you meant to go back.",
+            "replaced": "The vault file was replaced by a different Format C file and was not opened.",
+            "epoch-replayed": "This vault file uses an encryption key that was already replaced (for example after a password change). It may be an old copy served on purpose, and it was not opened. Check your storage provider's version history for the current file.",
+            "no-session": "The vault must be unlocked again before it can be saved."
+        },
+        "pin-title": "Vault file replaced",
+        "pin-detail": "This vault's file is a different Format C file than the one opened here before. It may have been replaced by another copy of the vault, or by someone else's file. Open it only if you replaced it yourself.",
+        "pin-cancel": "Cancel",
+        "pin-continue": "Open anyway"
     }
 }

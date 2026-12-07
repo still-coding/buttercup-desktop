@@ -28,7 +28,8 @@ jest.mock("./config", () => ({
     getConfigValue: async (key: string) => mockConfig[key] ?? null,
     setConfigValue: async (key: string, value: any) => {
         mockConfig[key] = value;
-    }
+    },
+    getVaultSettings: async () => ({})
 }));
 jest.mock("./storage", () => ({
     get VAULTS_BACKUP_PATH() {
@@ -43,7 +44,15 @@ jest.mock("../../shared/i18n/trans", () => ({
 }));
 
 // eslint-disable-next-line import/first
-import { initialiseFormatC, installFastArgon2, upgradeVaultToFormatC } from "./formatC";
+import {
+    cleanupWeakBackups,
+    describeFormatCError,
+    initialiseFormatC,
+    installFastArgon2,
+    upgradeVaultToFormatC
+} from "./formatC";
+// eslint-disable-next-line import/first
+import { Layerr } from "layerr";
 
 jest.setTimeout(120000);
 
@@ -109,7 +118,14 @@ test("upgrades a format B vault: backup, convert, verify, records", async () => 
     expect(source.vault.findEntriesByProperty("title", "Login")[0].getProperty("password")).toBe(
         "s3cret"
     );
-    expect(mockConfig.formatCRecords[info.fileId]).toEqual({ seq: 0, kdf: TEST_KDF });
+    expect(mockConfig.formatCRecords[info.fileId]).toMatchObject({
+        seq: 0,
+        kdf: TEST_KDF,
+        retiredEpochs: []
+    });
+    expect(mockConfig.formatCRecords[info.fileId].epoch).toEqual(expect.any(String));
+    // the vault is pinned to format C
+    expect(mockConfig.formatCPins[source.id].fileId).toBe(info.fileId);
     // later saves stay format C and use the profile chosen at upgrade
     source.vault.findGroupsByTitle("General")[0].createEntry("Another");
     await source.save();
@@ -161,14 +177,10 @@ test("asks before running Argon2 above the device limit, and warns on rollback",
     expect(dialog.showMessageBox.mock.calls[0][0].title).toBe("format-c.rollback-title");
     await source.lock();
     // Parameters above the remembered ones: the user is asked; "Cancel" refuses
-    const fileId = Object.keys(mockConfig.formatCRecords).find(
-        (id) => mockConfig.formatCRecords[id].seq === 1
-    );
-    mockConfig.formatCRecords[fileId].kdf = { m: 19456, t: 2, p: 1 };
-    const container = v3.inspectContainer(
+    const { fileId } = v3.inspectContainer(
         new Uint8Array(Buffer.from(v0.slice(SIGNATURE_C.length), "base64"))
     );
-    expect(container.fileId).toBe(fileId);
+    expect(mockConfig.formatCRecords[fileId].seq).toBe(1);
     mockConfig.formatCRecords[fileId].kdf = { m: 19456, t: 1, p: 1 }; // pretend it used to be cheaper
     dialog.showMessageBox.mockClear();
     mockDialogResponses.push(0);
@@ -177,4 +189,75 @@ test("asks before running Argon2 above the device limit, and warns on rollback",
     mockDialogResponses.push(1);
     await source.unlock(Credentials.fromPassword("test"));
     expect(source.status).toBe("unlocked");
+});
+
+test("refuses a format C vault that now reads as format B (audit finding 3)", async () => {
+    const { source, filePath } = await createFormatBSource("downgrade");
+    await upgradeVaultToFormatC(source.id, "test", "mobile");
+    await source.lock();
+    // An old client (or an old copy) puts a format-B file in its place
+    const fds = new FileDatasource(
+        Credentials.fromDatasource({ type: "file", path: filePath }, "test")
+    );
+    await fds.save(
+        Vault.createWithDefaults(VaultFormatB).format.getHistory(),
+        Credentials.fromPassword("test")
+    );
+    const downgraded = fs.readFileSync(filePath, "utf8");
+    await expect(source.unlock(Credentials.fromPassword("test"))).rejects.toThrow(
+        "format-c.error.downgraded"
+    );
+    expect(source.status).toBe("locked");
+    expect(fs.readFileSync(filePath, "utf8")).toBe(downgraded);
+});
+
+test("asks before opening a different format C file in a vault's place", async () => {
+    const { source, filePath } = await createFormatBSource("replaced");
+    await upgradeVaultToFormatC(source.id, "test", "mobile");
+    await source.lock();
+    // A different format-C file (other file id), same password
+    const other = await createFormatBSource("replaced-other");
+    await upgradeVaultToFormatC(other.source.id, "test", "mobile");
+    fs.copyFileSync(other.filePath, filePath);
+    const { dialog } = jest.requireMock("electron");
+    dialog.showMessageBox.mockClear();
+    mockDialogResponses.push(0);
+    await expect(source.unlock(Credentials.fromPassword("test"))).rejects.toThrow(
+        "format-c.error.replaced"
+    );
+    expect(dialog.showMessageBox.mock.calls[0][0].title).toBe("format-c.pin-title");
+    mockDialogResponses.push(1);
+    await source.unlock(Credentials.fromPassword("test"));
+    expect(source.status).toBe("unlocked");
+    // Accepted: remembered, no second question
+    await source.lock();
+    dialog.showMessageBox.mockClear();
+    await source.unlock(Credentials.fromPassword("test"));
+    expect(dialog.showMessageBox).not.toHaveBeenCalled();
+});
+
+test("keeps the pre-upgrade backup owner-only and deletes it after the grace period (finding 4)", async () => {
+    const { source } = await createFormatBSource("backup-lifetime");
+    const { backupPath } = await upgradeVaultToFormatC(source.id, "test", "mobile");
+    if (process.platform !== "win32") {
+        expect(fs.statSync(backupPath).mode & 0o777).toBe(0o600);
+    }
+    const day = 24 * 60 * 60 * 1000;
+    await cleanupWeakBackups(Date.now() + 1 * day);
+    expect(fs.existsSync(backupPath)).toBe(true);
+    // A format-C backup next to it is kept
+    const strongBackup = path.join(path.dirname(backupPath), "save_strong.bcup");
+    fs.writeFileSync(strongBackup, "b~>buttercup/cAAAA");
+    await cleanupWeakBackups(Date.now() + 8 * day);
+    expect(fs.existsSync(backupPath)).toBe(false);
+    expect(fs.existsSync(strongBackup)).toBe(true);
+});
+
+test("explains format C refusals in plain words", () => {
+    const wrapped = new Layerr(
+        new Layerr({ info: { code: "KEY_EPOCH_REPLAYED" } }, "inner"),
+        "Failed unlocking source"
+    );
+    expect(describeFormatCError(wrapped)).toBe("format-c.error.epoch-replayed");
+    expect(describeFormatCError(new Error("other"))).toBeNull();
 });

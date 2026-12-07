@@ -2,6 +2,7 @@ import path from "path";
 import fs from "fs/promises";
 import zlib from "zlib";
 import { dialog } from "electron";
+import { Layerr } from "layerr";
 import { argon2id } from "hash-wasm";
 import { v3 } from "iocane";
 import {
@@ -14,17 +15,21 @@ import {
     VaultSourceStatus,
     setFormatCHooks
 } from "buttercup";
-import { getConfigValue, setConfigValue } from "./config";
+import { getConfigValue, getVaultSettings, setConfigValue } from "./config";
 import { VAULTS_BACKUP_PATH } from "./storage";
 import { getMainWindow } from "./windows";
 import { getVaultManager } from "./buttercup";
 import { logErr, logInfo, logWarn } from "../library/log";
 import { naiveClone } from "../../shared/library/clone";
 import { t } from "../../shared/i18n/trans";
+import { FORMAT_C_WEAK_BACKUP_DAYS } from "../../shared/symbols";
 
 export type FormatCProfile = "standard" | "mobile";
 
 const FORMAT_C_SIGNATURE = "b~>buttercup/c";
+
+const WEAK_BACKUP_DAYS = FORMAT_C_WEAK_BACKUP_DAYS;
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 // ---------------------------------------------------------------- Argon2
 
@@ -132,6 +137,155 @@ async function warnRollback({
     );
 }
 
+// ------------------------------------------------------------ format pins
+
+type FormatCPins = Record<string, { fileId: string; pinnedAt: number }>;
+
+async function getPins(): Promise<FormatCPins> {
+    return naiveClone((await getConfigValue("formatCPins")) || {});
+}
+
+async function setPin(sourceID: VaultSourceID, fileId: string): Promise<void> {
+    const pins = await getPins();
+    pins[sourceID] = { fileId, pinnedAt: pins[sourceID]?.pinnedAt ?? Date.now() };
+    await setConfigValue("formatCPins", pins);
+}
+
+export async function removeFormatCPin(sourceID: VaultSourceID): Promise<void> {
+    const pins = await getPins();
+    if (!pins[sourceID]) return;
+    delete pins[sourceID];
+    await setConfigValue("formatCPins", pins);
+}
+
+async function confirmReplacedFile(): Promise<boolean> {
+    const options = {
+        type: "warning" as const,
+        buttons: [t("format-c.pin-cancel"), t("format-c.pin-continue")],
+        defaultId: 0,
+        cancelId: 0,
+        title: t("format-c.pin-title"),
+        message: t("format-c.pin-title"),
+        detail: t("format-c.pin-detail")
+    };
+    const win = getMainWindow();
+    const { response } = win
+        ? await dialog.showMessageBox(win, options)
+        : await dialog.showMessageBox(options);
+    return response === 1;
+}
+
+/**
+ * A vault seen in format C stays format C: refuse it if its file now reads
+ * as an older format (an old client saved over it, or an old copy was
+ * restored), and ask if it became a different format-C file.
+ */
+async function checkLoadedVault({
+    sourceID,
+    formatID,
+    fileId
+}: {
+    sourceID: string;
+    formatID: VaultFormatID;
+    fileId: string | null;
+}): Promise<void> {
+    const pin = (await getPins())[sourceID];
+    if (formatID !== VaultFormatID.C) {
+        if (pin) {
+            logWarn(`Format C: vault ${sourceID} now reads as format ${formatID}: refused`);
+            throw new Layerr(
+                { info: { code: "FORMAT_DOWNGRADE" } },
+                t("format-c.error.downgraded")
+            );
+        }
+        return;
+    }
+    if (pin && fileId && pin.fileId !== fileId) {
+        logWarn(`Format C: vault ${sourceID} has a different file id`);
+        if (!(await confirmReplacedFile())) {
+            throw new Layerr({ info: { code: "FORMAT_C_REPLACED" } }, t("format-c.error.replaced"));
+        }
+    }
+    if (fileId && (!pin || pin.fileId !== fileId)) {
+        await setPin(sourceID, fileId);
+    }
+}
+
+/**
+ * Translate format-C errors from an unlock/save for the user (they come
+ * wrapped by core). Returns null for other errors.
+ */
+export function describeFormatCError(err: Error): string | null {
+    const { code } = Layerr.info(err) as { code?: string };
+    switch (code) {
+        case "KEY_EPOCH_REPLAYED":
+            return t("format-c.error.epoch-replayed");
+        case "FORMAT_DOWNGRADE":
+            return t("format-c.error.downgraded");
+        case "FORMAT_C_REPLACED":
+            return t("format-c.error.replaced");
+        case "FORMAT_C_NO_SESSION":
+            return t("format-c.error.no-session");
+        default:
+            return null;
+    }
+}
+
+// --------------------------------------------------------- weak backups
+
+function isWeakVaultBackup(content: string): boolean {
+    return content.indexOf(FORMAT_C_SIGNATURE) !== 0;
+}
+
+async function backupDirsFor(sourceID: VaultSourceID): Promise<string[]> {
+    const dirs = [path.join(VAULTS_BACKUP_PATH, sourceID)];
+    try {
+        const settings = await getVaultSettings(sourceID);
+        if (typeof settings?.localBackupLocation === "string" && settings.localBackupLocation) {
+            dirs.push(
+                path.resolve(VAULTS_BACKUP_PATH, path.join(settings.localBackupLocation, sourceID))
+            );
+        }
+    } catch (err) {
+        // no settings: default location only
+    }
+    return [...new Set(dirs)];
+}
+
+/**
+ * Delete backups in an older (weaker) format of vaults that moved to format C
+ * more than WEAK_BACKUP_DAYS ago: they can be attacked offline with the old,
+ * cheaper KDF. Format-C backups are kept.
+ */
+export async function cleanupWeakBackups(now: number = Date.now()): Promise<number> {
+    const pins = await getPins();
+    let removed = 0;
+    for (const [sourceID, pin] of Object.entries(pins)) {
+        if (now - pin.pinnedAt < WEAK_BACKUP_DAYS * DAY_MS) continue;
+        for (const dir of await backupDirsFor(sourceID)) {
+            let names: string[] = [];
+            try {
+                names = await fs.readdir(dir);
+            } catch (err) {
+                continue;
+            }
+            for (const name of names.filter((n) => /\.bcup$/i.test(n))) {
+                const file = path.join(dir, name);
+                try {
+                    const head = (await fs.readFile(file, "utf8")).slice(0, 32);
+                    if (!isWeakVaultBackup(head)) continue;
+                    await fs.rm(file);
+                    removed += 1;
+                    logInfo(`Format C: removed weaker-format backup ${file}`);
+                } catch (err) {
+                    logErr(`Format C: failed removing backup ${file}`, err);
+                }
+            }
+        }
+    }
+    return removed;
+}
+
 function buildHooks(): FormatCHooks {
     return {
         kdfProfile: __kdfProfileOverride || v3.ARGON2_PROFILES.standard,
@@ -143,12 +297,14 @@ function buildHooks(): FormatCHooks {
             await setConfigValue("formatCRecords", records);
         },
         confirmKdf,
-        onRollback: warnRollback
+        onRollback: warnRollback,
+        checkLoadedVault
     };
 }
 
 export function initialiseFormatC(): void {
     setFormatCHooks(buildHooks());
+    cleanupWeakBackups().catch((err) => logErr("Format C: backup cleanup failed", err));
 }
 
 // --------------------------------------------------------------- upgrade
@@ -202,8 +358,9 @@ export async function upgradeVaultToFormatC(
         source.vault.format.history,
         source._credentials as Credentials
     );
-    await fs.mkdir(backupDir, { recursive: true });
-    await fs.writeFile(backupPath, legacyContent);
+    // Owner-only: it is as weak as the old format; removed after WEAK_BACKUP_DAYS
+    await fs.mkdir(backupDir, { recursive: true, mode: 0o700 });
+    await fs.writeFile(backupPath, legacyContent, { mode: 0o600 });
     logInfo(`Format C upgrade: backup written: ${backupPath}`);
     // 4. Convert + write, capturing the written content
     let written: string | null = null;
@@ -244,6 +401,8 @@ export async function upgradeVaultToFormatC(
         if (vaultID !== source.vault.id) {
             throw new Error("Written vault has a different ID");
         }
+        // From now on this vault must stay format C
+        await setPin(sourceID, opened.fileId);
     } catch (err) {
         logErr(`Format C upgrade: verification failed for ${sourceID}`, err);
         throw new Error(t("format-c.error.verify-failed", { backup: backupPath }));

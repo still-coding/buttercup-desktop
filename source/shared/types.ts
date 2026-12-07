@@ -36,7 +36,17 @@ export interface Config {
     browserPublicKey: string | null;
     fileHostKey: null | string;
     /** Format-C (iocane/3) vaults seen, by file ID: highest save counter + last KDF (rollback detection) */
-    formatCRecords: Record<string, { seq: number; kdf: { m: number; t: number; p: number } }>;
+    /** Vaults that use format C: refuse to open them as an older format */
+    formatCPins: Record<string, { fileId: string; pinnedAt: number }>;
+    formatCRecords: Record<
+        string,
+        {
+            seq: number;
+            kdf: { m: number; t: number; p: number };
+            epoch?: string;
+            retiredEpochs?: string[];
+        }
+    >;
     isMaximised: boolean;
     preferences: Preferences;
     selectedSource: null | string;

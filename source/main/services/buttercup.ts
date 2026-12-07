@@ -23,6 +23,7 @@ import { exportVaultToCSV } from "@buttercup/exporter";
 import { describeSource } from "../library/sources";
 import { mapVaultCryptoEnv } from "../library/vaultCrypto";
 import { clearFacadeCache } from "./facades";
+import { describeFormatCError, removeFormatCPin } from "./formatC";
 import { notifyWindowsOfSourceUpdate } from "./windows";
 import { getVaultCacheStorage, getVaultStorage } from "./storage";
 import { updateSearchCaches } from "./search";
@@ -303,6 +304,7 @@ export async function removeSource(sourceID: VaultSourceID) {
     const vaultManager = getVaultManager();
     clearFacadeCache(sourceID);
     await vaultManager.removeSource(sourceID);
+    await removeFormatCPin(sourceID);
 }
 
 export async function saveSource(sourceID: VaultSourceID) {
@@ -315,7 +317,11 @@ export async function saveVaultFacade(sourceID: VaultSourceID, facade: VaultFaca
     const vaultManager = getVaultManager();
     const source = vaultManager.getSourceForID(sourceID);
     consumeVaultFacade(source.vault, facade);
-    await source.save();
+    try {
+        await source.save();
+    } catch (err) {
+        throw withFormatCMessage(err);
+    }
 }
 
 export function sendSourcesToWindows() {
@@ -361,7 +367,17 @@ export async function toggleAutoUpdate(autoUpdateEnabled: boolean = true) {
 export async function unlockSource(sourceID: VaultSourceID, password: string) {
     const vaultManager = getVaultManager();
     const source = vaultManager.getSourceForID(sourceID);
-    await source.unlock(Credentials.fromPassword(password));
+    try {
+        await source.unlock(Credentials.fromPassword(password));
+    } catch (err) {
+        throw withFormatCMessage(err);
+    }
+}
+
+/** Show format-C safety refusals (replayed key, downgrade) in plain words */
+function withFormatCMessage(err: Error): Error {
+    const message = describeFormatCError(err);
+    return message ? new Error(message) : err;
 }
 
 export async function updateExistingEntry(

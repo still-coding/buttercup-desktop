@@ -11,6 +11,7 @@ import {
     RadioGroup
 } from "@blueprintjs/core";
 import { t } from "../../shared/i18n/trans";
+import { FORMAT_C_WEAK_BACKUP_DAYS } from "../../shared/symbols";
 
 export type FormatCProfile = "standard" | "mobile";
 
@@ -41,10 +42,22 @@ export function FormatCUpgradeDialog(props: FormatCUpgradeDialogProps) {
         if (ok) onClose();
     }, [password, profile, working, onUpgrade, onClose]);
     return (
-        <Dialog isOpen={open} onClose={() => !working && onClose()} title={t("format-c.dialog.title")}>
+        <Dialog
+            isOpen={open}
+            onClose={() => !working && onClose()}
+            title={t("format-c.dialog.title")}
+        >
             <div className={Classes.DIALOG_BODY}>
-                <p dangerouslySetInnerHTML={{ __html: t("format-c.dialog.intro") }} />
-                <Callout intent={Intent.WARNING} icon="mobile-phone" title={t("format-c.dialog.mobile-warning-title")}>
+                <p
+                    dangerouslySetInnerHTML={{
+                        __html: t("format-c.dialog.intro", { days: FORMAT_C_WEAK_BACKUP_DAYS })
+                    }}
+                />
+                <Callout
+                    intent={Intent.WARNING}
+                    icon="mobile-phone"
+                    title={t("format-c.dialog.mobile-warning-title")}
+                >
                     {t("format-c.dialog.mobile-warning")}
                 </Callout>
                 <FormGroup label={t("format-c.dialog.profile-label")} style={{ marginTop: 16 }}>
@@ -58,13 +71,18 @@ export function FormatCUpgradeDialog(props: FormatCUpgradeDialogProps) {
                         <Radio label={t("format-c.dialog.profile-standard")} value="standard" />
                     </RadioGroup>
                 </FormGroup>
-                <FormGroup label={t("format-c.dialog.password-label")} helperText={t("format-c.dialog.password-helper")}>
+                <FormGroup
+                    label={t("format-c.dialog.password-label")}
+                    helperText={t("format-c.dialog.password-helper")}
+                >
                     <InputGroup
                         type="password"
                         autoFocus
                         disabled={working}
                         value={password}
-                        onChange={(evt: React.ChangeEvent<HTMLInputElement>) => setPassword(evt.target.value)}
+                        onChange={(evt: React.ChangeEvent<HTMLInputElement>) =>
+                            setPassword(evt.target.value)
+                        }
                         onKeyDown={(evt: React.KeyboardEvent) => {
                             if (evt.key === "Enter") submit();
                         }}
@@ -82,7 +100,11 @@ export function FormatCUpgradeDialog(props: FormatCUpgradeDialogProps) {
                         onClick={submit}
                         text={t("format-c.dialog.confirm")}
                     />
-                    <Button disabled={working} onClick={onClose} text={t("format-c.dialog.cancel")} />
+                    <Button
+                        disabled={working}
+                        onClick={onClose}
+                        text={t("format-c.dialog.cancel")}
+                    />
                 </div>
             </div>
         </Dialog>
