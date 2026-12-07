@@ -23,7 +23,6 @@ const ThemeSelect = Select.ofType<ThemeSource>();
 const AUTO_CLEAR_CP_MAX = ms("30m") / 1000;
 const LANG_AUTO_NAME = "Auto (OS)";
 const LOCK_VAULTS_TIME_MAX = ms("1d") / 1000;
-const PAGE_CONNECTIVITY = "connectivity";
 const PAGE_GENERAL = "general";
 const PAGE_SECURITY = "security";
 const PAGE_UPDATES = "updates";
@@ -236,23 +235,6 @@ export function PreferencesDialog() {
             </FormGroup>
         </>
     );
-    const pageConnectivity = () => (
-        <>
-            <FormGroup label={t("preferences.item.secure-file-host.title")}>
-                <Callout icon="info-sign">
-                    <div dangerouslySetInnerHTML={{ __html: t("preferences.item.secure-file-host.description") }} />
-                </Callout>
-                <Switch
-                    checked={preferences.fileHostEnabled}
-                    label={t("preferences.item.secure-file-host.label")}
-                    onChange={(evt: React.ChangeEvent<HTMLInputElement>) => setPreferences({
-                        ...naiveClone(preferences),
-                        fileHostEnabled: evt.target.checked
-                    })}
-                />
-            </FormGroup>
-        </>
-    );
     const pageUpdates = () => (
         <>
             <FormGroup label={t("preferences.item.pre-release.title")}>
@@ -295,12 +277,6 @@ export function PreferencesDialog() {
                                     text={t("preferences.section.security")}
                                 />
                                 <Button
-                                    active={currentPage === PAGE_CONNECTIVITY}
-                                    icon="offline"
-                                    onClick={() => setCurrentPage(PAGE_CONNECTIVITY)}
-                                    text={t("preferences.section.connectivity")}
-                                />
-                                <Button
                                     active={currentPage === PAGE_UPDATES}
                                     icon="updated"
                                     onClick={() => setCurrentPage(PAGE_UPDATES)}
@@ -311,7 +287,6 @@ export function PreferencesDialog() {
                         <PageContent>
                             {currentPage === PAGE_GENERAL && pageGeneral()}
                             {currentPage === PAGE_SECURITY && pageSecurity()}
-                            {currentPage === PAGE_CONNECTIVITY && pageConnectivity()}
                             {currentPage === PAGE_UPDATES && pageUpdates()}
                         </PageContent>
                     </PreferencesContent>

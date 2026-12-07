@@ -24,6 +24,20 @@ const MIGRATIONS: Array<ConfigMigration> = [
             }
             return null; //  No change
         }
+    ],
+    [
+        "removeFileHost",
+        (config: Config) => {
+            if (config.preferences && "fileHostEnabled" in config.preferences) {
+                const prefs = { ...config.preferences };
+                delete prefs["fileHostEnabled"];
+                return {
+                    ...config,
+                    preferences: prefs
+                };
+            }
+            return null; // No change
+        }
     ]
 ];
 

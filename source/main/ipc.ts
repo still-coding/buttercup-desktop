@@ -57,7 +57,6 @@ import { isPortable } from "./library/portability";
 import { openExternalSafely } from "./library/external";
 import { convertVaultFormat } from "./services/format";
 import { FormatCProfile, upgradeVaultToFormatC } from "./services/formatC";
-import { clearCode } from "./services/browser/interaction";
 import {
     AppEnvironmentFlags,
     AddVaultPayload,
@@ -198,10 +197,6 @@ ipcMain.handle(
         return new Uint8Array(buffer);
     }
 );
-
-ipcMain.handle("browser-access-code-clear", async (_) => {
-    await clearCode();
-});
 
 ipcMain.handle("check-source-biometrics", async (_, sourceID: VaultSourceID) => {
     const supportsBiometrics = await supportsBiometricUnlock();

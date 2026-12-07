@@ -64,12 +64,10 @@
         "add-new-vault": "Add New",
         "biometrics": "Use biometric unlock",
         "close-window": "Close Window",
-        "connection": "Connection",
         "current": "Current Vault",
         "debug": "Debug",
         "devtool": "Devtool",
         "edit": "Edit",
-        "enable-secure-file-host": "Enable browser access",
         "export": "Export",
         "import": "Import",
         "lock-all": "Lock All",
@@ -91,18 +89,6 @@
         "prompt": {
             "store": "store login for vault '{{name}}'",
             "unlock-vault": "unlock vault '{{name}}'"
-        }
-    },
-    "browser-access-dialog": {
-        "code-copied": "Browser access code copied",
-        "dialog": {
-            "close-button": "Close",
-            "close-button-title": "Close connection dialog",
-            "instruction": {
-                "new-connection": "A new connection has been made to this application, requesting remote access to all desktop vaults (while unlocked).",
-                "use-code": "Use the following code to authorise it."
-            },
-            "title": "Browser Access Request"
         }
     },
     "dialog": {
@@ -216,18 +202,6 @@
         "fatal-boundary": "A fatal error has occurred - we're sorry this has happened. Please check out the details below in case they help diagnose the issue:",
         "vault-settings-fetch-failed": "Failed fetching vault settings"
     },
-    "file-host": {
-        "code-copied": "File host code copied",
-        "dialog": {
-            "close-button": "Close",
-            "close-button-title": "Close connection dialog",
-            "instruction": {
-                "new-connection": "A new connection has been made to this application, requesting remote access to the file system.",
-                "use-code": "Use the following code to authorise it."
-            },
-            "title": "Secure File Host Connection"
-        }
-    },
     "input-required": "(required)",
     "notification": {
         "attachment-downloaded": "Attachment saved successfully",
@@ -272,11 +246,6 @@
                 "label": "Enable the pre-release update channel",
                 "title": "Pre-release updates"
             },
-            "secure-file-host": {
-                "description": "The secure file host allows the <strong>Buttercup Browser Extension</strong> to connect to local vaults on this PC via this application.",
-                "label": "Enable secure file host",
-                "title": "Secure file host"
-            },
             "startup-options": {
                 "background": {
                     "mode-hidden-always": "Hidden on execute",
@@ -290,7 +259,6 @@
             "theme": "Theme"
         },
         "section": {
-            "connectivity": "Connectivity",
             "general": "General",
             "security": "Security",
             "updates": "Updates"
