@@ -36,6 +36,8 @@ export interface Config {
             kdf: { m: number; t: number; p: number };
             epoch?: string;
             retiredEpochs?: string[];
+            /** Link key id of the current epoch (iocane/3 epoch links) */
+            linkKeyId?: string;
         }
     >;
     isMaximised: boolean;
