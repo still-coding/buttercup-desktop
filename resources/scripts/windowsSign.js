@@ -9,7 +9,11 @@ exports.default = async (configuration) => {
     const { WIN_YUBIKEY_PIN } = process.env;
 
     if (!WIN_YUBIKEY_PIN) {
-        throw new Error("Yubikey PIN environment variable required");
+        // Fork builds (CI) have no code signing certificate: ship unsigned
+        console.log(
+            ` ${chalk.yellow("·")} not signing ${basename(configuration.path)} (no WIN_YUBIKEY_PIN)`
+        );
+        return;
     }
 
     console.log(` ${chalk.greenBright("·")} ${basename(configuration.path)}`);
