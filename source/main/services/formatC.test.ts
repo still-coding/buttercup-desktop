@@ -31,10 +31,16 @@ jest.mock("./config", () => ({
     },
     getVaultSettings: async () => ({})
 }));
+const mockCacheValues: Record<string, string> = {};
 jest.mock("./storage", () => ({
     get VAULTS_BACKUP_PATH() {
         return require("path").join(mockTmpRoot, "backup");
-    }
+    },
+    getVaultCacheStorage: () => ({
+        setValue: async (key: string, value: string) => {
+            mockCacheValues[key] = value;
+        }
+    })
 }));
 jest.mock("./windows", () => ({ getMainWindow: () => null }));
 jest.mock("./buttercup", () => ({ getVaultManager: () => mockManager }));
@@ -98,6 +104,8 @@ test("upgrades a format B vault: backup, convert, verify, records", async () => 
     const { backupPath } = await upgradeVaultToFormatC(source.id, "test", "mobile");
     const after = fs.readFileSync(filePath, "utf8");
     expect(after.startsWith(SIGNATURE_C)).toBe(true);
+    // the offline copy is replaced with the new file (audit 2026-12-08, finding 9)
+    expect(mockCacheValues[`bcup_archivecache_${source.id}`]).toBe(after);
     const info = v3.inspectContainer(
         new Uint8Array(Buffer.from(after.slice(SIGNATURE_C.length), "base64"))
     );
@@ -182,6 +190,18 @@ test("asks before running Argon2 above the device limit, and warns on rollback",
     );
     expect(mockConfig.formatCRecords[fileId].seq).toBe(1);
     mockConfig.formatCRecords[fileId].kdf = { m: 19456, t: 1, p: 1 }; // pretend it used to be cheaper
+    // The sealed source record already holds a key that fits the file, so
+    // opening it costs no Argon2 at all and nothing is asked
+    dialog.showMessageBox.mockClear();
+    await source.unlock(Credentials.fromPassword("test"));
+    expect(dialog.showMessageBox).not.toHaveBeenCalled();
+    await source.lock();
+    // A source record from before 2.31 holds no key: the file's Argon2 runs,
+    // so the user is asked
+    expect(String(source._credentials).startsWith("v3\n")).toBe(true);
+    const legacyRecord = Credentials.fromDatasource({ type: "file", path: filePath }, "test");
+    source._credentials = await legacyRecord.toSecureString();
+    mockConfig.formatCRecords[fileId].kdf = { m: 19456, t: 1, p: 1 };
     dialog.showMessageBox.mockClear();
     mockDialogResponses.push(0);
     await expect(source.unlock(Credentials.fromPassword("test"))).rejects.toThrow();

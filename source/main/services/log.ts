@@ -16,7 +16,11 @@ export function getLogPath(): string {
 
 export async function initialise() {
     const logPath = getLogPath();
-    await mkdir(path.dirname(logPath), { recursive: true });
+    await mkdir(path.dirname(logPath), { recursive: true, mode: 0o700 });
+    if (process.platform !== "win32") {
+        // Folders made by earlier versions were readable by everyone
+        await fs.promises.chmod(path.dirname(logPath), 0o700).catch(() => {});
+    }
     await new Promise<void>((resolve, reject) => {
         rotate(logPath, { count: LOG_RETENTION, compress: false }, (error) => {
             if (error) return reject(error);
@@ -27,5 +31,6 @@ export async function initialise() {
 
 export async function writeLines(lines: Array<string>): Promise<void> {
     const logPath = getLogPath();
-    await appendFile(logPath, `${lines.join("\n")}\n`);
+    // Owner-only: logs name vaults, paths and servers (audit 2026-12-08, 11)
+    await appendFile(logPath, `${lines.join("\n")}\n`, { mode: 0o600 });
 }

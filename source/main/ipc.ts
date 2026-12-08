@@ -1,5 +1,5 @@
 import { EntryID, VaultFacade, VaultFormatID, VaultSourceID, VaultSourceStatus } from "buttercup";
-import { BrowserWindow, clipboard, ipcMain } from "electron";
+import { BrowserWindow, ipcMain } from "electron";
 import { Layerr } from "layerr";
 import {
     addVaultFromPayload,
@@ -7,6 +7,7 @@ import {
     showNewFileVaultDialog
 } from "./actions/connect";
 import { unlockSourceWithID } from "./actions/unlock";
+import { reconnectDropboxSource } from "./actions/reconnectDropbox";
 import { lockSourceWithID } from "./actions/lock";
 import { removeSourceWithID } from "./actions/remove";
 import { handleConfigUpdate } from "./actions/config";
@@ -35,7 +36,6 @@ import {
 } from "./services/config";
 import { getOSLocale } from "./services/locale";
 import { searchSingleVault } from "./services/search";
-import { addGoogleTokens } from "./services/googleDrive";
 import {
     getCurrentUpdate,
     getReadyUpdate,
@@ -55,6 +55,14 @@ import { startAutoVaultLockTimer } from "./services/autoLock";
 import { log as logRaw, logInfo, logErr } from "./library/log";
 import { isPortable } from "./library/portability";
 import { openExternalSafely } from "./library/external";
+import { writeSecretToClipboard } from "./library/secureClipboard";
+import { cancelDropboxSignIn, signInToDropbox } from "./services/dropboxAuth";
+import {
+    RemoteConnectionSettings,
+    connectRemote,
+    disconnectRemote,
+    listRemoteDirectory
+} from "./services/remoteFiles";
 import { convertVaultFormat } from "./services/format";
 import { FormatCProfile, upgradeVaultToFormatC } from "./services/formatC";
 import {
@@ -63,6 +71,7 @@ import {
     LogLevel,
     Preferences,
     SearchResult,
+    SourceType,
     VaultSettingsLocal
 } from "./types";
 
@@ -286,6 +295,24 @@ ipcMain.handle("install-update", installUpdate);
 
 ipcMain.handle("mute-current-update", muteUpdate);
 
+ipcMain.handle("dropbox-sign-in", () => signInToDropbox());
+
+ipcMain.handle("dropbox-sign-in-cancel", () => cancelDropboxSignIn());
+
+ipcMain.handle("dropbox-reconnect", (_, sourceID: VaultSourceID) =>
+    reconnectDropboxSource(sourceID)
+);
+
+ipcMain.handle("remote-connect", (_, type: SourceType, settings: RemoteConnectionSettings) =>
+    connectRemote(type, settings)
+);
+
+ipcMain.handle("remote-list", (_, id: string, pathIdentifier: unknown) =>
+    listRemoteDirectory(id, pathIdentifier)
+);
+
+ipcMain.handle("remote-disconnect", (_, id: string) => disconnectRemote(id));
+
 ipcMain.handle("open-link", (_, link: string) => {
     logInfo(`Opening external link: ${link}`);
     openExternalSafely(link);
@@ -316,13 +343,6 @@ ipcMain.handle("search-single-vault", async (_, sourceID, term): Promise<Array<S
         result: res
     }));
 });
-
-ipcMain.handle(
-    "set-reauth-google-tokens",
-    function (_, sourceID: VaultSourceID, tokens: { accessToken: string; refreshToken: string }) {
-        addGoogleTokens(sourceID, tokens);
-    }
-);
 
 ipcMain.handle("set-selected-source", async (_, sourceID: VaultSourceID) => {
     await setConfigValue("selectedSource", sourceID);
@@ -380,6 +400,4 @@ ipcMain.handle("unlock-source", async (evt, sourceID: VaultSourceID, password: s
     }
 });
 
-ipcMain.handle("write-clipboard", (_, text: string) => {
-    clipboard.writeText(text);
-});
+ipcMain.handle("write-clipboard", (_, text: string) => writeSecretToClipboard(String(text)));

@@ -1,5 +1,5 @@
-import { ipcRenderer } from "electron";
-import { UpdateInfo } from "electron-updater";
+import { ipcRenderer } from "../library/ipc";
+import type { UpdateInfo } from "electron-updater";
 import { Intent } from "@blueprintjs/core";
 import { setCurrentUpdate, setShowUpdateDialog } from "../state/update";
 import {

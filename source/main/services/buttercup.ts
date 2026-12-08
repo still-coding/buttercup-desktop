@@ -367,6 +367,12 @@ export async function toggleAutoUpdate(autoUpdateEnabled: boolean = true) {
 export async function unlockSource(sourceID: VaultSourceID, password: string) {
     const vaultManager = getVaultManager();
     const source = vaultManager.getSourceForID(sourceID);
+    if (source.type === "googledrive") {
+        // Sign-in relied on the closed upstream project's domain (audit 2026-12-08, 4)
+        throw new Error(
+            "Google Drive vaults are no longer supported. Remove this vault, then add the vault file again from Dropbox, WebDAV or a local file."
+        );
+    }
     try {
         await source.unlock(Credentials.fromPassword(password));
     } catch (err) {

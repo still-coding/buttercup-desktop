@@ -1,6 +1,5 @@
 import path from "path";
 import { BrowserWindow, BrowserWindowConstructorOptions } from "electron";
-import { enable as enableWebContents } from "@electron/remote/main";
 import { VaultSourceID } from "buttercup";
 import debounce from "debounce";
 import { getConfigValue, setConfigValue } from "./config";
@@ -36,9 +35,16 @@ async function createVaultWindow() {
         width,
         height,
         icon: getIconPath(),
+        // Audit 2026-12-08, finding 3: no Node or Electron in the page; the
+        // preload exposes a fixed set of IPC channels (shared/ipcChannels.ts)
         webPreferences: {
-            contextIsolation: false,
-            nodeIntegration: true,
+            contextIsolation: true,
+            nodeIntegration: false,
+            nodeIntegrationInSubFrames: false,
+            sandbox: true,
+            webSecurity: true,
+            webviewTag: false,
+            preload: path.join(getRootProjectPath(), "build/preload/index.js"),
             spellcheck: false
         }
     };
@@ -47,10 +53,13 @@ async function createVaultWindow() {
         config.y = y;
     }
     const win = new BrowserWindow(config);
+    const preferences: Preferences = await getConfigValue("preferences");
+    // Audit 2026-12-08, W2: out of screenshots, sharing and Recall
+    win.setContentProtection(preferences?.protectFromScreenCapture !== false);
     if (isMaximised) {
         win.maximize();
     }
-    enableWebContents(win.webContents);
+    guardWebContents(win);
     win.on("closed", () => {
         win.removeAllListeners();
         handleWindowClosed();
@@ -90,6 +99,37 @@ async function createVaultWindow() {
     const root = getRootProjectPath();
     win.loadFile(path.join(root, "build/renderer/index.html"));
     await loadedPromise;
+}
+
+/**
+ * The vault window only ever shows the bundled page: no navigation, no
+ * webviews, no permission grants (camera, notifications, ...)
+ */
+function guardWebContents(win: BrowserWindow) {
+    const contents = win.webContents;
+    contents.on("will-navigate", (event, url) => {
+        event.preventDefault();
+        // A plain link: show it in the browser instead (http/https/mailto only)
+        logInfo(`Blocked navigation of the vault window, opening externally: ${url}`);
+        openExternalSafely(url);
+    });
+    contents.on("will-redirect", (event, url) => {
+        event.preventDefault();
+        logErr(`Blocked redirect of the vault window to: ${url}`);
+    });
+    contents.on("will-attach-webview", (event) => {
+        event.preventDefault();
+        logErr("Blocked a webview in the vault window");
+    });
+    contents.session.setPermissionRequestHandler((_contents, _permission, callback) =>
+        callback(false)
+    );
+    contents.session.setPermissionCheckHandler(() => false);
+}
+
+export function applyScreenCaptureProtection(preferences: Preferences) {
+    const enabled = preferences?.protectFromScreenCapture !== false;
+    BrowserWindow.getAllWindows().forEach((win) => win.setContentProtection(enabled));
 }
 
 export function getMainWindow(): BrowserWindow {

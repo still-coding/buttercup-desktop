@@ -1,6 +1,6 @@
 {
   "name": "Buttercup",
-  "version": "2.30.0",
+  "version": "2.31.0",
   "description": "Buttercup Password Manager",
   "main": "build/main/index.js",
   "scripts": {
@@ -67,7 +67,7 @@
     "appId": "pw.buttercup.desktop",
     "asar": true,
     "productName": "Buttercup",
-    "copyright": "Copyright © Vault Garden",
+    "copyright": "Copyright \u00a9 Vault Garden",
     "files": [
       "build/**/*",
       "resources/**/*",
@@ -93,12 +93,6 @@
       "category": "Utility",
       "synopsis": "Free and Open Source Password Vault",
       "artifactName": "${productName}-${os}-${arch}.${ext}",
-      "mimeTypes": [
-        "x-scheme-handler/buttercup"
-      ],
-      "executableArgs": [
-        "%u"
-      ],
       "desktop": {
         "entry": {
           "Name": "Buttercup Password Manager",
@@ -153,14 +147,6 @@
         "height": 480
       }
     },
-    "protocols": [
-      {
-        "name": "buttercup",
-        "schemes": [
-          "buttercup"
-        ]
-      }
-    ],
     "directories": {
       "output": "dist"
     },
@@ -170,18 +156,6 @@
       "target": [
         {
           "target": "nsis",
-          "arch": [
-            "x64"
-          ]
-        },
-        {
-          "target": "portable",
-          "arch": [
-            "x64"
-          ]
-        },
-        {
-          "target": "7z",
           "arch": [
             "x64"
           ]
@@ -198,11 +172,7 @@
     "nsis": {
       "artifactName": "${productName}-${os}-x64-${version}-installer.${ext}",
       "oneClick": false,
-      "perMachine": false,
-      "include": "./resources/build/installer.nsh"
-    },
-    "portable": {
-      "artifactName": "${productName}-${os}-x64-${version}-portable.${ext}"
+      "perMachine": false
     }
   },
   "jest": {
@@ -246,10 +216,7 @@
     "@buttercup/dropbox-client": "^2.2.0",
     "@buttercup/exporter": "^1.1.0",
     "@buttercup/file-interface": "^3.0.1",
-    "@buttercup/google-oauth2-client": "^2.2.0",
-    "@buttercup/googledrive-client": "^2.3.0",
     "@buttercup/importer": "^3.1.0",
-    "@electron/remote": "^2.1.4",
     "buttercup": "npm:@still-coding/buttercup@^7.10.0",
     "debounce": "^1.2.1",
     "debounce-promise": "^3.1.2",
@@ -271,8 +238,7 @@
     "stacktracey": "^2.1.7",
     "statuses": "^2.0.1",
     "untildify": "^5.0.0",
-    "webdav": "^5.6.0",
-    "zod": "^3.23.8"
+    "webdav": "^5.12.0"
   },
   "devDependencies": {
     "@babel/core": "^7.24.7",
@@ -338,6 +304,8 @@
     "electron@45.6.1": true
   },
   "overrides": {
-    "buttercup": "npm:@still-coding/buttercup@^7.10.0"
+    "buttercup": "npm:@still-coding/buttercup@^7.10.0",
+    "xml2js": "^0.6.2",
+    "minimatch@>=11.0.0 <11.0.12": "11.0.12"
   }
 }

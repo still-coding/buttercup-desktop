@@ -7,6 +7,8 @@ import { naiveClone } from "../../shared/library/clone";
 
 const mkdir = pify(fs.mkdir);
 const readFile = pify(fs.readFile);
+const rename = pify(fs.rename);
+const unlink = pify(fs.unlink);
 const writeFile = pify(fs.writeFile);
 
 export class FileStorage extends StorageInterface {
@@ -92,8 +94,23 @@ export class FileStorage extends StorageInterface {
 
     async _putContents(data: Object): Promise<void> {
         return this._queue.channel("io").enqueue(async () => {
-            await mkdir(path.dirname(this._path), { recursive: true });
-            await writeFile(this._path, JSON.stringify(data));
+            // Owner-only, and never a half-written file: write a temporary
+            // file next to it, then rename over (audit 2026-12-08, finding 11)
+            await mkdir(path.dirname(this._path), { recursive: true, mode: 0o700 });
+            const temporary = `${this._path}.${process.pid}.${Date.now()}.tmp`;
+            await writeFile(temporary, JSON.stringify(data), { mode: 0o600, flag: "wx" });
+            try {
+                await rename(temporary, this._path);
+            } catch (err) {
+                await unlink(temporary).catch(() => {});
+                if (err.code !== "EPERM" && err.code !== "EACCES") throw err;
+                // Windows: the target is briefly locked (e.g. by a scanner)
+                await writeFile(this._path, JSON.stringify(data), { mode: 0o600 });
+            }
+            // Tighten files created by earlier versions
+            if (process.platform !== "win32") {
+                await pify(fs.chmod)(this._path, 0o600).catch(() => {});
+            }
         });
     }
 }

@@ -18,13 +18,28 @@ The Buttercup project has come to an end, and these repositories are in transiti
 
 Maintained for personal use at [still-coding/buttercup-desktop](https://github.com/still-coding/buttercup-desktop), with post-quantum hardening and vault format C (iocane/3).
 
+Verify a download before installing it (the builds aren't code-signed). Each release file carries a signed build-provenance attestation that ties it to this repository's release workflow:
+
+```
+gh attestation verify Buttercup-*-installer.exe --repo still-coding/buttercup-desktop
+gh attestation verify Buttercup-*.AppImage --repo still-coding/buttercup-desktop
+```
+
+Changes from upstream that you'll notice:
+
+* **No Google Drive.** Google Drive vaults can't be opened any more: download the vault file, then add it again from Dropbox, WebDAV or a local file (2.31).
+* **Dropbox uses this fork's own Dropbox app.** Vaults added before 2.31 still use the old upstream connection. Open each one, then go to *Vault settings → Dropbox → Reconnect Dropbox* once.
+* **No site icons.** Entries show built-in icons. The app makes no requests to buttercup.pw.
+* **Windows:** copied passwords are left out of clipboard history (Win+V) and cloud clipboard sync. If that ever fails, Buttercup falls back to a plain copy. To be sure, turn clipboard history off in *Settings → System → Clipboard*. Vault windows are hidden from screenshots, screen sharing and Recall. You can change this in *Preferences*.
+* **No portable Windows build.** The `BUTTERCUP_*` folder variables below still work.
+
 Known issues:
 
 * **macOS only:** master passwords stored by the old keytar-based Touch ID feature stay in the macOS Keychain after updating (service `pw.buttercup.desktop`, one entry per vault ID). Delete them with Keychain Access, or `security delete-generic-password -s pw.buttercup.desktop -a <vault id>`. The fork isn't built or tested on macOS (audit 2026-12-06, finding 5).
 
 ## About
 
-Buttercup is a free, open-source and cross-platform **password manager**, built on NodeJS with Typescript. It uses strong industry-standard encryption to protect your passwords and credentials (among other data you store in Buttercup vaults) at rest, within vault files (`.bcup`). Vaults can be loaded from and saved to a number of sources, such as the **local filesystem**, **Dropbox**, **Google Drive** or any **WebDAV**-enabled service (like _ownCloud_ or _Nextcloud_ ¹).
+Buttercup is a free, open-source and cross-platform **password manager**, built on NodeJS with Typescript. It uses strong industry-standard encryption to protect your passwords and credentials (among other data you store in Buttercup vaults) at rest, within vault files (`.bcup`). Vaults can be loaded from and saved to a number of sources, such as the **local filesystem**, **Dropbox** or any **WebDAV**-enabled service (like _ownCloud_ or _Nextcloud_ ¹).
 
 ### Why you need a password manager
 
@@ -72,11 +87,11 @@ Buttercup no longer provides 32bit builds, due to the complexity of supporting t
 
 ## Portability
 
-Buttercup provides a portable **Windows** version. Look for the release with the name `Buttercup-win-x64-2.0.0-portable.exe` where `2.0.0` is the version and `x64` is the architecture.
+This fork doesn't publish a portable **Windows** build. The variables below still move the app's folders.
 
 Although not explicitly portable, both the Mac **zip** and Linux **AppImage** formats are more or less standalone. They still write to the standard config/log destinations, however.
 
-To make the most of the portable version, some enviroment variables are required:
+These environment variables move the app's folders:
 
 | Enviroment Variables   | Description |
 |------------------------|-------------|
@@ -84,7 +99,7 @@ To make the most of the portable version, some enviroment variables are required
 | `BUTTERCUP_CONFIG_DIR` | Stores __user settings__, not allways needed but can be used to change config location or will default to BUTTERCUP_HOME_DIR `Optional: Only activates if BUTTERCUP_HOME_DIR is provided` |
 | `BUTTERCUP_TEMP_DIR`   | Same as BUTTERCUP_CONFIG_DIR but stores __temprory files__ `Optional: Only activates if BUTTERCUP_HOME_DIR is provided` |
 
-### Sample `ButtercupLauncher.bat` for Windows portable executable
+### Sample `ButtercupLauncher.bat` for Windows
 
 > This example stores user settings and cache on the portable folder, but stores temprory files on the host PC.
 
@@ -154,7 +169,7 @@ _Note that at this time, Buttercup only supports x64 (64 bit) machines._
 
 We provide an **AppImage** build for Linux, because it is the most desirable format for us to release. AppImages support auto-updating, a crucial feature (we feel) for a security application. The other build types do not.
 
-**Important:** Buttercup uses Electron to build its desktop application, which relies on [**AppImageLauncher**](https://github.com/TheAssassin/AppImageLauncher#readme) for correct integration of AppImages into the host OS. Features like **Google Drive** authentication and correct `.desktop` icon use is only performed when integrating via AppImageLauncher. We highly recommend that you install it.
+**Important:** Buttercup uses Electron to build its desktop application, which relies on [**AppImageLauncher**](https://github.com/TheAssassin/AppImageLauncher#readme) for correct integration of AppImages into the host OS. Correct `.desktop` icon use is only performed when integrating via AppImageLauncher. We highly recommend that you install it.
 
 We won't be supporting formats like Snapcraft, deb or rpm images as they do not align with our requirements. Issues requesting these formats will be closed immediately. Discussion on topics like this should be started on other social channels.
 

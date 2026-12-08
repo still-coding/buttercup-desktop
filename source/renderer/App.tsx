@@ -16,7 +16,6 @@ import { CreateNewFilePrompt } from "./components/standalone/CreateNewFilePrompt
 import { UpdateDialog } from "./components/standalone/UpdateDialog";
 import { AboutDialog } from "./components/standalone/AboutDialog";
 import { BiometricRegistrationDialog } from "./components/standalone/BiometricRegistrationDialog";
-import { GoogleReAuthDialog } from "./components/standalone/GoogleReAuthDialog";
 import { VaultSettingsDialog } from "./components/VaultSettingsDialog";
 import { useTheme } from "./hooks/theme";
 import { userCopiedText } from "./actions/clipboard";
@@ -56,7 +55,6 @@ export function App() {
                                 <AddVaultMenu />
                                 <PreferencesDialog />
                                 <VaultSettingsDialog />
-                                <GoogleReAuthDialog />
                                 <UpdateDialog />
                                 <AboutDialog />
                                 <BiometricRegistrationDialog />

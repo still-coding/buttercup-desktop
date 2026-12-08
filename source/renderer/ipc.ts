@@ -1,5 +1,5 @@
-import { ipcRenderer } from "electron";
-import { UpdateInfo } from "electron-updater";
+import { ipcRenderer } from "./library/ipc";
+import type { UpdateInfo } from "electron-updater";
 import { VaultSourceID } from "buttercup";
 import { VAULTS_STATE } from "./state/vaults";
 import { showAddVaultMenu } from "./state/addVault";
@@ -7,7 +7,6 @@ import { showPreferences } from "./state/preferences";
 import { showAbout } from "./state/about";
 import { setSearchVisible } from "./state/search";
 import { showRegistrationPrompt } from "./state/biometrics";
-import { setGoogleReAuthSource } from "./state/google";
 import { setBusy } from "./state/app";
 import { fetchUpdatedFacade } from "./actions/facade";
 import { unlockVaultSource } from "./actions/unlockVault";
@@ -23,15 +22,6 @@ import { UpdateProgressInfo, VaultSourceDescription } from "./types";
 
 ipcRenderer.on("add-vault", (evt) => {
     showAddVaultMenu(true);
-});
-
-ipcRenderer.on("google-reauth", (evt, sourceID: VaultSourceID) => {
-    if (!sourceID) {
-        logWarn("Google re-authentication requested with no source ID");
-        return;
-    }
-    logInfo(`Google re-authentication requested for source: ${sourceID}`);
-    setGoogleReAuthSource(sourceID);
 });
 
 ipcRenderer.on("notify-error", (_, message: string) => {

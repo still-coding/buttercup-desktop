@@ -233,6 +233,17 @@ export function PreferencesDialog() {
                     })}
                 />
             </FormGroup>
+            <FormGroup label={t("preferences.item.protect-screen-capture")}>
+                <Switch
+                    checked={preferences.protectFromScreenCapture !== false}
+                    label={t("preferences.item.protect-screen-capture-label")}
+                    onChange={(evt: React.ChangeEvent<HTMLInputElement>) => setPreferences({
+                        ...naiveClone(preferences),
+                        protectFromScreenCapture: evt.target.checked
+                    })}
+                />
+                <p>{t("preferences.item.protect-screen-capture-desc")}</p>
+            </FormGroup>
         </>
     );
     const pageUpdates = () => (

@@ -71,6 +71,8 @@ export interface Preferences {
     lockVaultsAfterTime: false | number;
     lockVaultsOnWindowClose: boolean;
     prereleaseUpdates: boolean;
+    /** Keep vault windows out of screenshots and screen sharing (Windows, macOS) */
+    protectFromScreenCapture: boolean;
     startMode: AppStartMode;
     startWithSession: boolean;
     uiTheme: ThemeSource;

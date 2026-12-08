@@ -1,4 +1,4 @@
-import { ipcRenderer } from "electron";
+import { ipcRenderer } from "../library/ipc";
 import debounce from "debounce";
 
 function handleActivity() {

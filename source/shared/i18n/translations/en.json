@@ -241,6 +241,9 @@
             "lock-vaults-after-time-desc": "Automatically lock vaults after some period of inactivity.",
             "lock-vaults-window-closed": "Lock vaults if vault window closed",
             "lock-vaults-window-closed-label": "Lock on close",
+            "protect-screen-capture": "Hide vault window from screen capture",
+            "protect-screen-capture-label": "Hide from screenshots and screen sharing",
+            "protect-screen-capture-desc": "Screenshots, screen recordings, screen sharing and Windows Recall show a blank window instead of your vault. Has no effect on Linux.",
             "pre-release": {
                 "description": "Allow Buttercup to update from the <strong>pre-release channel</strong> in addition to the stable channel. <strong>Use at your own risk</strong>. Pre-release versions are rarely stable and can corrupt vault contents and preferences.",
                 "label": "Enable the pre-release update channel",
@@ -314,12 +317,20 @@
         "title": "Vaults"
     },
     "vault-settings": {
+        "dropbox": {
+            "title": "Dropbox",
+            "description": "Vaults added before version 2.31 use Buttercup's old Dropbox connection, which can stop working at any time. Reconnect once to move this vault to this app's own connection: sign in to the Dropbox account the vault is stored in. The vault file stays where it is.",
+            "reconnect": "Reconnect Dropbox",
+            "reconnected": "Dropbox reconnected",
+            "waiting": "Finish signing in in your browser…"
+        },
         "backup": {
             "description": "Securely backup your vault locally when saving.",
             "path": {
                 "helper": "Leave blank for default path",
                 "label": "Backup Path",
-                "placeholder": "Absolute backup path"
+                "placeholder": "Absolute backup path",
+                "warning": "Backups are copies of your whole vault. Choose a folder only you can read: not a shared, synced or removable drive folder, unless you mean to keep copies there. Backups use the vault's current format and password."
             },
             "switch": "Enable local backups",
             "title": "Backup"

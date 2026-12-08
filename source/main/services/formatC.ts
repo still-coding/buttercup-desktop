@@ -16,7 +16,7 @@ import {
     setFormatCHooks
 } from "buttercup";
 import { getConfigValue, getVaultSettings, setConfigValue } from "./config";
-import { VAULTS_BACKUP_PATH } from "./storage";
+import { VAULTS_BACKUP_PATH, getVaultCacheStorage } from "./storage";
 import { getMainWindow } from "./windows";
 import { getVaultManager } from "./buttercup";
 import { logErr, logInfo, logWarn } from "../library/log";
@@ -403,6 +403,9 @@ export async function upgradeVaultToFormatC(
         }
         // From now on this vault must stay format C
         await setPin(sourceID, opened.fileId);
+        // Replace the offline copy (still the old format) with the new file
+        // (core's storeSourceOfflineCopy key)
+        await getVaultCacheStorage().setValue(`bcup_archivecache_${sourceID}`, written);
     } catch (err) {
         logErr(`Format C upgrade: verification failed for ${sourceID}`, err);
         throw new Error(t("format-c.error.verify-failed", { backup: backupPath }));

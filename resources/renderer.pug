@@ -3,6 +3,9 @@ html(lang="en")
     head
         title Buttercup
         meta(charset="utf-8")
+        //- Audit 2026-12-08, finding 3: only bundled code runs; no network
+        //- requests from the page (remote calls go through the main process)
+        meta(http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'")
         style(type="text/css").
             html, body, #root {
                 padding: 0;
@@ -13,4 +16,3 @@ html(lang="en")
             }
     body
         #root
-

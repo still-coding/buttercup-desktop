@@ -1,4 +1,4 @@
-import { ipcRenderer } from "electron";
+import { ipcRenderer } from "../library/ipc";
 
 export async function copyText(text: string) {
     await ipcRenderer.invoke("write-clipboard", text);

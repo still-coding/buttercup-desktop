@@ -4,12 +4,30 @@ import { useState as useHookState } from "@hookstate/core";
 import { Button, Card, Classes, Dialog, Intent } from "@blueprintjs/core";
 import { muteCurrentUpdate, startCurrentUpdate } from "../../services/update";
 import { CURRENT_UPDATE, SHOW_UPDATE_DIALOG } from "../../state/update";
-import { openLinkExternally } from "../../actions/link";
 import { t } from "../../../shared/i18n/trans";
 
 const ReleaseHeading = styled.h2`
     margin-top: 0px;
 `;
+const ReleaseNotes = styled.div`
+    white-space: pre-wrap;
+`;
+
+// Release notes are HTML from the release page: show their text only, never
+// markup (audit 2026-12-08, finding 3). DOMParser runs no scripts.
+function htmlToText(html: unknown): string {
+    if (typeof html !== "string") return "";
+    return new DOMParser().parseFromString(html, "text/html").body.textContent || "";
+}
+
+function releaseNotesText(notes: unknown): string {
+    if (Array.isArray(notes)) {
+        return notes
+            .map(item => `${item?.version ?? ""}\n${htmlToText(item?.note)}`.trim())
+            .join("\n\n");
+    }
+    return htmlToText(notes);
+}
 
 export function UpdateDialog() {
     const showDialogState = useHookState(SHOW_UPDATE_DIALOG);
@@ -25,28 +43,16 @@ export function UpdateDialog() {
         showDialogState.set(false);
         startCurrentUpdate();
     }, []);
-    const updateContentRef = useCallback(node => {
-        if (!node) return;
-        try {
-            const anchors = [...node.getElementsByTagName("a")];
-            anchors.forEach(anchor => {
-                anchor.addEventListener("click", event => {
-                    event.preventDefault();
-                    openLinkExternally(event.target.href);
-                });
-            });
-        } catch (err) {}
-    }, []);
     return (
         <Dialog isOpen={showDialogState.get() && !!currentUpdateState.get()} onClose={close}>
             <div className={Classes.DIALOG_HEADER}>{t("update.dialog.title", { version })}</div>
             <div className={Classes.DIALOG_BODY}>
                 {currentUpdate && (
-                    <ReleaseHeading dangerouslySetInnerHTML={{ __html: currentUpdate.releaseName }} />
+                    <ReleaseHeading>{htmlToText(currentUpdate.releaseName)}</ReleaseHeading>
                 )}
                 {currentUpdate && (
                     <Card>
-                        <div dangerouslySetInnerHTML={{ __html: currentUpdate.releaseNotes as string }} ref={updateContentRef} />
+                        <ReleaseNotes>{releaseNotesText(currentUpdate.releaseNotes)}</ReleaseNotes>
                     </Card>
                 )}
             </div>
