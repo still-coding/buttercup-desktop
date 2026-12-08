@@ -67,7 +67,7 @@
     "appId": "pw.buttercup.desktop",
     "asar": true,
     "productName": "Buttercup",
-    "copyright": "Copyright \u00a9 Vault Garden",
+    "copyright": "Copyright © Vault Garden",
     "files": [
       "build/**/*",
       "resources/**/*",
@@ -209,7 +209,10 @@
       ],
       "\\.[jt]sx?$": "babel-jest"
     },
-    "transformIgnorePatterns": []
+    "transformIgnorePatterns": [],
+    "moduleNameMapper": {
+      "^csv-parse/lib/sync$": "<rootDir>/source/main/library/csvParseSync.js"
+    }
   },
   "dependencies": {
     "@buttercup/channel-queue": "^1.2.0",
@@ -226,7 +229,7 @@
     "eventemitter3": "^4.0.7",
     "execution-time": "^1.4.1",
     "hash-wasm": "4.13.0",
-    "i18next": "^23.11.5",
+    "i18next": "^27.2.11",
     "iocane": "npm:@still-coding/iocane@^5.6.0",
     "layerr": "^2.0.1",
     "log-rotate": "^0.2.8",
@@ -306,6 +309,7 @@
   "overrides": {
     "buttercup": "npm:@still-coding/buttercup@^7.11.0",
     "xml2js": "^0.6.2",
-    "minimatch@>=11.0.0 <11.0.12": "11.0.12"
+    "minimatch@>=11.0.0 <11.0.12": "11.0.12",
+    "csv-parse": "7.0.3"
   }
 }

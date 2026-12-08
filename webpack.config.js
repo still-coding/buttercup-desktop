@@ -49,6 +49,13 @@ module.exports = [
         },
 
         resolve: {
+            alias: {
+                // csv-parse 7 for @buttercup/importer (see the shim)
+                "csv-parse/lib/sync$": path.resolve(
+                    __dirname,
+                    "./source/main/library/csvParseSync.js"
+                )
+            },
             extensions: [".ts", ".js"]
         },
 
