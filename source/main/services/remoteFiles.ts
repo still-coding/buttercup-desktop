@@ -1,6 +1,6 @@
 import { randomBytes } from "crypto";
 import { DropboxInterface, FileSystemInterface } from "@buttercup/file-interface";
-import { DropboxClient } from "@buttercup/dropbox-client";
+import { DropboxClient } from "buttercup";
 import { SourceType } from "../types";
 
 // Remote file browsing for the add-vault dialog runs here, in the main
