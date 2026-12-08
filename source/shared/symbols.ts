@@ -32,7 +32,7 @@ export const DEFAULT_LANGUAGE = "en";
  * public. Sign-in redirects to a one-shot listener on the loopback interface;
  * Dropbox accepts plain http only for "localhost" and needs the exact URI.
  */
-export const DROPBOX_APP_KEY = "";
+export const DROPBOX_APP_KEY = "kmempefq846k0u3";
 export const DROPBOX_REDIRECT_PORT = 53789;
 export const DROPBOX_REDIRECT_URI = `http://localhost:${DROPBOX_REDIRECT_PORT}/dropbox`;
 export const ICON_UPLOAD = "upload";
