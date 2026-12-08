@@ -10,7 +10,6 @@ import {
 import { getLanguage } from "../../shared/library/i18n";
 import { getOSLocale } from "./i18n";
 import { getPreferences } from "./preferences";
-import { applyCurrentUpdateState, applyReadyUpdateState } from "./update";
 import { initialisePresence } from "./presence";
 // import { changeLanguage as changeUiLangage } from "@buttercup/ui";
 
@@ -40,7 +39,5 @@ async function initialiseInternal(rootElement: HTMLElement) {
     logInfo("Window opened and initialised");
     attachUpdatedListener();
     updateBodyTheme(getThemeType());
-    await applyCurrentUpdateState();
-    await applyReadyUpdateState();
     initialisePresence(rootElement);
 }

@@ -44,7 +44,6 @@ export const PREFERENCES_DEFAULT: Preferences = {
     language: null,
     lockVaultsAfterTime: 600, // seconds
     lockVaultsOnWindowClose: true,
-    prereleaseUpdates: false,
     protectFromScreenCapture: true,
     startMode: AppStartMode.None,
     startWithSession: false,

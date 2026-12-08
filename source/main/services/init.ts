@@ -16,7 +16,6 @@ import {
 import { getOSLocale } from "./locale";
 import { isPortable } from "../library/portability";
 import { getLogPath } from "./log";
-import { startUpdateWatcher } from "./update";
 import { processLaunchConfiguration } from "./arguments";
 import { supportsBiometricUnlock } from "./biometrics";
 import { startAutoVaultLockTimer } from "./autoLock";
@@ -62,7 +61,6 @@ export async function initialise() {
     await applyCurrentTheme();
     logInfo(`Portable mode: ${isPortable() ? "yes" : "no"}`);
     logInfo(`Biometrics: ${supportsBiometricUnlock() ? "yes" : "no"}`);
-    setTimeout(() => startUpdateWatcher(), 0);
     logInfo(
         `Auto-lock: ${
             preferences.lockVaultsAfterTime ? preferences.lockVaultsAfterTime + "s" : "no"

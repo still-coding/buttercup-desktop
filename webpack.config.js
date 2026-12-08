@@ -15,15 +15,10 @@ module.exports = [
 
         entry: path.resolve(__dirname, "./source/main/index.ts"),
 
-        externals: [
-            "delayable-setinterval",
-            "electron",
-            "electron-builder",
-            "electron-updater",
-            "os-locale",
-            "stacktracey",
-            "zod"
-        ].reduce((output, name) => ({ ...output, [name]: name }), {}),
+        externals: ["electron", "electron-builder", "os-locale", "stacktracey", "zod"].reduce(
+            (output, name) => ({ ...output, [name]: name }),
+            {}
+        ),
 
         module: {
             rules: [

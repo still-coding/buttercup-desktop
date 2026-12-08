@@ -1,7 +1,20 @@
 import * as React from "react";
 import styled from "styled-components";
 import { useState as useHookState } from "@hookstate/core";
-import { Alignment, Button, ButtonGroup, Callout, Classes, Dialog, FormGroup, Intent, MenuItem, Radio, RadioGroup, Slider, Switch } from "@blueprintjs/core";
+import {
+    Alignment,
+    Button,
+    ButtonGroup,
+    Classes,
+    Dialog,
+    FormGroup,
+    Intent,
+    MenuItem,
+    Radio,
+    RadioGroup,
+    Slider,
+    Switch
+} from "@blueprintjs/core";
 import { Select } from "@blueprintjs/select";
 import ms from "ms";
 import prettyMS from "pretty-ms";
@@ -25,7 +38,6 @@ const LANG_AUTO_NAME = "Auto (OS)";
 const LOCK_VAULTS_TIME_MAX = ms("1d") / 1000;
 const PAGE_GENERAL = "general";
 const PAGE_SECURITY = "security";
-const PAGE_UPDATES = "updates";
 const THEME_AUTO_NAME = "Auto (OS)";
 
 const DialogFreeWidth = styled(Dialog)`
@@ -63,14 +75,17 @@ export function PreferencesDialog() {
     const [dirty, setDirty] = useState(false);
     const [preferences, _setPreferences] = useState<Preferences>(naiveClone(PREFERENCES_DEFAULT));
     const [languages, setLanguages] = useState<Array<Language>>([]);
-    const setPreferences = useCallback((prefs: Preferences) => {
-        _setPreferences(prefs);
-        setDirty(true);
-    }, [_setPreferences]);
+    const setPreferences = useCallback(
+        (prefs: Preferences) => {
+            _setPreferences(prefs);
+            setDirty(true);
+        },
+        [_setPreferences]
+    );
     const selectedLanguageName = useMemo(() => {
         if (languages.length === 0 || !preferences.language) return LANG_AUTO_NAME;
-        const lang = languages.find(lang => lang.slug === preferences.language);
-        return lang && lang.name || LANG_AUTO_NAME;
+        const lang = languages.find((lang) => lang.slug === preferences.language);
+        return (lang && lang.name) || LANG_AUTO_NAME;
     }, [preferences, languages]);
     const close = useCallback(() => {
         setShowPreferences(false);
@@ -86,7 +101,7 @@ export function PreferencesDialog() {
                 setBusy(false);
                 close();
             })
-            .catch(err => {
+            .catch((err) => {
                 setBusy(false);
                 showError(t("notification.error.preferences-save"));
                 logErr("Failed saving preferences", err);
@@ -94,17 +109,17 @@ export function PreferencesDialog() {
     }, [preferences]);
     useEffect(() => {
         getPreferences()
-            .then(prefs => {
+            .then((prefs) => {
                 _setPreferences(naiveClone(prefs));
                 setDirty(false);
             })
-            .catch(err => {
+            .catch((err) => {
                 showError(t("notification.error.preferences-load"));
                 logErr("Failed loading preferences", err);
                 setShowPreferences(false);
             });
         getAvailableLanguages()
-            .then(langs => {
+            .then((langs) => {
                 setLanguages([
                     {
                         name: LANG_AUTO_NAME,
@@ -113,7 +128,7 @@ export function PreferencesDialog() {
                     ...langs
                 ]);
             })
-            .catch(err => {
+            .catch((err) => {
                 showError(t("notification.error.languages-load"));
                 logErr("Failed loading languages", err);
                 setShowPreferences(false);
@@ -134,15 +149,14 @@ export function PreferencesDialog() {
                             text={item.name}
                         />
                     )}
-                    onItemSelect={(item: Language) => setPreferences({
-                        ...naiveClone(preferences),
-                        language: item.slug
-                    })}
+                    onItemSelect={(item: Language) =>
+                        setPreferences({
+                            ...naiveClone(preferences),
+                            language: item.slug
+                        })
+                    }
                 >
-                    <Button
-                        text={selectedLanguageName}
-                        rightIcon="double-caret-vertical"
-                    />
+                    <Button text={selectedLanguageName} rightIcon="double-caret-vertical" />
                 </LanguageSelect>
             </FormGroup>
             <FormGroup label={t("preferences.item.theme")}>
@@ -154,16 +168,30 @@ export function PreferencesDialog() {
                             icon={item === ThemeSource.System ? "modal-filled" : null}
                             key={item || "none"}
                             onClick={handleClick}
-                            text={item === ThemeSource.System ? THEME_AUTO_NAME : item === ThemeSource.Dark ? t("theme.dark") : t("theme.light")}
+                            text={
+                                item === ThemeSource.System
+                                    ? THEME_AUTO_NAME
+                                    : item === ThemeSource.Dark
+                                      ? t("theme.dark")
+                                      : t("theme.light")
+                            }
                         />
                     )}
-                    onItemSelect={(item: ThemeSource) => setPreferences({
-                        ...naiveClone(preferences),
-                        uiTheme: item
-                    })}
+                    onItemSelect={(item: ThemeSource) =>
+                        setPreferences({
+                            ...naiveClone(preferences),
+                            uiTheme: item
+                        })
+                    }
                 >
                     <Button
-                        text={preferences.uiTheme === ThemeSource.System ? THEME_AUTO_NAME : preferences.uiTheme === ThemeSource.Dark ? t("theme.dark") : t("theme.light")}
+                        text={
+                            preferences.uiTheme === ThemeSource.System
+                                ? THEME_AUTO_NAME
+                                : preferences.uiTheme === ThemeSource.Dark
+                                  ? t("theme.dark")
+                                  : t("theme.light")
+                        }
                         rightIcon="double-caret-vertical"
                     />
                 </ThemeSelect>
@@ -172,22 +200,35 @@ export function PreferencesDialog() {
                 <Switch
                     checked={preferences.startWithSession}
                     label={t("preferences.item.startup-options.start-with-session")}
-                    onChange={(evt: React.ChangeEvent<HTMLInputElement>) => setPreferences({
-                        ...naiveClone(preferences),
-                        startWithSession: evt.target.checked,
-                    })}
+                    onChange={(evt: React.ChangeEvent<HTMLInputElement>) =>
+                        setPreferences({
+                            ...naiveClone(preferences),
+                            startWithSession: evt.target.checked
+                        })
+                    }
                 />
                 <RadioGroup
                     label={t("preferences.item.startup-options.background.title")}
-                    onChange={(evt: React.FormEvent<HTMLInputElement>) => setPreferences({
-                        ...naiveClone(preferences),
-                        startMode: evt.currentTarget.value as AppStartMode
-                    })}
+                    onChange={(evt: React.FormEvent<HTMLInputElement>) =>
+                        setPreferences({
+                            ...naiveClone(preferences),
+                            startMode: evt.currentTarget.value as AppStartMode
+                        })
+                    }
                     selectedValue={preferences.startMode}
                 >
-                    <Radio label={t("preferences.item.startup-options.background.mode-none")} value={AppStartMode.None} />
-                    <Radio label={t("preferences.item.startup-options.background.mode-hidden-boot")} value={AppStartMode.HiddenOnBoot} />
-                    <Radio label={t("preferences.item.startup-options.background.mode-hidden-always")} value={AppStartMode.HiddenAlways} />
+                    <Radio
+                        label={t("preferences.item.startup-options.background.mode-none")}
+                        value={AppStartMode.None}
+                    />
+                    <Radio
+                        label={t("preferences.item.startup-options.background.mode-hidden-boot")}
+                        value={AppStartMode.HiddenOnBoot}
+                    />
+                    <Radio
+                        label={t("preferences.item.startup-options.background.mode-hidden-always")}
+                        value={AppStartMode.HiddenAlways}
+                    />
                 </RadioGroup>
             </FormGroup>
         </>
@@ -196,30 +237,42 @@ export function PreferencesDialog() {
         <>
             <FormGroup label={t("preferences.item.clear-clipboard")}>
                 <Slider
-                    labelRenderer={value => value > 0 ? prettyMS(value * 1000) : "Off"}
+                    labelRenderer={(value) => (value > 0 ? prettyMS(value * 1000) : "Off")}
                     labelStepSize={60 * 5}
                     max={AUTO_CLEAR_CP_MAX}
                     min={0}
-                    onChange={value => setPreferences({
-                        ...naiveClone(preferences),
-                        autoClearClipboard: value === 0 ? false : value
-                    })}
+                    onChange={(value) =>
+                        setPreferences({
+                            ...naiveClone(preferences),
+                            autoClearClipboard: value === 0 ? false : value
+                        })
+                    }
                     stepSize={30}
-                    value={preferences.autoClearClipboard === false ? 0 : preferences.autoClearClipboard}
+                    value={
+                        preferences.autoClearClipboard === false
+                            ? 0
+                            : preferences.autoClearClipboard
+                    }
                 />
             </FormGroup>
             <FormGroup label={t("preferences.item.lock-vaults-after-time")}>
                 <Slider
-                    labelRenderer={value => value > 0 ? prettyMS(value * 1000) : "Off"}
+                    labelRenderer={(value) => (value > 0 ? prettyMS(value * 1000) : "Off")}
                     labelStepSize={ms("1h") / 1000}
                     max={LOCK_VAULTS_TIME_MAX}
                     min={0}
-                    onChange={value => setPreferences({
-                        ...naiveClone(preferences),
-                        lockVaultsAfterTime: value === 0 ? false : value
-                    })}
+                    onChange={(value) =>
+                        setPreferences({
+                            ...naiveClone(preferences),
+                            lockVaultsAfterTime: value === 0 ? false : value
+                        })
+                    }
                     stepSize={60}
-                    value={preferences.lockVaultsAfterTime === false ? 0 : preferences.lockVaultsAfterTime}
+                    value={
+                        preferences.lockVaultsAfterTime === false
+                            ? 0
+                            : preferences.lockVaultsAfterTime
+                    }
                 />
                 <p>{t("preferences.item.lock-vaults-after-time-desc")}</p>
             </FormGroup>
@@ -227,39 +280,26 @@ export function PreferencesDialog() {
                 <Switch
                     checked={preferences.lockVaultsOnWindowClose}
                     label={t("preferences.item.lock-vaults-window-closed-label")}
-                    onChange={(evt: React.ChangeEvent<HTMLInputElement>) => setPreferences({
-                        ...naiveClone(preferences),
-                        lockVaultsOnWindowClose: evt.target.checked
-                    })}
+                    onChange={(evt: React.ChangeEvent<HTMLInputElement>) =>
+                        setPreferences({
+                            ...naiveClone(preferences),
+                            lockVaultsOnWindowClose: evt.target.checked
+                        })
+                    }
                 />
             </FormGroup>
             <FormGroup label={t("preferences.item.protect-screen-capture")}>
                 <Switch
                     checked={preferences.protectFromScreenCapture !== false}
                     label={t("preferences.item.protect-screen-capture-label")}
-                    onChange={(evt: React.ChangeEvent<HTMLInputElement>) => setPreferences({
-                        ...naiveClone(preferences),
-                        protectFromScreenCapture: evt.target.checked
-                    })}
+                    onChange={(evt: React.ChangeEvent<HTMLInputElement>) =>
+                        setPreferences({
+                            ...naiveClone(preferences),
+                            protectFromScreenCapture: evt.target.checked
+                        })
+                    }
                 />
                 <p>{t("preferences.item.protect-screen-capture-desc")}</p>
-            </FormGroup>
-        </>
-    );
-    const pageUpdates = () => (
-        <>
-            <FormGroup label={t("preferences.item.pre-release.title")}>
-                <Callout icon="lab-test" intent={Intent.WARNING}>
-                    <div dangerouslySetInnerHTML={{ __html: t("preferences.item.pre-release.description") }} />
-                </Callout>
-                <Switch
-                    checked={preferences.prereleaseUpdates}
-                    label={t("preferences.item.pre-release.label")}
-                    onChange={(evt: React.ChangeEvent<HTMLInputElement>) => setPreferences({
-                        ...naiveClone(preferences),
-                        prereleaseUpdates: evt.target.checked
-                    })}
-                />
             </FormGroup>
         </>
     );
@@ -271,10 +311,7 @@ export function PreferencesDialog() {
                 {showPreferences.get() && (
                     <PreferencesContent>
                         <PreferencesSidebar>
-                            <PreferencesMenu
-                                alignText={Alignment.LEFT}
-                                vertical
-                            >
+                            <PreferencesMenu alignText={Alignment.LEFT} vertical>
                                 <Button
                                     active={currentPage === PAGE_GENERAL}
                                     icon="modal"
@@ -287,18 +324,11 @@ export function PreferencesDialog() {
                                     onClick={() => setCurrentPage(PAGE_SECURITY)}
                                     text={t("preferences.section.security")}
                                 />
-                                <Button
-                                    active={currentPage === PAGE_UPDATES}
-                                    icon="updated"
-                                    onClick={() => setCurrentPage(PAGE_UPDATES)}
-                                    text={t("preferences.section.updates")}
-                                />
                             </PreferencesMenu>
                         </PreferencesSidebar>
                         <PageContent>
                             {currentPage === PAGE_GENERAL && pageGeneral()}
                             {currentPage === PAGE_SECURITY && pageSecurity()}
-                            {currentPage === PAGE_UPDATES && pageUpdates()}
                         </PageContent>
                     </PreferencesContent>
                 )}
@@ -313,10 +343,7 @@ export function PreferencesDialog() {
                     >
                         {t("preferences.button.save")}
                     </Button>
-                    <Button
-                        onClick={close}
-                        title={t("preferences.button.cancel-title")}
-                    >
+                    <Button onClick={close} title={t("preferences.button.cancel-title")}>
                         {t("preferences.button.cancel")}
                     </Button>
                 </div>

@@ -36,13 +36,6 @@ import {
 } from "./services/config";
 import { getOSLocale } from "./services/locale";
 import { searchSingleVault } from "./services/search";
-import {
-    getCurrentUpdate,
-    getReadyUpdate,
-    installUpdate,
-    muteUpdate,
-    startUpdate
-} from "./services/update";
 import { getLastSourceID, setLastSourceID } from "./services/lastVault";
 import {
     enableSourceBiometricUnlock,
@@ -244,8 +237,6 @@ ipcMain.handle("get-biometric-source-password", async (_, sourceID: VaultSourceI
     return getSourcePasswordViaBiometrics(sourceID);
 });
 
-ipcMain.handle("get-current-update", getCurrentUpdate);
-
 ipcMain.handle("get-existing-vault-filename", async (evt) => {
     const win = BrowserWindow.fromWebContents(evt.sender);
     if (!win) {
@@ -265,8 +256,6 @@ ipcMain.handle("get-new-vault-filename", async (evt) => {
     const filename = await showNewFileVaultDialog(win as BrowserWindow);
     return filename;
 });
-
-ipcMain.handle("get-ready-update", getReadyUpdate);
 
 ipcMain.handle("get-selected-source", async () => {
     const sourceID = await getConfigValue("selectedSource");
@@ -290,10 +279,6 @@ ipcMain.handle("get-vault-settings", async (evt, sourceID: VaultSourceID) => {
     const settings = await getVaultSettings(sourceID);
     return settings;
 });
-
-ipcMain.handle("install-update", installUpdate);
-
-ipcMain.handle("mute-current-update", muteUpdate);
 
 ipcMain.handle("dropbox-sign-in", () => signInToDropbox());
 
@@ -368,10 +353,6 @@ ipcMain.handle(
         await setVaultSettings(sourceID, vaultSettings);
     }
 );
-
-ipcMain.handle("start-current-update", async () => {
-    await startUpdate();
-});
 
 ipcMain.handle("toggle-auto-update", async (_, enable: boolean) => {
     await toggleAutoUpdate(enable);
