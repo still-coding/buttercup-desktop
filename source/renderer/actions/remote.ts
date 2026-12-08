@@ -27,13 +27,10 @@ export async function cancelDropboxSignIn(): Promise<void> {
     await ipcRenderer.invoke("dropbox-sign-in-cancel");
 }
 
-/**
- * Connect for browsing (WebDAV is tested on connect). Requests run in the
- * main process; this window only gets a handle.
- */
+/** Connect for browsing in the main process; this window only gets a handle. */
 export async function connectRemote(
     type: SourceType,
-    settings: { endpoint?: string; username?: string; password?: string; token?: string }
+    settings: { token?: string }
 ): Promise<RemoteFileBrowser> {
     const id: string = await ipcRenderer.invoke("remote-connect", type, settings);
     return {

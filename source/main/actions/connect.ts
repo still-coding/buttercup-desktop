@@ -11,8 +11,6 @@ export async function addVaultFromPayload(payload: AddVaultPayload): Promise<Vau
     switch (payload.datasourceConfig.type) {
         case SourceType.Dropbox:
         /* falls-through */
-        case SourceType.WebDAV:
-        /* falls-through */
         case SourceType.File: {
             credentials = Credentials.fromDatasource(
                 payload.datasourceConfig,

@@ -27,7 +27,8 @@ gh attestation verify Buttercup-*.AppImage --repo still-coding/buttercup-desktop
 
 Changes from upstream that you'll notice:
 
-* **No Google Drive.** Google Drive vaults can't be opened any more: download the vault file, then add it again from Dropbox, WebDAV or a local file (2.31).
+* **No Google Drive.** Google Drive vaults can't be opened any more: download the vault file, then add it again from Dropbox or a local file (2.31).
+* **No WebDAV.** WebDAV vaults can't be opened any more: download the vault file, then add it again from Dropbox or a local file.
 * **Dropbox uses this fork's own Dropbox app.** Vaults added before 2.31 still use the old upstream connection. Open each one, then go to *Vault settings → Dropbox → Reconnect Dropbox* once.
 * **No site icons.** Entries show built-in icons. The app makes no requests to buttercup.pw.
 * **Windows:** copied passwords are left out of clipboard history (Win+V) and cloud clipboard sync. If that ever fails, Buttercup falls back to a plain copy. To be sure, turn clipboard history off in *Settings → System → Clipboard*. Vault windows are hidden from screenshots, screen sharing and Recall. You can change this in *Preferences*.
@@ -39,7 +40,7 @@ Known issues:
 
 ## About
 
-Buttercup is a free, open-source and cross-platform **password manager**, built on NodeJS with Typescript. It uses strong industry-standard encryption to protect your passwords and credentials (among other data you store in Buttercup vaults) at rest, within vault files (`.bcup`). Vaults can be loaded from and saved to a number of sources, such as the **local filesystem**, **Dropbox** or any **WebDAV**-enabled service (like _ownCloud_ or _Nextcloud_ ¹).
+Buttercup is a free, open-source and cross-platform **password manager**, built on NodeJS with Typescript. It uses strong industry-standard encryption to protect your passwords and credentials (among other data you store in Buttercup vaults) at rest, within vault files (`.bcup`). Vaults can be loaded from and saved to the **local filesystem** or **Dropbox**.
 
 ### Why you need a password manager
 
@@ -230,5 +231,4 @@ Support this project by becoming a sponsor. Your logo will show up here with a l
 
 ## Notes and Caveats
 
- * ¹ External services like Nextcloud and ownCloud must be configured correctly to support access via the web (using WebDAV). CORS must permit access from any source.
  * ² Buttercup (including MadDev Oy) is not affiliated with any of the companies represented in screenshots or preview images.

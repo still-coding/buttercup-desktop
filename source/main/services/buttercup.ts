@@ -372,7 +372,12 @@ export async function unlockSource(sourceID: VaultSourceID, password: string) {
     if (source.type === "googledrive") {
         // Sign-in relied on the closed upstream project's domain (audit 2026-12-08, 4)
         throw new Error(
-            "Google Drive vaults are no longer supported. Remove this vault, then add the vault file again from Dropbox, WebDAV or a local file."
+            "Google Drive vaults are no longer supported. Remove this vault, then add the vault file again from Dropbox or a local file."
+        );
+    }
+    if (source.type === "webdav") {
+        throw new Error(
+            "WebDAV vaults are no longer supported. Remove this vault, then add the vault file again from Dropbox or a local file."
         );
     }
     try {

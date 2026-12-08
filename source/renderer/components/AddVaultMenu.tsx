@@ -1,9 +1,8 @@
 import * as React from "react";
 import styled from "styled-components";
-import { Button, Card, Classes, Dialog, Elevation, FormGroup, InputGroup, Intent } from "@blueprintjs/core";
+import { Button, Card, Classes, Dialog, Elevation, InputGroup, Intent } from "@blueprintjs/core";
 import { useState as useHookState } from "@hookstate/core";
 import { SHOW_ADD_VAULT } from "../state/addVault";
-import { setBusy } from "../state/app";
 import {
     RemoteFileBrowser,
     cancelDropboxSignIn,
@@ -18,17 +17,11 @@ import { getIconForProvider } from "../library/icons";
 import { t } from "../../shared/i18n/trans";
 import { DatasourceConfig, SourceType } from "../types";
 
-interface WebDAVCredentialsState {
-    url: string;
-    username: string;
-    password: string;
-}
-
 const { useCallback, useEffect, useState } = React;
 
-/** POSIX-style join for remote (Dropbox/WebDAV) paths */
+/** POSIX-style join for Dropbox paths */
 function joinRemotePath(parent: string, name: string): string {
-    const parts = `${parent}/${name}`.split("/").filter(part => part.length > 0 && part !== ".");
+    const parts = `${parent}/${name}`.split("/").filter((part) => part.length > 0 && part !== ".");
     const out: Array<string> = [];
     for (const part of parts) {
         if (part === "..") out.pop();
@@ -38,7 +31,6 @@ function joinRemotePath(parent: string, name: string): string {
 }
 
 const EMPTY_DATASOURCE_CONFIG: DatasourceConfig = { type: null };
-const EMPTY_WEBDAV_CREDENTIALS: WebDAVCredentialsState = { url: "", username: "", password: "" };
 const PAGE_TYPE = "type";
 const PAGE_AUTH = "auth";
 const PAGE_CHOOSE = "choose";
@@ -54,11 +46,6 @@ const VAULT_TYPES = [
         i18n: "source-type.dropbox",
         type: SourceType.Dropbox,
         icon: getIconForProvider(SourceType.Dropbox)
-    },
-    {
-        i18n: "source-type.webdav",
-        type: SourceType.WebDAV,
-        icon: getIconForProvider(SourceType.WebDAV)
     }
 ];
 
@@ -100,28 +87,18 @@ const TypeText = styled.div`
     text-align: center;
     color: grey;
 `;
-const WideFormGroup = styled(FormGroup)`
-    display: flex;
-    justify-content: center;
-    input {
-        width: 350px !important;
-    }
-    label {
-        width: 130px !important;
-    }
-`;
-
 export function AddVaultMenu() {
     const showAddVault = useHookState(SHOW_ADD_VAULT);
     const [previousShowAddVault, setPreviousShowAddVault] = useState(false);
     const [currentPage, setCurrentPage] = useState(PAGE_TYPE);
     const [selectedType, setSelectedType] = useState<SourceType | null>(null);
     const [selectedRemotePath, setSelectedRemotePath] = useState<string | null>(null);
-    const [datasourcePayload, setDatasourcePayload] = useState<DatasourceConfig>({ ...EMPTY_DATASOURCE_CONFIG });
+    const [datasourcePayload, setDatasourcePayload] = useState<DatasourceConfig>({
+        ...EMPTY_DATASOURCE_CONFIG
+    });
     const [fsInstance, setFsInstance] = useState<RemoteFileBrowser | null>(null);
     const [createNew, setCreateNew] = useState(false);
     const [vaultPassword, setVaultPassword] = useState("");
-    const [webdavCredentials, setWebDAVCredentials] = useState<WebDAVCredentialsState>({ ...EMPTY_WEBDAV_CREDENTIALS });
     const [vaultFilenameOverride, setVaultFilenameOverride] = useState<string | null>(null);
     useEffect(() => {
         const newValue = showAddVault.get();
@@ -135,113 +112,82 @@ export function AddVaultMenu() {
     const close = useCallback(() => {
         showAddVault.set(false);
         cancelDropboxSignIn().catch(() => {});
-        setFsInstance(current => {
+        setFsInstance((current) => {
             disconnectRemote(current).catch(() => {});
             return null;
         });
         setCurrentPage(PAGE_TYPE);
         setDatasourcePayload({ ...EMPTY_DATASOURCE_CONFIG });
-        setWebDAVCredentials({ ...EMPTY_WEBDAV_CREDENTIALS });
         setVaultPassword("");
         setVaultFilenameOverride(null);
     }, []);
-    const handleVaultTypeClick = useCallback(async type => {
-        setSelectedType(type);
-        if (type === SourceType.File) {
-            setCurrentPage(PAGE_AUTH);
-            const result = await getFileVaultParameters();
-            if (!result) {
-                close();
-                return;
-            }
-            const { filename, createNew } = result;
-            if (!filename) {
-                close();
-                return;
-            }
-            setDatasourcePayload({
-                ...datasourcePayload,
-                type,
-                path: filename
-            });
-            setCreateNew(createNew);
-            setCurrentPage(PAGE_CONFIRM);
-        } else if (type === SourceType.Dropbox) {
-            setCurrentPage(PAGE_AUTH);
-            let signIn = null;
-            try {
-                signIn = await signInToDropbox();
-                if (signIn) {
-                    setFsInstance(await connectRemote(type, { token: signIn.token }));
+    const handleVaultTypeClick = useCallback(
+        async (type) => {
+            setSelectedType(type);
+            if (type === SourceType.File) {
+                setCurrentPage(PAGE_AUTH);
+                const result = await getFileVaultParameters();
+                if (!result) {
+                    close();
+                    return;
                 }
-            } catch (err) {
-                showError(err.message);
-            }
-            if (!signIn) {
-                close();
-                return;
-            }
-            setDatasourcePayload({
-                ...datasourcePayload,
-                type,
-                token: signIn.token,
-                refreshToken: signIn.refreshToken,
-                appKey: signIn.appKey
-            });
-            setCurrentPage(PAGE_CHOOSE);
-        } else if (type === SourceType.WebDAV) {
-            setDatasourcePayload({
-                ...datasourcePayload,
-                type
-            });
-            setCurrentPage(PAGE_AUTH);
-        }
-    }, [datasourcePayload]);
-    const handleAuthSubmit = useCallback(async () => {
-        if (selectedType === SourceType.WebDAV) {
-            const newPayload = {
-                endpoint: webdavCredentials.url
-            };
-            if (webdavCredentials.username && webdavCredentials.password) {
-                Object.assign(newPayload, {
-                    username: webdavCredentials.username,
-                    password: webdavCredentials.password
+                const { filename, createNew } = result;
+                if (!filename) {
+                    close();
+                    return;
+                }
+                setDatasourcePayload({
+                    ...datasourcePayload,
+                    type,
+                    path: filename
                 });
+                setCreateNew(createNew);
+                setCurrentPage(PAGE_CONFIRM);
+            } else if (type === SourceType.Dropbox) {
+                setCurrentPage(PAGE_AUTH);
+                let signIn = null;
+                try {
+                    signIn = await signInToDropbox();
+                    if (signIn) {
+                        setFsInstance(await connectRemote(type, { token: signIn.token }));
+                    }
+                } catch (err) {
+                    showError(err.message);
+                }
+                if (!signIn) {
+                    close();
+                    return;
+                }
+                setDatasourcePayload({
+                    ...datasourcePayload,
+                    type,
+                    token: signIn.token,
+                    refreshToken: signIn.refreshToken,
+                    appKey: signIn.appKey
+                });
+                setCurrentPage(PAGE_CHOOSE);
             }
-            setBusy(true);
-            let browser: RemoteFileBrowser;
-            try {
-                browser = await connectRemote(SourceType.WebDAV, newPayload);
-            } catch (err) {
-                showError(err.message);
-                setBusy(false);
-                return;
+        },
+        [datasourcePayload]
+    );
+    const handleSelectedPathChange = useCallback(
+        (
+            parentIdentifier: string | number | null,
+            identifier: string,
+            isNew: boolean,
+            fileName: string | null
+        ) => {
+            if (!identifier) {
+                setSelectedRemotePath(null);
+            } else {
+                setSelectedRemotePath(joinRemotePath(String(parentIdentifier || "/"), identifier));
             }
-            setBusy(false);
-            setDatasourcePayload({
-                ...datasourcePayload,
-                ...newPayload
-            });
-            setFsInstance(browser);
-            setCurrentPage(PAGE_CHOOSE);
-        }
-    }, [selectedType, datasourcePayload, webdavCredentials]);
-    const handleSelectedPathChange = useCallback((parentIdentifier: string | number | null, identifier: string, isNew: boolean, fileName: string | null) => {
-        if (!identifier) {
-            setSelectedRemotePath(null);
-        } else {
-            setSelectedRemotePath(joinRemotePath(String(parentIdentifier || "/"), identifier));
-        }
-        setCreateNew(isNew);
-    }, [selectedType]);
+            setCreateNew(isNew);
+        },
+        [selectedType]
+    );
     const handleVaultFileSelect = useCallback(() => {
         if (selectedType === SourceType.Dropbox) {
-            setDatasourcePayload({
-                ...datasourcePayload,
-                path: selectedRemotePath
-            });
-            setCurrentPage(PAGE_CONFIRM);
-        } else if (selectedType ===  SourceType.WebDAV) {
             setDatasourcePayload({
                 ...datasourcePayload,
                 path: selectedRemotePath
@@ -259,8 +205,13 @@ export function AddVaultMenu() {
         <>
             <p>{t("add-vault-menu.choose-type-prompt")}</p>
             <TypeIcons>
-                {VAULT_TYPES.map(vaultType => (
-                    <TypeIcon key={vaultType.type} interactive elevation={Elevation.TWO} onClick={() => handleVaultTypeClick(vaultType.type)}>
+                {VAULT_TYPES.map((vaultType) => (
+                    <TypeIcon
+                        key={vaultType.type}
+                        interactive
+                        elevation={Elevation.TWO}
+                        onClick={() => handleVaultTypeClick(vaultType.type)}
+                    >
                         <TypeIconImage src={vaultType.icon} />
                         <TypeText>{t(vaultType.i18n)}</TypeText>
                     </TypeIcon>
@@ -280,51 +231,6 @@ export function AddVaultMenu() {
                     <i>{t("add-vault-menu.loader.dropbox-auth")}</i>
                 </LoadingContainer>
             )}
-            {selectedType === SourceType.WebDAV && (
-                <>
-                    <WideFormGroup
-                        inline
-                        label={t("add-vault-menu.loader.webdav-auth.url-label")}
-                    >
-                        <InputGroup
-                            placeholder="https://..."
-                            onChange={evt => setWebDAVCredentials({
-                                ...webdavCredentials,
-                                url: evt.target.value
-                            })}
-                            value={webdavCredentials.url}
-                            autoFocus
-                        />
-                    </WideFormGroup>
-                    <WideFormGroup
-                        inline
-                        label={t("add-vault-menu.loader.webdav-auth.username-label")}
-                    >
-                        <InputGroup
-                            placeholder={t("add-vault-menu.loader.webdav-auth.username-plc")}
-                            onChange={evt => setWebDAVCredentials({
-                                ...webdavCredentials,
-                                username: evt.target.value
-                            })}
-                            value={webdavCredentials.username}
-                        />
-                    </WideFormGroup>
-                    <WideFormGroup
-                        inline
-                        label={t("add-vault-menu.loader.webdav-auth.password-label")}
-                    >
-                        <InputGroup
-                            placeholder={t("add-vault-menu.loader.webdav-auth.password-plc")}
-                            onChange={evt => setWebDAVCredentials({
-                                ...webdavCredentials,
-                                password: evt.target.value
-                            })}
-                            type="password"
-                            value={webdavCredentials.password}
-                        />
-                    </WideFormGroup>
-                </>
-            )}
         </>
     );
     const pageChoose = () => (
@@ -335,18 +241,14 @@ export function AddVaultMenu() {
     );
     const pageConfirm = () => (
         <>
-            {createNew && (
-                <p>{t("add-vault-menu.confirm.new-password")}</p>
-            )}
-            {!createNew && (
-                <p>{t("add-vault-menu.confirm.existing-password")}</p>
-            )}
+            {createNew && <p>{t("add-vault-menu.confirm.new-password")}</p>}
+            {!createNew && <p>{t("add-vault-menu.confirm.existing-password")}</p>}
             <InputGroup
                 id="password"
                 placeholder={t("add-vault-menu.confirm.password-placeholder")}
                 type="password"
                 value={vaultPassword}
-                onChange={evt => setVaultPassword(evt.target.value)}
+                onChange={(evt) => setVaultPassword(evt.target.value)}
                 autoFocus
             />
         </>
@@ -373,16 +275,6 @@ export function AddVaultMenu() {
                             {t("add-vault-menu.page-choose-next")}
                         </Button>
                     )}
-                    {currentPage === PAGE_AUTH && selectedType === SourceType.WebDAV && (
-                        <Button
-                            disabled={!webdavCredentials.url}
-                            intent={Intent.PRIMARY}
-                            onClick={handleAuthSubmit}
-                            title={t("add-vault-menu.webdav-continue-title")}
-                        >
-                            {t("add-vault-menu.webdav-continue")}
-                        </Button>
-                    )}
                     {currentPage === PAGE_CONFIRM && (
                         <Button
                             disabled={vaultPassword.length === 0}
@@ -393,10 +285,7 @@ export function AddVaultMenu() {
                             {t("add-vault-menu.page-confirm-finish")}
                         </Button>
                     )}
-                    <Button
-                        onClick={close}
-                        title={t("add-vault-menu.page-confirm-cancel-title")}
-                    >
+                    <Button onClick={close} title={t("add-vault-menu.page-confirm-cancel-title")}>
                         {t("add-vault-menu.page-confirm-cancel")}
                     </Button>
                 </div>
