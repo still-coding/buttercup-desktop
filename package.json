@@ -12,7 +12,6 @@
     "package:linux": "electron-builder --linux",
     "package:mac": "electron-builder --mac",
     "package:win": "electron-builder --win",
-    "postinstall": "patch-package",
     "publish": "node ./resources/scripts/publish.js",
     "release": "run-s build package",
     "set-version": "node ./resources/scripts/set-version.js",
