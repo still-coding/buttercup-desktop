@@ -298,7 +298,11 @@ function buildHooks(): FormatCHooks {
         },
         confirmKdf,
         onRollback: warnRollback,
-        checkLoadedVault
+        checkLoadedVault,
+        // Each rekey links to the previous key epoch (iocane/3 format v2), so a
+        // replayed epoch this device skipped is refused (audit finding 6, R3).
+        // Only desktop 2.30+ and mobile 2.8.0-pq+ open a vault after that.
+        writeEpochLinks: true
     };
 }
 

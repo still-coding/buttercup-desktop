@@ -281,3 +281,17 @@ test("explains format C refusals in plain words", () => {
     expect(describeFormatCError(wrapped)).toBe("format-c.error.epoch-replayed");
     expect(describeFormatCError(new Error("other"))).toBeNull();
 });
+
+test("a password change links the new key epoch (format version 2, re-check R3)", async () => {
+    const { source, filePath } = await createFormatBSource("links");
+    await upgradeVaultToFormatC(source.id, "test", "mobile");
+    const data = () =>
+        new Uint8Array(
+            Buffer.from(fs.readFileSync(filePath, "utf8").slice(SIGNATURE_C.length), "base64")
+        );
+    const before = await v3.openContainer(data(), { type: "password", password: "test" });
+    await source.changeMasterPassword("test", "n3w-password");
+    expect(data()[4]).toBe(2);
+    const after = await v3.openContainer(data(), { type: "password", password: "n3w-password" });
+    expect(after.linkedKeyIds).toEqual([before.linkKeyId, after.linkKeyId]);
+});
