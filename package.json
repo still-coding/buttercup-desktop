@@ -217,7 +217,7 @@
     "@buttercup/exporter": "^1.1.0",
     "@buttercup/file-interface": "^3.0.1",
     "@buttercup/importer": "^3.1.0",
-    "buttercup": "npm:@still-coding/buttercup@^7.10.0",
+    "buttercup": "npm:@still-coding/buttercup@^7.11.0",
     "debounce": "^1.2.1",
     "debounce-promise": "^3.1.2",
     "delayable-setinterval": "^0.1.1",
@@ -304,7 +304,7 @@
     "electron@45.6.1": true
   },
   "overrides": {
-    "buttercup": "npm:@still-coding/buttercup@^7.10.0",
+    "buttercup": "npm:@still-coding/buttercup@^7.11.0",
     "xml2js": "^0.6.2",
     "minimatch@>=11.0.0 <11.0.12": "11.0.12"
   }
