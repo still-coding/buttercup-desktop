@@ -4,6 +4,7 @@ import { DropboxClient } from "@buttercup/dropbox-client";
 import { AuthType, createClient as createWebDAVClient } from "webdav";
 import { Layerr } from "layerr";
 import { logInfo } from "../library/log";
+import { isLocalNetworkHost } from "../library/localNetwork";
 import { SourceType } from "../types";
 
 // Remote file browsing for the add-vault dialog runs here, in the main
@@ -33,6 +34,12 @@ export async function connectRemote(
         if (url.protocol !== "https:" && url.protocol !== "http:") {
             throw new Error(
                 "WebDAV address must start with https:// (or http:// on a local network)"
+            );
+        }
+        // Plain http would send the WebDAV password and the vault in the clear
+        if (url.protocol === "http:" && !isLocalNetworkHost(url.hostname)) {
+            throw new Error(
+                "Use https:// for this WebDAV address: http:// is only allowed on a local network"
             );
         }
         const authenticated = !!(settings.username && settings.password);

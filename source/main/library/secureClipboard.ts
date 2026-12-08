@@ -1,4 +1,6 @@
 import { spawn } from "child_process";
+import { existsSync } from "fs";
+import path from "path";
 import { clipboard } from "electron";
 import { logErr } from "./log";
 
@@ -21,10 +23,24 @@ const WINDOWS_SCRIPT = [
 
 const TIMEOUT = 10000;
 
+/**
+ * Full path to the system PowerShell. A bare "powershell.exe" may be looked
+ * up in the working folder first (the user-writable install folder), which
+ * would hand the copied password to a planted program (re-check R4).
+ */
+function getPowerShellPath(): string {
+    const root = process.env.SystemRoot || process.env.windir || "C:\\Windows";
+    const exe = path.win32.join(root, "System32", "WindowsPowerShell", "v1.0", "powershell.exe");
+    if (!path.win32.isAbsolute(exe) || !existsSync(exe)) {
+        throw new Error(`System PowerShell not found: ${exe}`);
+    }
+    return exe;
+}
+
 function writeWindowsExcluded(text: string): Promise<void> {
     return new Promise((resolve, reject) => {
         const child = spawn(
-            "powershell.exe",
+            getPowerShellPath(),
             [
                 "-NoProfile",
                 "-NonInteractive",

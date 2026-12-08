@@ -66,7 +66,9 @@ export async function addVault(
     const vaultManager = getVaultManager();
     const source = new VaultSource(name, type, credsSecure);
     await vaultManager.interruptAutoUpdate(async () => {
-        await vaultManager.addSource(source);
+        // Stored only after the first unlock (dehydrateSource below), so a
+        // format C vault's record is never written in its PBKDF2 form (R5)
+        await vaultManager.addSource(source, { store: false });
         try {
             await source.unlock(passCredentials, { initialiseRemote: createNew });
         } catch (err) {
