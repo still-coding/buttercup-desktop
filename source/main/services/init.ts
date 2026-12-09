@@ -2,7 +2,7 @@ import { session } from "electron";
 import { attachVaultManagerWatchers, loadVaultsFromDisk, onSourcesUpdated } from "./buttercup";
 import { initialiseFormatC, installFastArgon2 } from "./formatC";
 import { initialise as initialiseLogging } from "./log";
-import { logInfo } from "../library/log";
+import { logErr, logInfo } from "../library/log";
 import { applyCurrentTheme } from "./theme";
 import { updateTrayIcon } from "../actions/tray";
 import { updateAppMenu } from "../actions/appMenu";
@@ -22,6 +22,7 @@ import { startAutoVaultLockTimer } from "./autoLock";
 import { initialise as initialiseI18n, onLanguageChanged } from "../../shared/i18n/trans";
 import { getLanguage } from "../../shared/library/i18n";
 import { closeAndReopenMainWindow } from "./windows";
+import { setStartWithSession } from "./launch";
 
 export async function initialise() {
     processLaunchConfiguration();
@@ -67,5 +68,11 @@ export async function initialise() {
         }`
     );
     startAutoVaultLockTimer();
+    if (preferences.startWithSession) {
+        // Refresh the login entry so it follows the current executable
+        await setStartWithSession(true).catch((err) =>
+            logErr("Failed refreshing start-with-session entry", err)
+        );
+    }
     logInfo("Initialisation completed");
 }

@@ -15,7 +15,7 @@ export interface DropboxSignIn {
 }
 
 const PAGE = (message: string) =>
-    `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Buttercup</title></head>` +
+    `<!DOCTYPE html><html><head><meta charset="utf-8"><title>ButtercuPQ</title></head>` +
     `<body style="font-family:sans-serif;padding:3em"><p>${message}</p></body></html>`;
 
 let __pending: Promise<DropboxSignIn | null> = null;
@@ -74,7 +74,7 @@ async function runSignIn(): Promise<DropboxSignIn | null> {
             return;
         }
         res.writeHead(200).end(
-            PAGE("Signed in to Dropbox. You can close this tab and return to Buttercup.")
+            PAGE("Signed in to Dropbox. You can close this tab and return to ButtercuPQ.")
         );
         finish(code);
     };

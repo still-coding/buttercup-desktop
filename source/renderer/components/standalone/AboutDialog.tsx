@@ -22,6 +22,11 @@ const Logo = styled.img`
     height: 80px;
     width: auto;
 `;
+const ForkNote = styled.p`
+    margin-top: 10px;
+    font-size: 12px;
+    opacity: 0.8;
+`;
 const VersionCard = styled(Card)`
     margin-top: 18px;
 `;
@@ -62,8 +67,9 @@ export function AboutDialog() {
             <div className={Classes.DIALOG_BODY}>
                 <AboutContent>
                     <Logo src={BUTTERCUP_IMG} />
-                    <AboutTitle>Buttercup</AboutTitle>
+                    <AboutTitle>ButtercuPQ</AboutTitle>
                     <i>{t("about.description")}</i>
+                    <ForkNote>{t("about.fork")}</ForkNote>
                     <VersionCard>
                         <code>
                             {t("about.version.desktop")} @ v{VERSION}

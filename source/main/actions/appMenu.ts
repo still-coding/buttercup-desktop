@@ -37,7 +37,7 @@ async function getContextMenu(): Promise<Menu> {
     }
     return Menu.buildFromTemplate([
         {
-            label: "Buttercup",
+            label: "ButtercuPQ",
             submenu: [
                 {
                     label: t("app-menu.about"),

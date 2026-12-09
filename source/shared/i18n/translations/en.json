@@ -2,6 +2,7 @@
     "_": "English (UK)",
     "about": {
         "description": "A free, open-source and cross-platform password manager.",
+        "fork": "A post-quantum hardened, maintained fork of Buttercup, the password manager by Perry Mitchell, Sallar Kaboli and contributors.",
         "dialog": {
             "close-button": "Close",
             "close-button-title": "Close about dialog"
@@ -214,11 +215,6 @@
             "protect-screen-capture": "Hide vault window from screen capture",
             "protect-screen-capture-label": "Hide from screenshots and screen sharing",
             "protect-screen-capture-desc": "Screenshots, screen recordings, screen sharing and Windows Recall show a blank window instead of your vault. Has no effect on Linux.",
-            "pre-release": {
-                "description": "Allow Buttercup to update from the <strong>pre-release channel</strong> in addition to the stable channel. <strong>Use at your own risk</strong>. Pre-release versions are rarely stable and can corrupt vault contents and preferences.",
-                "label": "Enable the pre-release update channel",
-                "title": "Pre-release updates"
-            },
             "startup-options": {
                 "background": {
                     "mode-hidden-always": "Hidden on execute",
@@ -311,7 +307,7 @@
             "title": "Format",
             "upgrade-button": "Upgrade",
             "c-description": "Format C stores the vault in an iocane/3 container: Argon2id key derivation, XChaCha20-Poly1305 encryption and key slots ready for post-quantum device and recovery keys. (Experimental)",
-            "b-upgrade-c": "You can upgrade to Format C (<strong>experimental</strong>): much stronger protection against offline password guessing, and post-quantum-ready key slots. The current Buttercup mobile app cannot open Format C vaults yet.",
+            "b-upgrade-c": "You can upgrade to Format C (<strong>experimental</strong>): much stronger protection against offline password guessing, and post-quantum-ready key slots. On phones, Format C vaults open only in the ButtercuPQ mobile app; the original Buttercup app cannot open them.",
             "upgrade-c-button": "Upgrade to Format C"
         },
         "not-unlocked": "Vault must be unlocked to access this area.",
@@ -460,7 +456,7 @@
             "title": "Upgrade vault to Format C",
             "intro": "Format C protects the vault with <strong>Argon2id</strong> and <strong>XChaCha20-Poly1305</strong>, and prepares it for post-quantum device and recovery keys. The upgrade is <strong>one way</strong>. A backup of the current version is saved first and deleted automatically after {{days}} days, because it is only as strong as the old format.",
             "mobile-warning-title": "Mobile app compatibility",
-            "mobile-warning": "On a phone, Format C vaults open only in Buttercup PQ (2.9.0-pq or later). The original Buttercup app cannot open them. If you use this vault on a phone, install Buttercup PQ there first.",
+            "mobile-warning": "On a phone, Format C vaults open only in ButtercuPQ (2.9.0-pq or later). The original Buttercup app cannot open them. If you use this vault on a phone, install ButtercuPQ there first.",
             "profile-label": "Key derivation strength",
             "profile-mobile": "Mobile-friendly (64 MiB) — fast enough on phones",
             "profile-standard": "Standard (256 MiB) — strongest; also opens on phones, where unlocking is slower",

@@ -1,3 +1,4 @@
+import path from "node:path";
 import { app } from "electron";
 import "./ipc";
 import { initialise } from "./services/init";
@@ -7,6 +8,11 @@ import { shouldShowMainWindow, wasAutostarted } from "./services/arguments";
 import { logErr, logInfo } from "./library/log";
 import { LEGACY_PROTOCOL } from "./symbols";
 import { AppStartMode } from "./types";
+
+// The app is now named ButtercuPQ, which would move Electron's own storage
+// (and the single-instance lock) to a new folder: keep using the old one.
+// Our vaults and settings live in envPaths("Buttercup") and never moved.
+app.setPath("userData", path.join(app.getPath("appData"), "Buttercup"));
 
 logInfo("Application starting");
 
