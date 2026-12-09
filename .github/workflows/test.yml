@@ -8,7 +8,9 @@ jobs:
     strategy:
       matrix:
         node-version: [22.x]
-        os: [macos-latest, ubuntu-latest, windows-latest]
+        # Linux and Windows are the platforms this fork ships; macOS runners
+        # were rarely available and no macOS build is released
+        os: [ubuntu-latest, windows-latest]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Build w/ Node ${{ matrix.node-version }}
