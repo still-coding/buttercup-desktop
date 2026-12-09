@@ -25,7 +25,6 @@ jest.mock("./search", () => ({ updateSearchCaches: async () => {} }));
 jest.mock("./autoLock", () => ({ setAutoLockEnabled: () => {} }));
 jest.mock("../library/log", () => ({ logErr: () => {}, logInfo: () => {} }));
 jest.mock("./backup", () => ({ attachSourceEncryptedListeners: () => {} }));
-jest.mock("../library/otp", () => ({ extractVaultOTPItems: () => [] }));
 
 // eslint-disable-next-line import/first
 import { addVault, getVaultManager } from "./buttercup";

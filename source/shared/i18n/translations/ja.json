@@ -20,24 +20,9 @@
             "new-password": "新しい保管庫のパスワードを入力:",
             "password-placeholder": "保管庫のパスワード..."
         },
-        "google-auth-button": "認証",
-        "google-auth-button-title": "Google Drive で認証",
-        "google-auth-error": "Google の認証に失敗",
         "loader": {
             "dropbox-auth": "認証用の別ウィンドウが開きます",
-            "file-prompt": "保管庫ファイルを選択するダイアログが開きます",
-            "google-auth": {
-                "instr-1": "あなたの <strong>Google Drive</strong> アカウントにアクセスする際に、Buttercupが使用する許可レベルを選択することができます。",
-                "instr-2": "<strong>open</strong> 設定を選択すると、アカウント内のすべてのファイルとフォルダ、および接続された共有へのアクセスが許可されます。",
-                "instr-3": "open<i>以外の</i> 設定を選択すると、Buttercupが以前に作成/アクセスしたファイルにアクセスできるようになります。"
-            },
-            "webdav-auth": {
-                "password-label": "パスワード",
-                "password-plc": "WebDAVのパスワード",
-                "url-label": "WebDAVサービス",
-                "username-label": "ユーザー名",
-                "username-plc": "WebDAVユーザー名"
-            }
+            "file-prompt": "保管庫ファイルを選択するダイアログが開きます"
         },
         "page-choose-next": "次へ",
         "page-choose-next-title": "保管庫の追加を続ける",
@@ -45,9 +30,7 @@
         "page-confirm-cancel-title": "アンロックをキャンセル",
         "page-confirm-finish": "保管庫を追加",
         "page-confirm-finish-title": "保管庫の追加を確認",
-        "title": "保管庫を追加",
-        "webdav-continue": "次へ",
-        "webdav-continue-title": "WebDAVを使用して接続"
+        "title": "保管庫を追加"
     },
     "add-vault-page": {
         "cta-button": "保管庫を追加",
@@ -134,19 +117,6 @@
                 "confirm-button": "作成",
                 "title": "新しい保管庫を追加"
             }
-        },
-        "google-reauth": {
-            "close-button": {
-                "text": "キャンセル",
-                "title": "認証をキャンセル"
-            },
-            "description": "Google Drive の保管庫を再認証: {{vault}}",
-            "error": {
-                "reauth-failed": "再認証に失敗"
-            },
-            "header": "保管庫の認証期限切れ",
-            "success": "Google Drive の再認証に成功: 再度アンロックしてください",
-            "title": "Google の再認証"
         },
         "import-file-chooser": {
             "submit-button": "インポート",
@@ -244,27 +214,11 @@
     },
     "source-type": {
         "dropbox": "Dropbox",
-        "file": "ファイル",
-        "googledrive": "Google Drive",
-        "webdav": "WebDAV"
+        "file": "ファイル"
     },
     "theme": {
         "dark": "ダーク",
         "light": "ライト"
-    },
-    "update": {
-        "available": "アップデートが利用可能: {{version}}",
-        "dialog": {
-            "close-button": "閉じる",
-            "close-button-title": "更新情報を閉じる",
-            "title": "{{version}} にアップデート",
-            "update-button": "アップデート",
-            "update-button-title": "今このアプリケーションをアップデート"
-        },
-        "downloaded": "アップデートはダウンロード済み",
-        "installed-restart": "再起動",
-        "ready": "更新準備完了: {{version}}",
-        "view": "表示"
     },
     "vault-editor": {
         "locked-state": "保管庫はロック済み",

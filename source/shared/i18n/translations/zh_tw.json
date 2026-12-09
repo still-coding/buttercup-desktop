@@ -25,24 +25,9 @@
             "title": "複製驗證網址",
             "url-copied": "驗證網址已複製到剪貼簿"
         },
-        "google-auth-button": "進行驗證",
-        "google-auth-button-title": "使用 Google Drive 進行驗證",
-        "google-auth-error": "Google 驗證失敗",
         "loader": {
             "dropbox-auth": "將開啟一個獨立的視窗進行驗證",
-            "file-prompt": "將開啟一個對話框以選擇保險箱檔案",
-            "google-auth": {
-                "instr-1": "您可以選擇 Buttercup 在存取您的 <strong>Google Drive</strong> 帳戶時使用的權限等級。",
-                "instr-2": "選擇 <strong>開放</strong> 權限設定將授予 Buttercup 存取您帳戶中所有檔案和資料夾以及連線共享的權限。",
-                "instr-3": "選擇 <i>非</i>開放設定將授予 Buttercup 存取其先前建立/存取檔案的權限。"
-            },
-            "webdav-auth": {
-                "password-label": "密碼",
-                "password-plc": "WebDAV 密碼",
-                "url-label": "WebDAV 服務",
-                "username-label": "使用者名稱",
-                "username-plc": "WebDAV 使用者名稱"
-            }
+            "file-prompt": "將開啟一個對話框以選擇保險箱檔案"
         },
         "page-choose-next": "下一步",
         "page-choose-next-title": "繼續新增保險箱",
@@ -50,9 +35,7 @@
         "page-confirm-cancel-title": "取消解鎖",
         "page-confirm-finish": "新增保險箱",
         "page-confirm-finish-title": "確認新增保險箱",
-        "title": "新增保險箱",
-        "webdav-continue": "下一步",
-        "webdav-continue-title": "使用 WebDAV 連線"
+        "title": "新增保險箱"
     },
     "add-vault-page": {
         "cta-button": "新增保險箱",
@@ -139,19 +122,6 @@
                 "confirm-button": "建立",
                 "title": "新增新的保險箱"
             }
-        },
-        "google-reauth": {
-            "close-button": {
-                "text": "取消",
-                "title": "取消驗證"
-            },
-            "description": "重新驗證 Google Drive 保險箱：{{vault}}",
-            "error": {
-                "reauth-failed": "重新驗證失敗"
-            },
-            "header": "保險箱的驗證已過期",
-            "success": "成功重新驗證 Google Drive：請再次解鎖",
-            "title": "Google 重新驗證"
         },
         "import-file-chooser": {
             "submit-button": "匯入",
@@ -260,8 +230,7 @@
         },
         "section": {
             "general": "一般",
-            "security": "安全",
-            "updates": "更新"
+            "security": "安全"
         },
         "title": "偏好設定"
     },
@@ -273,27 +242,11 @@
     },
     "source-type": {
         "dropbox": "Dropbox",
-        "file": "檔案",
-        "googledrive": "Google Drive",
-        "webdav": "WebDAV"
+        "file": "檔案"
     },
     "theme": {
         "dark": "深色",
         "light": "淺色"
-    },
-    "update": {
-        "available": "有可用更新：{{version}}",
-        "dialog": {
-            "close-button": "關閉",
-            "close-button-title": "關閉更新資訊",
-            "title": "升級到 {{version}}",
-            "update-button": "更新",
-            "update-button-title": "立即更新應用程式"
-        },
-        "downloaded": "更新已下載",
-        "installed-restart": "重新啟動",
-        "ready": "更新已準備好：{{version}}",
-        "view": "檢視"
     },
     "vault-editor": {
         "locked-state": "保險箱已鎖定",

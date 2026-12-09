@@ -15,7 +15,7 @@ module.exports = [
 
         entry: path.resolve(__dirname, "./source/main/index.ts"),
 
-        externals: ["electron", "electron-builder", "os-locale", "stacktracey", "zod"].reduce(
+        externals: ["electron", "electron-builder", "os-locale", "stacktracey"].reduce(
             (output, name) => ({ ...output, [name]: name }),
             {}
         ),

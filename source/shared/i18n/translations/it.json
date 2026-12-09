@@ -25,24 +25,9 @@
             "title": "Copia URL autenticazione",
             "url-copied": "URL autenticazione copiato negli appunti"
         },
-        "google-auth-button": "Accedi",
-        "google-auth-button-title": "Accedi con Google Drive",
-        "google-auth-error": "Autenticazione Google fallita",
         "loader": {
             "dropbox-auth": "Si aprirà una nuova finestra per l'autenticazione",
-            "file-prompt": "Si aprirà una finestra per scegliere il file archivio",
-            "google-auth": {
-                "instr-1": "Puoi scegliere il livello di autorizzazione che Buttercup userà durante l'accesso all'account <strong>Google Drive</strong>.",
-                "instr-2": "Seleziona un livello di autorizzazione <strong>aperto</strong> garantirà a Buttercup l'accesso a tutti i file e le cartelle nell'account e alle condivisioni.",
-                "instr-3": "Seleziona un livello di autorizzazione <i>non-</i>aperto garantirà a Buttercup l'accesso ai file che sono stati creati o a cui ha avuto accesso precedentemente."
-            },
-            "webdav-auth": {
-                "password-label": "Password",
-                "password-plc": "Password WebDAV",
-                "url-label": "Servizio WebDAV",
-                "username-label": "Utente",
-                "username-plc": "Utente WebDAV"
-            }
+            "file-prompt": "Si aprirà una finestra per scegliere il file archivio"
         },
         "page-choose-next": "Avanti",
         "page-choose-next-title": "Continua ad aggiungere un archivio",
@@ -50,9 +35,7 @@
         "page-confirm-cancel-title": "Annulla sblocco",
         "page-confirm-finish": "Aggiungi archivio",
         "page-confirm-finish-title": "Conferma aggiunta archivio",
-        "title": "Aggiungi archivio",
-        "webdav-continue": "Avanti",
-        "webdav-continue-title": "Connetti usando WebDAV"
+        "title": "Aggiungi archivio"
     },
     "add-vault-page": {
         "cta-button": "Aggiungi archivio",
@@ -139,19 +122,6 @@
                 "confirm-button": "Crea",
                 "title": "Aggiungi nuovo archivio"
             }
-        },
-        "google-reauth": {
-            "close-button": {
-                "text": "Annulla",
-                "title": "Annulla autenticazione"
-            },
-            "description": "Ri-autenticazione archivio Google Drive: {{vault}}",
-            "error": {
-                "reauth-failed": "Ri-autenticazione non riuscita"
-            },
-            "header": "Autenticazione scaduta per l'archivio",
-            "success": "Google Drive ri-autenticato correttamente: sblocca nuovamente",
-            "title": "Ri-autenticazione Google"
         },
         "import-file-chooser": {
             "submit-button": "Importa",
@@ -260,8 +230,7 @@
         },
         "section": {
             "debug": "Debug",
-            "security": "Sicurezza",
-            "updates": "Aggiornamenti"
+            "security": "Sicurezza"
         },
         "title": "Preferenze"
     },
@@ -273,27 +242,11 @@
     },
     "source-type": {
         "dropbox": "Dropbox",
-        "file": "File",
-        "googledrive": "Google Drive",
-        "webdav": "WebDAV"
+        "file": "File"
     },
     "theme": {
         "dark": "Scuro",
         "light": "Chiaro"
-    },
-    "update": {
-        "available": "Aggiornamento disponibile: {{version}}",
-        "dialog": {
-            "close-button": "Chiudi",
-            "close-button-title": "Chiudi informazioni di aggiornamento",
-            "title": "Aggiorna alla versione {{version}}",
-            "update-button": "Aggiorna",
-            "update-button-title": "Aggiorna l'applicazione ora"
-        },
-        "downloaded": "Aggiornamento scaricato",
-        "installed-restart": "Riavvia",
-        "ready": "Aggiornamento pronto: {{version}}",
-        "view": "Visualizza"
     },
     "vault-editor": {
         "locked-state": "Archivio bloccato",

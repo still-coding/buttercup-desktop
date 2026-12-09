@@ -25,24 +25,9 @@
             "title": "Copy authentication URL",
             "url-copied": "Authentication URL copied to clipboard"
         },
-        "google-auth-button": "Authenticate",
-        "google-auth-button-title": "Authenticate with Google Drive",
-        "google-auth-error": "Google authentication failed",
         "loader": {
             "dropbox-auth": "A separate window will open for authentication",
-            "file-prompt": "A dialog will open for choosing a vault file",
-            "google-auth": {
-                "instr-1": "You may select the level of permission that Buttercup will use while accessing your <strong>Google Drive</strong> account.",
-                "instr-2": "Selecting an <strong>open</strong> permission setting will grant Buttercup access to all files and folders in your account and connected shares.",
-                "instr-3": "Selecting a <i>non-</i>open setting will grant Buttercup access to files that it has created/accessed previously."
-            },
-            "webdav-auth": {
-                "password-label": "Password",
-                "password-plc": "WebDAV Password",
-                "url-label": "WebDAV Service",
-                "username-label": "Username",
-                "username-plc": "WebDAV Username"
-            }
+            "file-prompt": "A dialog will open for choosing a vault file"
         },
         "page-choose-next": "Next",
         "page-choose-next-title": "Continue adding vault",
@@ -50,9 +35,7 @@
         "page-confirm-cancel-title": "Cancel unlock",
         "page-confirm-finish": "Add Vault",
         "page-confirm-finish-title": "Confirm vault addition",
-        "title": "Add Vault",
-        "webdav-continue": "Next",
-        "webdav-continue-title": "Connect using WebDAV"
+        "title": "Add Vault"
     },
     "add-vault-page": {
         "cta-button": "Add Vault",
@@ -139,19 +122,6 @@
                 "confirm-button": "Create",
                 "title": "Add New Vault"
             }
-        },
-        "google-reauth": {
-            "close-button": {
-                "text": "Cancel",
-                "title": "Cancel authentication"
-            },
-            "description": "Re-authenticating a Google Drive vault: {{vault}}",
-            "error": {
-                "reauth-failed": "Failed re-authenticating"
-            },
-            "header": "Authentication expired for vault",
-            "success": "Successfully re-authenticated Google Drive: Please unlock again",
-            "title": "Google Re-authentication"
         },
         "import-file-chooser": {
             "submit-button": "Import",
@@ -263,8 +233,7 @@
         },
         "section": {
             "general": "General",
-            "security": "Security",
-            "updates": "Updates"
+            "security": "Security"
         },
         "title": "Preferences"
     },
@@ -276,27 +245,11 @@
     },
     "source-type": {
         "dropbox": "Dropbox",
-        "file": "File",
-        "googledrive": "Google Drive",
-        "webdav": "WebDAV"
+        "file": "File"
     },
     "theme": {
         "dark": "Dark",
         "light": "Light"
-    },
-    "update": {
-        "available": "Update available: {{version}}",
-        "dialog": {
-            "close-button": "Close",
-            "close-button-title": "Close update information",
-            "title": "Upgrade to {{version}}",
-            "update-button": "Update",
-            "update-button-title": "Update the application now"
-        },
-        "downloaded": "Update downloaded",
-        "installed-restart": "Restart",
-        "ready": "Update ready: {{version}}",
-        "view": "View"
     },
     "vault-editor": {
         "locked-state": "Vault Locked",

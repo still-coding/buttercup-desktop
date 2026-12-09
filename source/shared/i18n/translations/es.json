@@ -20,24 +20,9 @@
             "new-password": "Introduce una nueva contraseña principal:",
             "password-placeholder": "Contraseña principal del cofre..."
         },
-        "google-auth-button": "Autentificar",
-        "google-auth-button-title": "Autentificar con Google Drive",
-        "google-auth-error": "Autentificación con Google fallida",
         "loader": {
             "dropbox-auth": "Una ventana separada se abrirá para autentificar",
-            "file-prompt": "Una ventana se abrirá para elegir un cofre",
-            "google-auth": {
-                "instr-1": "Puede seleccionar el nivel de permisos que utilizará Buttercup al acceder a tu cuenta de <strong>Google Drive</strong>.",
-                "instr-2": "Seleccionar una configuración de permiso <strong>abierta</strong> otorgará a Buttercup acceso a todos los archivos y carpetas de su cuenta y los recursos compartidos conectados.",
-                "instr-3": "Seleccionar una configuración <i>no</i> abierta otorgará a Buttercup acceso a los archivos que ha creado / accedido previamente."
-            },
-            "webdav-auth": {
-                "password-label": "Contraseña",
-                "password-plc": "Contraseña WebDAV",
-                "url-label": "Servicio WebDAV ",
-                "username-label": "Usuario",
-                "username-plc": "Usuario WebDAV"
-            }
+            "file-prompt": "Una ventana se abrirá para elegir un cofre"
         },
         "page-choose-next": "Siguiente",
         "page-choose-next-title": "Continuar añadiendo cofre",
@@ -45,9 +30,7 @@
         "page-confirm-cancel-title": "Cancelar desbloqueo",
         "page-confirm-finish": "Añadir cofre",
         "page-confirm-finish-title": "Confirmar adición del cofre",
-        "title": "Añadir cofre",
-        "webdav-continue": "Siguiente",
-        "webdav-continue-title": "Conectar usando WebDAV"
+        "title": "Añadir cofre"
     },
     "add-vault-page": {
         "cta-button": "Añadir cofre",
@@ -217,27 +200,11 @@
     },
     "source-type": {
         "dropbox": "Dropbox",
-        "file": "Archivo",
-        "googledrive": "Google Drive",
-        "webdav": "WebDAV"
+        "file": "Archivo"
     },
     "theme": {
         "dark": "Oscuro",
         "light": "Claro"
-    },
-    "update": {
-        "available": "Actualización disponible: {{version}}",
-        "dialog": {
-            "close-button": "Cerrar",
-            "close-button-title": "Cerrar información de la actualización",
-            "title": "Actualizar a {{version}}",
-            "update-button": "Actualizar",
-            "update-button-title": "Actualizar la aplicación ahora"
-        },
-        "downloaded": "Actualización descargada",
-        "installed-restart": "Reiniciar",
-        "ready": "Actualización preparada: {{version}}",
-        "view": "Ver"
     },
     "vault-management": {
         "close-button": "Cerrar",

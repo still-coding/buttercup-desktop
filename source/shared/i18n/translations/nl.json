@@ -25,24 +25,9 @@
             "title": "Kopieer authenticatie URL",
             "url-copied": "Authenticatie URL gekopieerd naar klembord"
         },
-        "google-auth-button": "Authenticatie",
-        "google-auth-button-title": "Authenticatie met Google Drive",
-        "google-auth-error": "Google authenticatie mislukt",
         "loader": {
             "dropbox-auth": "Een los venster opent voor authenticatie",
-            "file-prompt": "Een venster opent om een kluisbestand te kiezen",
-            "google-auth": {
-                "instr-1": "Je kunt het toestemmingsniveau selecteren dat Buttercup zal gebruiken bij het openen van jouw <strong>Google Drive</strong>-account.",
-                "instr-2": "Het selecteren van een <strong>open</strong> toestemmingsinstelling geeft Buttercup toegang tot alle bestanden en mappen in jouw account en gedeelde items.",
-                "instr-3": "Het selecteren van een <i>niet-</i>open instelling geeft Buttercup toegang tot bestanden die het eerder heeft aangemaakt/toegang toe heeft gehad."
-            },
-            "webdav-auth": {
-                "password-label": "Wachtwoord",
-                "password-plc": "WebDAV wachtwoord",
-                "url-label": "WebDAV service",
-                "username-label": "Gebruikersnaam",
-                "username-plc": "WebDAV gebruikersnaam"
-            }
+            "file-prompt": "Een venster opent om een kluisbestand te kiezen"
         },
         "page-choose-next": "Volgende",
         "page-choose-next-title": "Ga verder met toevoegen van kluis",
@@ -50,9 +35,7 @@
         "page-confirm-cancel-title": "Annuleer ontgrendelen",
         "page-confirm-finish": "Toevoegen kluis",
         "page-confirm-finish-title": "Bevestig kluis toevoegen",
-        "title": "Toevoegen kluis",
-        "webdav-continue": "Volgende",
-        "webdav-continue-title": "Verbind met WebDAV"
+        "title": "Toevoegen kluis"
     },
     "add-vault-page": {
         "cta-button": "Toevoegen kluis",
@@ -139,19 +122,6 @@
                 "confirm-button": "Aanmaken",
                 "title": "Maak nieuwe kluis"
             }
-        },
-        "google-reauth": {
-            "close-button": {
-                "text": "Annuleren",
-                "title": "Annuleer authenticatie"
-            },
-            "description": "Opnieuw authenticeren een Google Drive kluis: {{vault}}",
-            "error": {
-                "reauth-failed": "Opnieuw authenticeren mislukt"
-            },
-            "header": "Authenticatie verlopen voor kluis",
-            "success": "Google Drive succesvol opnieuw geauthenticeerd: ontgrendel opnieuw alstublieft",
-            "title": "Google opnieuw authenticeren"
         },
         "import-file-chooser": {
             "submit-button": "Importeren",
@@ -268,27 +238,11 @@
     },
     "source-type": {
         "dropbox": "Dropbox",
-        "file": "Bestand",
-        "googledrive": "Google Drive",
-        "webdav": "WebDAV"
+        "file": "Bestand"
     },
     "theme": {
         "dark": "Donker",
         "light": "Licht"
-    },
-    "update": {
-        "available": "Update beschikbaar: {{version}}",
-        "dialog": {
-            "close-button": "Sluiten",
-            "close-button-title": "Sluit update-informatie",
-            "title": "Upgrade naar {{version}}",
-            "update-button": "Update",
-            "update-button-title": "Update de toepassing nu"
-        },
-        "downloaded": "Update gedownload",
-        "installed-restart": "Herstarten",
-        "ready": "Update gereed: {{version}}",
-        "view": "Bekijken"
     },
     "vault-editor": {
         "locked-state": "Kluis vergrendeld",

@@ -16,14 +16,12 @@ import {
     addAttachment,
     deleteAttachment,
     getAttachmentData,
-    getEmptyVault,
     getSourceAttachmentsSupport,
     getSourceDescription,
     getSourceStatus,
     saveSource,
     saveVaultFacade,
     sendSourcesToWindows,
-    setSourceOrder,
     setSourcesOrder,
     toggleAutoUpdate
 } from "./services/buttercup";
@@ -47,7 +45,6 @@ import { restartAutoClearClipboardTimer } from "./services/autoClearClipboard";
 import { startAutoVaultLockTimer } from "./services/autoLock";
 import { log as logRaw, logInfo, logErr } from "./library/log";
 import { isPortable } from "./library/portability";
-import { openExternalSafely } from "./library/external";
 import { writeSecretToClipboard } from "./library/secureClipboard";
 import { cancelDropboxSignIn, signInToDropbox } from "./services/dropboxAuth";
 import {
@@ -93,12 +90,6 @@ ipcMain.on("add-vault-config", async (evt, payload) => {
             })
         );
     }
-});
-
-ipcMain.on("get-empty-vault", async (evt, payload) => {
-    const { password } = JSON.parse(payload);
-    const vault = await getEmptyVault(password);
-    evt.reply("get-empty-vault:reply", vault);
 });
 
 ipcMain.on("get-preferences", async (evt, sourceID) => {
@@ -226,6 +217,13 @@ ipcMain.handle("copied-into-clipboard", (_, text: string) => {
     restartAutoClearClipboardTimer(text);
 });
 
+// Every copy from the vault window (audit W1: kept out of Windows clipboard history)
+ipcMain.handle("write-clipboard", async (_, text: string) => {
+    const value = String(text);
+    await writeSecretToClipboard(value);
+    restartAutoClearClipboardTimer(value);
+});
+
 ipcMain.handle(
     "get-app-environment",
     async (): Promise<AppEnvironmentFlags> => ({
@@ -255,11 +253,6 @@ ipcMain.handle("get-new-vault-filename", async (evt) => {
     }
     const filename = await showNewFileVaultDialog(win as BrowserWindow);
     return filename;
-});
-
-ipcMain.handle("get-selected-source", async () => {
-    const sourceID = await getConfigValue("selectedSource");
-    return sourceID;
 });
 
 ipcMain.handle("get-vault-description", (evt, sourceID: VaultSourceID) => {
@@ -298,11 +291,6 @@ ipcMain.handle("remote-list", (_, id: string, pathIdentifier: unknown) =>
 
 ipcMain.handle("remote-disconnect", (_, id: string) => disconnectRemote(id));
 
-ipcMain.handle("open-link", (_, link: string) => {
-    logInfo(`Opening external link: ${link}`);
-    openExternalSafely(link);
-});
-
 ipcMain.handle(
     "register-biometric-unlock",
     async (_, sourceID: VaultSourceID, password: string) => {
@@ -337,10 +325,6 @@ ipcMain.handle("set-selected-source", async (_, sourceID: VaultSourceID) => {
     } else {
         setLastSourceID(null);
     }
-});
-
-ipcMain.handle("set-source-order", async (_, sourceID: VaultSourceID, newOrder: number) => {
-    await setSourceOrder(sourceID, newOrder);
 });
 
 ipcMain.handle("set-sources-order", async (_, sources: Array<VaultSourceID>) => {
@@ -380,5 +364,3 @@ ipcMain.handle("unlock-source", async (evt, sourceID: VaultSourceID, password: s
         throw new Layerr(err, "Failed unlocking vault source");
     }
 });
-
-ipcMain.handle("write-clipboard", (_, text: string) => writeSecretToClipboard(String(text)));

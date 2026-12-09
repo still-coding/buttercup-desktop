@@ -84,8 +84,7 @@ export interface SearchResult {
 
 export enum SourceType {
     Dropbox = "dropbox",
-    File = "file",
-    GoogleDrive = "googledrive"
+    File = "file"
 }
 
 export enum ThemeSource {
