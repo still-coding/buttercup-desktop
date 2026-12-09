@@ -30,19 +30,26 @@ async function setStartWithSessionLinux(enable: boolean): Promise<void> {
     const isEnabled = await pathExists(autostartPath);
     let execPath = process.env?.APPIMAGE ? process.env.APPIMAGE : process.execPath;
     execPath = execPath.replace(/(\s+)/g, "\\$1");
-    if (enable && !isEnabled) {
+    if (enable) {
         const desktop = LINUX_DESKTOP.trim()
-            .replace(/{{APP_NAME}}/g, "Buttercup")
+            .replace(/{{APP_NAME}}/g, "ButtercuPQ")
             .replace(/{{APP_PATH}}/g, execPath);
-        await fs.writeFile(autostartPath, desktop);
-    } else if (!enable && isEnabled) {
+        // Rewrite when the entry is missing or stale (e.g. it points at an
+        // AppImage of an earlier version, or still says "Buttercup")
+        const current = isEnabled ? await fs.readFile(autostartPath, "utf8") : null;
+        if (current !== desktop) {
+            await fs.writeFile(autostartPath, desktop);
+        }
+    } else if (isEnabled) {
         await fs.unlink(autostartPath);
     }
 }
 
 async function setStartWithSessionNative(enable: boolean): Promise<void> {
     const isEnabled = app.getLoginItemSettings().openAtLogin;
-    if (enable && !isEnabled) {
+    if (enable) {
+        // Always (re)write it: the entry must point at the current executable,
+        // which was renamed to ButtercuPQ
         app.setLoginItemSettings({
             openAtLogin: true,
             args: ["--autostart"]

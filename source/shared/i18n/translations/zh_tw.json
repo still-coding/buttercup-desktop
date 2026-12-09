@@ -211,11 +211,6 @@
             "lock-vaults-after-time-desc": "一段時間沒有活動將自動鎖定保險箱。",
             "lock-vaults-window-closed": "保險箱視窗關閉時鎖定保險箱",
             "lock-vaults-window-closed-label": "關閉時鎖定",
-            "pre-release": {
-                "description": "允許 Buttercup 除了從穩定版頻道更新，也允許從 <strong>預覽版發布頻道</strong> 更新。<strong>風險自負</strong>。預覽版發布版本相對不穩定，可能會損壞保險箱內容和偏好設定。",
-                "label": "啟用預覽版發布更新頻道",
-                "title": "預覽版發布更新"
-            },
             "startup-options": {
                 "background": {
                     "mode-hidden-always": "執行時隱藏",

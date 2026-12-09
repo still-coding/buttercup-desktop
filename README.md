@@ -1,56 +1,69 @@
-# Buttercup Desktop
-> Buttercup for Desktop - Mac, Linux and Windows
+# ButtercuPQ Desktop
 
-[![Buttercup](https://cdn.rawgit.com/buttercup-pw/buttercup-assets/6582a033/badge/buttercup-slim.svg)](https://buttercup.pw) ![Latest version](https://img.shields.io/github/tag/buttercup/buttercup-desktop.svg?label=latest) [![Chat securely on Keybase](https://img.shields.io/badge/keybase-bcup-blueviolet)](https://keybase.io/team/bcup)
+**A post-quantum hardened, actively maintained fork of the [Buttercup](https://github.com/buttercup/buttercup-desktop) password manager, for Linux and Windows.**
 
-<img width="1406" alt="Buttercup Desktop screenshot" src="https://github.com/buttercup/buttercup-desktop/assets/3869469/1320b163-3e5c-4423-a4fd-8de7ffad2a0e">
-²
+[![Latest release](https://img.shields.io/github/v/release/still-coding/buttercupq-desktop?label=latest)](https://github.com/still-coding/buttercupq-desktop/releases) [![Tests](https://github.com/still-coding/buttercupq-desktop/actions/workflows/test.yml/badge.svg)](https://github.com/still-coding/buttercupq-desktop/actions/workflows/test.yml) ![Licence: GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-blue)
 
----
+<img width="1406" alt="Desktop app screenshot (the interface is the original Buttercup one)" src="https://github.com/buttercup/buttercup-desktop/assets/3869469/1320b163-3e5c-4423-a4fd-8de7ffad2a0e">²
 
-⚠️ **Project Closure** ⚠️
+Part of ButtercuPQ: this desktop app, the [Android app](https://github.com/still-coding/buttercupq-mobile), the [core library](https://github.com/still-coding/buttercupq-core) and [iocane](https://github.com/still-coding/iocane), its encryption library.
 
-The Buttercup project has come to an end, and these repositories are in transition to becoming public archives. No public-facing resources will be removed, wherever possible. Please do not create issues or PRs - they will unfortunately be ignored. Discussion can be found [here](https://github.com/buttercup/buttercup-desktop/discussions/1395), and explanation [here](https://gist.github.com/perry-mitchell/43ebfcec4d874b77a704be1d4f2262e6).
+## In honour of Buttercup
 
----
+ButtercuPQ exists because of [Buttercup](https://github.com/buttercup), the free and open-source password manager created by [Perry Mitchell](https://github.com/perry-mitchell) and [Sallar Kaboli](https://github.com/sallar) and built over many years with its contributors, translators and backers. The interface, the vault model and most of the code in this repository are their work. The original project [has ended](https://gist.github.com/perry-mitchell/43ebfcec4d874b77a704be1d4f2262e6) and its repositories are archived; the name ButtercuPQ is meant as a tribute, with PQ for post-quantum.
 
-## This fork
+ButtercuPQ is an **independent fork**. It is not affiliated with or endorsed by the original Buttercup authors, Vault Garden or MadDev Oy. Please don't send them questions about it: open an issue [here](https://github.com/still-coding/buttercupq-desktop/issues) instead.
 
-Maintained for personal use at [still-coding/buttercup-desktop](https://github.com/still-coding/buttercup-desktop), with post-quantum hardening and vault format C (iocane/3).
+## What's different from Buttercup
 
-Verify a download before installing it (the builds aren't code-signed). Each release file carries a signed build-provenance attestation that ties it to this repository's release workflow:
+**Hardened**
+
+* **Vault format C** (optional, per vault): Argon2id key derivation, XChaCha20-Poly1305 encryption, and post-quantum key slots (X-Wing: X25519 + ML-KEM-768) for device and recovery keys. Key changes are signed and linked, so an old or forged copy of a vault is detected instead of opened. Upgrade a vault in *Vault settings → Format*.
+* **Security audits**, with every finding fixed or documented; vault data and Dropbox tokens stay out of logs, URLs and errors, and credentials are cleared from memory when a vault locks.
+* **Windows**: copied passwords are left out of clipboard history (Win+V) and cloud clipboard sync. If that ever fails, ButtercuPQ falls back to a plain copy; to be sure, turn clipboard history off in *Settings → System → Clipboard*. Vault windows are hidden from screenshots, screen sharing and Recall (configurable in *Preferences*).
+* **Smaller attack surface**: no Google Drive, WebDAV, browser extension, site-icon requests or auto-updater. Dependencies are current, with no deprecated or known-vulnerable packages in the shipped app.
+
+**Maintained**: current Electron and Node.js, regular dependency updates, CI on Linux and Windows, and release builds made in CI with signed provenance.
+
+## Compatibility with Buttercup
+
+* Opens your existing Buttercup vaults (`.bcup`, formats A and B) as they are, and keeps them in that format unless you upgrade them.
+* **Format C is one way**: an upgraded vault opens only in ButtercuPQ (this desktop app and the [Android app](https://github.com/still-coding/buttercupq-mobile) 2.9.0-pq or later), not in the original Buttercup apps.
+* Installing ButtercuPQ over Buttercup keeps your vault list and settings: the data folders deliberately keep the `Buttercup` names (see [Configuration](#configuration)).
+* **Dropbox** uses ButtercuPQ's own Dropbox app. Vaults added before 2.31 use the old Buttercup connection: open each one and choose *Vault settings → Dropbox → Reconnect Dropbox* once.
+* **Google Drive and WebDAV** vaults can't be opened any more: download the vault file, then add it again from Dropbox or a local file.
+
+## Install
+
+Download the latest [release](https://github.com/still-coding/buttercupq-desktop/releases):
+
+* **Linux (x64)**: `ButtercuPQ-linux-x86_64.AppImage`. Make it executable and run it; [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher#readme) gives it a menu entry and icon.
+* **Windows 10/11 (x64)**: `ButtercuPQ-win-x64-<version>-installer.exe`.
+
+There are no automatic updates: install new versions the same way. The builds aren't code-signed yet, so **verify a download before installing it**. Each file carries a signed build-provenance attestation tying it to this repository's release workflow:
 
 ```
-gh attestation verify Buttercup-*-installer.exe --repo still-coding/buttercup-desktop
-gh attestation verify Buttercup-*.AppImage --repo still-coding/buttercup-desktop
+gh attestation verify ButtercuPQ-*-installer.exe --repo still-coding/buttercupq-desktop
+gh attestation verify ButtercuPQ-*.AppImage --repo still-coding/buttercupq-desktop
 ```
 
-Changes from upstream that you'll notice:
+At the very least, compare the file with `SHA256SUMS` in the release.
 
-* **No Google Drive.** Google Drive vaults can't be opened any more: download the vault file, then add it again from Dropbox or a local file (2.31).
-* **No WebDAV.** WebDAV vaults can't be opened any more: download the vault file, then add it again from Dropbox or a local file.
-* **Dropbox uses this fork's own Dropbox app.** Vaults added before 2.31 still use the old upstream connection. Open each one, then go to *Vault settings → Dropbox → Reconnect Dropbox* once.
-* **No site icons.** Entries show built-in icons. The app makes no requests to buttercup.pw.
-* **Windows:** copied passwords are left out of clipboard history (Win+V) and cloud clipboard sync. If that ever fails, Buttercup falls back to a plain copy. To be sure, turn clipboard history off in *Settings → System → Clipboard*. Vault windows are hidden from screenshots, screen sharing and Recall. You can change this in *Preferences*.
-* **No portable Windows build.** The `BUTTERCUP_*` folder variables below still work.
-
-Known issues:
-
-* **macOS only:** master passwords stored by the old keytar-based Touch ID feature stay in the macOS Keychain after updating (service `pw.buttercup.desktop`, one entry per vault ID). Delete them with Keychain Access, or `security delete-generic-password -s pw.buttercup.desktop -a <vault id>`. The fork isn't built or tested on macOS (audit 2026-12-06, finding 5).
+macOS is not built or tested. Known issue for anyone who used the original app's Touch ID unlock on macOS: its stored master passwords stay in the Keychain (service `pw.buttercup.desktop`, one entry per vault ID). Delete them with Keychain Access, or `security delete-generic-password -s pw.buttercup.desktop -a <vault id>`.
 
 ## About
 
-Buttercup is a free, open-source and cross-platform **password manager**, built on NodeJS with Typescript. It uses strong industry-standard encryption to protect your passwords and credentials (among other data you store in Buttercup vaults) at rest, within vault files (`.bcup`). Vaults can be loaded from and saved to the **local filesystem** or **Dropbox**.
+ButtercuPQ is a free, open-source **password manager** built on Electron and TypeScript. It encrypts your passwords and other secrets at rest in vault files (`.bcup`), which can be stored on the **local filesystem** or in **Dropbox**.
 
 ### Why you need a password manager
 
 Password management is a crucial tool when you have _any_ online presence. It's vital that all of your accounts online use strong and unique passwords so that they're much more difficult to break in to. Even if one of your accounts are breached, having unique passwords means that the likelihood of the attacker gaining further access to your accounts portfolio is greatly reduced.
 
-Without a password manager, such as Buttercup, it would be very tedious to manage different passwords for each service. If you remember your passwords it's a good sign that they're not strong enough. Ideally you should memorise a primary password for your vault, and not know any of the account-specific passwords off the top of your head.
+Without a password manager, such as ButtercuPQ, it would be very tedious to manage different passwords for each service. If you remember your passwords it's a good sign that they're not strong enough. Ideally you should memorise a primary password for your vault, and not know any of the account-specific passwords off the top of your head.
 
 ### Precautions
 
-Buttercup securely encrypts your data in protected files, but this security is only as strong as the weakest component - and this is very often the primary password used to lock and unlock your vault. Follow these basic guidelines to ensure that your vault is safe even if exposed:
+ButtercuPQ securely encrypts your data in protected files, but this security is only as strong as the weakest component - and this is very often the primary password used to lock and unlock your vault. Follow these basic guidelines to ensure that your vault is safe even if exposed:
 
  * Choose a **unique** password that is not used elsewhere
  * Use a highly-varied set of different characters - such as alpha-numeric, symbols and spaces
@@ -58,177 +71,54 @@ Buttercup securely encrypts your data in protected files, but this security is o
  * Don't include words or names in the password
  * Never share your password with anyone
 
-_It is very important to note that no one associated with Buttercup will ever request your personal vault or its primary password. Do not share it or any of its related details with anyone. Developers or contributors working with Buttercup may request **example** vaults created via your system to try and reproduce issues, but please ensure to never use your real password or store actual credentails within such vaults._
-
-### Versions
-
-The current stable version is **2**. We recommend upgrading if you're still on v1, as it is no longer being actively maintained. You can still browse the v1 source and documentation [here](https://github.com/buttercup/buttercup-desktop/tree/v1).
-
-Buttercup is built on Node 20 LTS - no other platform is officially supported.
-
-### Operating Systems
-
-Buttercup Desktop is officially supported on:
-
- * Most linux distributions (x64), such as Ubuntu
- * MacOS (x64, Apple Silicon¹)
- * Windows 10 / 11 (x64)
-
- ¹ No builds yet
-
-#### Arch Linux
-
-Buttercup is also available for [Arch via the AUR](https://aur.archlinux.org/packages/buttercup-desktop/). This release channel is maintained by our community.
-
-Some Arch users have reported the occasional segfault - if you experience this please try [this solution](https://github.com/buttercup/buttercup-desktop/issues/643#issuecomment-413852760) before creating an issue.
-
-#### 32bit builds (x86)
-
-Buttercup no longer provides 32bit builds, due to the complexity of supporting them in the build pipeline.
-
-## Portability
-
-This fork doesn't publish a portable **Windows** build. The variables below still move the app's folders.
-
-Although not explicitly portable, both the Mac **zip** and Linux **AppImage** formats are more or less standalone. They still write to the standard config/log destinations, however.
-
-These environment variables move the app's folders:
-
-| Enviroment Variables   | Description |
-|------------------------|-------------|
-| `BUTTERCUP_HOME_DIR`   | If provided buttercup will use this path for saving __configrations__ , __user settings__ or even __temprorary files__ |
-| `BUTTERCUP_CONFIG_DIR` | Stores __user settings__, not allways needed but can be used to change config location or will default to BUTTERCUP_HOME_DIR `Optional: Only activates if BUTTERCUP_HOME_DIR is provided` |
-| `BUTTERCUP_TEMP_DIR`   | Same as BUTTERCUP_CONFIG_DIR but stores __temprory files__ `Optional: Only activates if BUTTERCUP_HOME_DIR is provided` |
-
-### Sample `ButtercupLauncher.bat` for Windows
-
-> This example stores user settings and cache on the portable folder, but stores temprory files on the host PC.
-
-```bat
-@ECHO OFF
-if not exist "%~dp0Buttercup" mkdir "%~dp0Buttercup"
-set "BUTTERCUP_HOME_DIR=%~dp0Buttercup"
-set "BUTTERCUP_TEMP_DIR=%temp%"
-start %~dp0Buttercup.exe %*
-```
+_It is very important to note that no one associated with ButtercuPQ (or the original Buttercup project) will ever request your personal vault or its primary password. Do not share it or any of its related details with anyone. Developers working on ButtercuPQ may request **example** vaults created via your system to try and reproduce issues, but please ensure to never use your real password or store actual credentials within such vaults._
 
 ## Configuration
 
-Configuration files are stored in OS-specific locations.
+The app's folders keep their original `Buttercup` names, so an existing Buttercup installation's vault list and settings carry over.
 
-### Command-Line arguments
+### Command-line arguments
 
-The following arguments can be provided to Buttercup, but are all optional.
+| Argument      | Description |
+|---------------|-------------|
+| `--autostart` | Passed when the app is launched automatically by the OS. |
+| `--hidden`    | Don't open the main window on launch. |
 
-| Argument              | Description                           |
-|-----------------------|---------------------------------------|
-| `--autostart`         | Flag passed to Buttercup when launched automatically by the OS. |
-| `--hidden`            | Disables the automatic opening of the main window upon launch. |
+### Locations
 
-### App config
+| What | Linux | Windows |
+|------|-------|---------|
+| App config (`desktop.config.json`) and per-vault settings | `~/.config/Buttercup-nodejs` | `%APPDATA%\Buttercup-nodejs\Config` |
+| Connected vaults (`vaults.json`, not vault contents) and upgrade backups | `~/.local/share/Buttercup-nodejs` | `%LOCALAPPDATA%\Buttercup-nodejs\Data` |
+| Offline vault cache | `~/.cache/Buttercup-nodejs` | `%LOCALAPPDATA%\Buttercup-nodejs\Cache` |
+| Logs (`buttercup-desktop.log`) | `~/.local/state/Buttercup-nodejs` | `%LOCALAPPDATA%\Buttercup-nodejs\Log` |
 
-Application configuration.
+On Linux the `XDG_*_HOME` variables are respected.
 
- * Linux: `$XDG_CONFIG_HOME/Buttercup/desktop.config.json`
- * Mac: `~/Library/Preferences/Buttercup/desktop.config.json`
- * Windows: `$APPDATA/Buttercup/Config/desktop.config.json`
+### Moving the folders
 
-### Vault storage
+There is no portable Windows build, but these environment variables move the app's folders, for example onto a USB drive:
 
-Storage of connected vaults (not actual vault contents).
-
- * Linux: `$XDG_DATA_HOME/Buttercup/vaults.json`
- * Mac: `~/Library/Application\ Support/Buttercup/vaults.json`
- * Windows: `$LOCALAPPDATA/Buttercup/Data/vaults.json`
-
-### Offline vault cache
-
-Stored copies of vaults for offline use.
-
- * Linux: `$(node -e "console.log(os.tmpdir())")/$(whoami)/Buttercup/vaults-offline.cache.json`
- * Mac: `$(node -e "console.log(os.tmpdir())")/Buttercup/vaults-offline.cache.json`
- * Windows: `$(node -e "console.log(os.tmpdir())")/Buttercup/vaults-offline.cache.json`
-
-### Logs
-
-Logs are written for all app sessions.
-
- * Linux: `~/.local/state/Buttercup-nodejs` or `$XDG_STATE_HOME/Buttercup-nodejs`
- * Mac: `~/Library/Logs/Buttercup-nodejs`
- * Windows: `%LOCALAPPDATA%\Buttercup-nodejs\Log`
-
-_Note that logs for portable Windows applications will be written to the same directory that the executable resides in._
-
-## Published Applications
-
-You can view the current releases on the [Buttercup Desktop releases page](https://github.com/buttercup/buttercup-desktop/releases). Under each release are some assets - the various binaries and installers for each platform Buttercup supports. When installing or downloading, make sure to pick the right operating system and architecture for your machine.
-
-_Note that at this time, Buttercup only supports x64 (64 bit) machines._
-
-### Linux
-
-We provide an **AppImage** build for Linux, because it is the most desirable format for us to release. AppImages support auto-updating, a crucial feature (we feel) for a security application. The other build types do not.
-
-**Important:** Buttercup uses Electron to build its desktop application, which relies on [**AppImageLauncher**](https://github.com/TheAssassin/AppImageLauncher#readme) for correct integration of AppImages into the host OS. Correct `.desktop` icon use is only performed when integrating via AppImageLauncher. We highly recommend that you install it.
-
-We won't be supporting formats like Snapcraft, deb or rpm images as they do not align with our requirements. Issues requesting these formats will be closed immediately. Discussion on topics like this should be started on other social channels.
+| Variable | Description |
+|----------|-------------|
+| `BUTTERCUP_HOME_DIR`   | Base folder for config, data, cache, logs and temporary files. |
+| `BUTTERCUP_CONFIG_DIR` | Optional, only with `BUTTERCUP_HOME_DIR`: a separate folder for settings. |
+| `BUTTERCUP_TEMP_DIR`   | Optional, only with `BUTTERCUP_HOME_DIR`: a separate folder for temporary files. |
 
 ## Development
 
-To begin developing features or bug-fixes for Buttercup Desktop, make sure that you first have Node v16 or greater installed with NPM v7 or greater.
+You need Node.js 22 and npm. Clone the repository, run `npm install`, then `npm run start:build` in one terminal and `npm run start:main` in another. `npm test` builds the app and runs the tests and format check.
 
-Once cloned, make sure to install all dependencies: `npm install`. After that, open 2 terminals and run `npm run start:build` on one, and then `npm run start:main` in the other.
+Translations live in `source/shared/i18n/translations/` (British English, `en.json`, is the base). To add a language, copy `en.json` to the language code (e.g. `fi.json`) and add it to `index.ts` in that folder. Many translations come from the original Buttercup translators; strings added by this fork are English until someone translates them.
 
-### Contributing
+Issues and pull requests are welcome [here](https://github.com/still-coding/buttercupq-desktop/issues). Report security problems privately: see [SECURITY.md](SECURITY.md).
 
-There are a number of ways you can contribute to Buttercup!
+## Credits and licence
 
-#### Features & Bug fixes
+* **Buttercup** by Perry Mitchell, Sallar Kaboli and [all its contributors](https://github.com/buttercup/buttercup-desktop/graphs/contributors), published by Vault Garden / MadDev Oy. Thank you.
+* **Brand and identity** of the original Buttercup, on which the ButtercuPQ icon is based: Mohammad Amiri ([@pixelvisualize](https://twitter.com/pixelvisualize)) and Arash Asghari ([@\_arashasghari](https://twitter.com/_arashasghari)).
+* **ButtercuPQ** fork, post-quantum work and maintenance: [still-coding](https://github.com/still-coding).
 
-We welcome pull-requests and issues that serve to better Buttercup as a platform. Please remain respecful (this is free & open source after all) with your ideas and observations, and always consider opening an issue before starting on a substantial pull request.
+Licensed under the [GNU GPL v3](LICENSE), like the original.
 
-#### Translations
-
-Buttercup relies on the community for translating its interfaces into languages besides English. We use British English (en_GB) as the base language, and translate into all others that our contributors are kind enough to provide.
-
-To add support for a language, make sure to add the translations for our [**vault UI**](https://github.com/buttercup/ui#translations--i18n) first. After that, you can follow these instructions to add another language to the desktop application:
-
- * Copy the `source/shared/i18n/translations/en.json` file to the language code you're providing (eg. `fi.json` for Finnish).
- * Edit the `source/shared/i18n/translations/index.ts` file and:
-   * Import the new JSON file: `import fi from "./fi.json";`.
-   * Export the imported constant inside the default export already in that file.
-
-#### Contributions
-
-This project exists thanks to all the people who contribute. [[Contribute]](CONTRIBUTING.md).
-<a href="https://github.com/buttercup/buttercup-desktop/graphs/contributors"><img src="https://opencollective.com/buttercup/contributors.svg?width=890" /></a>
-
-We'd also like to thank:
-
-- Mohammad Amiri (Brand & Identity) ([@pixelvisualize](https://twitter.com/pixelvisualize))
-- Arash Asghari (Brand & Identity) ([@\_arashasghari](https://twitter.com/_arashasghari))
-
-#### Backers
-
-Thank you to all our backers! 🙏 [[Become a backer](https://opencollective.com/buttercup#backer)]
-
-<a href="https://opencollective.com/buttercup#backers" target="_blank"><img src="https://opencollective.com/buttercup/backers.svg?width=890"></a>
-
-#### Sponsors
-
-Support this project by becoming a sponsor. Your logo will show up here with a link to your website. [[Become a sponsor](https://opencollective.com/buttercup#sponsor)]
-
-<a href="https://opencollective.com/buttercup/sponsor/0/website" target="_blank"><img src="https://opencollective.com/buttercup/sponsor/0/avatar.svg"></a>
-<a href="https://opencollective.com/buttercup/sponsor/1/website" target="_blank"><img src="https://opencollective.com/buttercup/sponsor/1/avatar.svg"></a>
-<a href="https://opencollective.com/buttercup/sponsor/2/website" target="_blank"><img src="https://opencollective.com/buttercup/sponsor/2/avatar.svg"></a>
-<a href="https://opencollective.com/buttercup/sponsor/3/website" target="_blank"><img src="https://opencollective.com/buttercup/sponsor/3/avatar.svg"></a>
-<a href="https://opencollective.com/buttercup/sponsor/4/website" target="_blank"><img src="https://opencollective.com/buttercup/sponsor/4/avatar.svg"></a>
-<a href="https://opencollective.com/buttercup/sponsor/5/website" target="_blank"><img src="https://opencollective.com/buttercup/sponsor/5/avatar.svg"></a>
-<a href="https://opencollective.com/buttercup/sponsor/6/website" target="_blank"><img src="https://opencollective.com/buttercup/sponsor/6/avatar.svg"></a>
-<a href="https://opencollective.com/buttercup/sponsor/7/website" target="_blank"><img src="https://opencollective.com/buttercup/sponsor/7/avatar.svg"></a>
-<a href="https://opencollective.com/buttercup/sponsor/8/website" target="_blank"><img src="https://opencollective.com/buttercup/sponsor/8/avatar.svg"></a>
-<a href="https://opencollective.com/buttercup/sponsor/9/website" target="_blank"><img src="https://opencollective.com/buttercup/sponsor/9/avatar.svg"></a>
-
-## Notes and Caveats
-
- * ² Buttercup (including MadDev Oy) is not affiliated with any of the companies represented in screenshots or preview images.
+² Neither ButtercuPQ nor the original Buttercup project is affiliated with any of the companies shown in screenshots or preview images.

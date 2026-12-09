@@ -1,7 +1,7 @@
 {
-  "name": "Buttercup",
-  "version": "2.31.0",
-  "description": "Buttercup Password Manager",
+  "name": "buttercupq-desktop",
+  "version": "2.32.0",
+  "description": "ButtercuPQ Password Manager",
   "main": "build/main/index.js",
   "scripts": {
     "build": "run-s clean build:app",
@@ -25,7 +25,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/buttercup/buttercup-desktop.git"
+    "url": "git+https://github.com/still-coding/buttercupq-desktop.git"
   },
   "engines": {
     "node": ">=22.12",
@@ -52,22 +52,22 @@
   "author": "Vault Garden",
   "license": "GPL-3.0",
   "bugs": {
-    "url": "https://github.com/buttercup/desktop/issues"
+    "url": "https://github.com/still-coding/buttercupq-desktop/issues"
   },
-  "homepage": "https://github.com/buttercup/desktop#readme",
+  "homepage": "https://github.com/still-coding/buttercupq-desktop#readme",
   "build": {
     "publish": [
       {
         "provider": "github",
         "owner": "still-coding",
-        "repo": "buttercup-desktop"
+        "repo": "buttercupq-desktop"
       }
     ],
     "afterPack": "./resources/scripts/afterPack.js",
     "appId": "pw.buttercup.desktop",
     "asar": true,
-    "productName": "Buttercup",
-    "copyright": "Copyright © Vault Garden",
+    "productName": "ButtercuPQ",
+    "copyright": "Copyright © Vault Garden (Buttercup) and still-coding (ButtercuPQ)",
     "files": [
       "build/**/*",
       "resources/**/*",
@@ -95,12 +95,13 @@
       "artifactName": "${productName}-${os}-${arch}.${ext}",
       "desktop": {
         "entry": {
-          "Name": "Buttercup Password Manager",
+          "Name": "ButtercuPQ Password Manager",
           "Type": "Application",
-          "Comment": "A free and open-source password management application",
+          "Comment": "Post-quantum hardened password manager, a fork of Buttercup",
           "Terminal": "false"
         }
-      }
+      },
+      "executableName": "buttercupq"
     },
     "mac": {
       "category": "public.app-category.productivity",
@@ -219,7 +220,7 @@
     "@buttercup/exporter": "^1.1.0",
     "@buttercup/file-interface": "^3.0.1",
     "@buttercup/importer": "^3.1.0",
-    "buttercup": "npm:@still-coding/buttercup@^9.0.0",
+    "buttercup": "npm:@still-coding/buttercupq@^9.0.1",
     "debounce": "^1.2.1",
     "env-paths": "^2.2.1",
     "eventemitter3": "^4.0.7",
@@ -298,7 +299,7 @@
     "electron@45.6.1": true
   },
   "overrides": {
-    "buttercup": "npm:@still-coding/buttercup@^9.0.0",
+    "buttercup": "npm:@still-coding/buttercupq@^9.0.1",
     "xml2js": "^0.6.2",
     "minimatch@>=11.0.0 <11.0.12": "11.0.12",
     "csv-parse": "7.0.3"

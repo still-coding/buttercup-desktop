@@ -4,9 +4,9 @@
         "description": "Darmowy, otwartoźródłowy i wieloplatformowy menedżer haseł.",
         "dialog": {
             "close-button": "Zamknij",
-            "close-button-title": "Zamknij O Buttercup"
+            "close-button-title": "Zamknij O ButtercuPQ"
         },
-        "title": "O Buttercup",
+        "title": "O ButtercuPQ",
         "version": {
             "core": "Źródło",
             "desktop": "Desktop"
@@ -38,7 +38,7 @@
         "title": "Zacznij od początku"
     },
     "app-menu": {
-        "about": "O Buttercup",
+        "about": "O ButtercuPQ",
         "add-new-vault": "Dodaj nowe",
         "close-window": "Zamknij okno",
         "debug": "Debugowanie",
