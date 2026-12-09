@@ -25,24 +25,9 @@
             "title": "Copy authentication URL",
             "url-copied": "Authentication URL copied to clipboard"
         },
-        "google-auth-button": "Authenticate",
-        "google-auth-button-title": "Authenticate with Google Drive",
-        "google-auth-error": "Google authentication failed",
         "loader": {
             "dropbox-auth": "A separate window will open for authentication",
-            "file-prompt": "A dialog will open for choosing a vault file",
-            "google-auth": {
-                "instr-1": "You may select the level of permission that Buttercup will use while accessing your <strong>Google Drive</strong> account.",
-                "instr-2": "Selecting an <strong>open</strong> permission setting will grant Buttercup access to all files and folders in your account and connected shares.",
-                "instr-3": "Selecting a <i>non-</i>open setting will grant Buttercup access to files that it has created/accessed previously."
-            },
-            "webdav-auth": {
-                "password-label": "Password",
-                "password-plc": "WebDAV Password",
-                "url-label": "WebDAV Service",
-                "username-label": "Username",
-                "username-plc": "WebDAV Username"
-            }
+            "file-prompt": "A dialog will open for choosing a vault file"
         },
         "page-choose-next": "Next",
         "page-choose-next-title": "Continue adding vault",
@@ -50,9 +35,7 @@
         "page-confirm-cancel-title": "Cancel unlock",
         "page-confirm-finish": "Add Vault",
         "page-confirm-finish-title": "Confirm vault addition",
-        "title": "Add Vault",
-        "webdav-continue": "Next",
-        "webdav-continue-title": "Connect using WebDAV"
+        "title": "Add Vault"
     },
     "add-vault-page": {
         "cta-button": "Add Vault",
@@ -139,19 +122,6 @@
                 "confirm-button": "Create",
                 "title": "Add New Vault"
             }
-        },
-        "google-reauth": {
-            "close-button": {
-                "text": "Cancel",
-                "title": "Cancel authentication"
-            },
-            "description": "Re-authenticating a Google Drive vault: {{vault}}",
-            "error": {
-                "reauth-failed": "Failed re-authenticating"
-            },
-            "header": "Authentication expired for vault",
-            "success": "Successfully re-authenticated Google Drive: Please unlock again",
-            "title": "Google Re-authentication"
         },
         "import-file-chooser": {
             "submit-button": "Import",
@@ -241,6 +211,9 @@
             "lock-vaults-after-time-desc": "Automatically lock vaults after some period of inactivity.",
             "lock-vaults-window-closed": "Lock vaults if vault window closed",
             "lock-vaults-window-closed-label": "Lock on close",
+            "protect-screen-capture": "Hide vault window from screen capture",
+            "protect-screen-capture-label": "Hide from screenshots and screen sharing",
+            "protect-screen-capture-desc": "Screenshots, screen recordings, screen sharing and Windows Recall show a blank window instead of your vault. Has no effect on Linux.",
             "pre-release": {
                 "description": "Allow Buttercup to update from the <strong>pre-release channel</strong> in addition to the stable channel. <strong>Use at your own risk</strong>. Pre-release versions are rarely stable and can corrupt vault contents and preferences.",
                 "label": "Enable the pre-release update channel",
@@ -260,8 +233,7 @@
         },
         "section": {
             "general": "General",
-            "security": "Security",
-            "updates": "Updates"
+            "security": "Security"
         },
         "title": "Preferences"
     },
@@ -273,27 +245,11 @@
     },
     "source-type": {
         "dropbox": "Dropbox",
-        "file": "File",
-        "googledrive": "Google Drive",
-        "webdav": "WebDAV"
+        "file": "File"
     },
     "theme": {
         "dark": "Dark",
         "light": "Light"
-    },
-    "update": {
-        "available": "Update available: {{version}}",
-        "dialog": {
-            "close-button": "Close",
-            "close-button-title": "Close update information",
-            "title": "Upgrade to {{version}}",
-            "update-button": "Update",
-            "update-button-title": "Update the application now"
-        },
-        "downloaded": "Update downloaded",
-        "installed-restart": "Restart",
-        "ready": "Update ready: {{version}}",
-        "view": "View"
     },
     "vault-editor": {
         "locked-state": "Vault Locked",
@@ -314,12 +270,20 @@
         "title": "Vaults"
     },
     "vault-settings": {
+        "dropbox": {
+            "title": "Dropbox",
+            "description": "Vaults added before version 2.31 use Buttercup's old Dropbox connection, which can stop working at any time. Reconnect once to move this vault to this app's own connection: sign in to the Dropbox account the vault is stored in. The vault file stays where it is.",
+            "reconnect": "Reconnect Dropbox",
+            "reconnected": "Dropbox reconnected",
+            "waiting": "Finish signing in in your browser…"
+        },
         "backup": {
             "description": "Securely backup your vault locally when saving.",
             "path": {
                 "helper": "Leave blank for default path",
                 "label": "Backup Path",
-                "placeholder": "Absolute backup path"
+                "placeholder": "Absolute backup path",
+                "warning": "Backups are copies of your whole vault. Choose a folder only you can read: not a shared, synced or removable drive folder, unless you mean to keep copies there. Backups use the vault's current format and password."
             },
             "switch": "Enable local backups",
             "title": "Backup"

@@ -70,7 +70,8 @@ export interface Preferences {
     language: null | string;
     lockVaultsAfterTime: false | number;
     lockVaultsOnWindowClose: boolean;
-    prereleaseUpdates: boolean;
+    /** Keep vault windows out of screenshots and screen sharing (Windows, macOS) */
+    protectFromScreenCapture: boolean;
     startMode: AppStartMode;
     startWithSession: boolean;
     uiTheme: ThemeSource;
@@ -83,9 +84,7 @@ export interface SearchResult {
 
 export enum SourceType {
     Dropbox = "dropbox",
-    File = "file",
-    GoogleDrive = "googledrive",
-    WebDAV = "webdav"
+    File = "file"
 }
 
 export enum ThemeSource {
@@ -96,13 +95,6 @@ export enum ThemeSource {
 
 export interface UpdatedEntryFacade extends EntryFacade {
     isNew?: boolean;
-}
-
-export interface UpdateProgressInfo {
-    bytesPerSecond: number;
-    percent: number;
-    total: number;
-    transferred: number;
 }
 
 export interface VaultSettingsLocal {

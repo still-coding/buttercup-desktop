@@ -26,14 +26,16 @@ import { VAULT_SETTINGS_DEFAULT } from "../../shared/symbols";
 import { useSourceDetails } from "../hooks/vault";
 import { getVaultSettings, saveVaultSettings } from "../services/vaultSettings";
 import { logErr, logInfo } from "../library/log";
-import { VaultSettingsLocal } from "../types";
+import { SourceType, VaultSettingsLocal } from "../types";
 import { showError, showSuccess } from "../services/notifications";
 import { convertVaultToFormat, upgradeVaultToFormatC } from "../actions/format";
+import { cancelDropboxSignIn, reconnectDropboxVault } from "../actions/remote";
 import { FormatCProfile, FormatCUpgradeDialog } from "./FormatCUpgradeDialog";
 
 const PAGE_BACKUP = "backup";
 const PAGE_FORMAT = "format";
 const PAGE_BIOMETRIC = "biometric";
+const PAGE_DROPBOX = "dropbox";
 
 const ContentNotice = styled.div`
     margin-top: 12px;
@@ -111,7 +113,20 @@ export function VaultSettingsDialog() {
         sourceDetails,
         updateSourceDescription
     ] = useSourceDetails(showSettingsState.get());
-    const { id: sourceID, name: vaultName, format: vaultFormat, state = VaultSourceStatus.Locked } = sourceDetails || {};
+    const { id: sourceID, name: vaultName, format: vaultFormat, type: sourceType, state = VaultSourceStatus.Locked } = sourceDetails || {};
+    const [reconnecting, setReconnecting] = useState(false);
+    const reconnectDropbox = useCallback(async () => {
+        setReconnecting(true);
+        try {
+            if (await reconnectDropboxVault(sourceID)) {
+                showSuccess(t("vault-settings.dropbox.reconnected"));
+            }
+        } catch (err) {
+            showError(err.message);
+        } finally {
+            setReconnecting(false);
+        }
+    }, [sourceID]);
     const [promptFormatB, setPromptFormatB] = useState<boolean>(false);
     const [promptFormatC, setPromptFormatC] = useState<boolean>(false);
     const setSettings = useCallback((settings: VaultSettingsLocal) => {
@@ -119,9 +134,10 @@ export function VaultSettingsDialog() {
         setDirty(true);
     }, [_setSettings]);
     const close = useCallback(() => {
+        if (reconnecting) cancelDropboxSignIn();
         showSettingsState.set("");
         setCurrentPage(PAGE_FORMAT);
-    }, []);
+    }, [reconnecting]);
     const save = useCallback(() => {
         setBusy(true);
         saveVaultSettings(sourceID, settings)
@@ -215,6 +231,28 @@ export function VaultSettingsDialog() {
             </FormGroup>
         </>
     );
+    const pageDropbox = () => (
+        <>
+            <FormGroup label={t("vault-settings.dropbox.title")}>
+                <Callout icon="info-sign">{t("vault-settings.dropbox.description")}</Callout>
+            </FormGroup>
+            {state === VaultSourceStatus.Unlocked && (
+                <FormGroup helperText={reconnecting ? t("vault-settings.dropbox.waiting") : undefined}>
+                    <Button
+                        icon="refresh"
+                        loading={reconnecting}
+                        onClick={reconnectDropbox}
+                        text={t("vault-settings.dropbox.reconnect")}
+                    />
+                </FormGroup>
+            ) || (
+                <ContentNotice>
+                    <ContentNoticeIcon icon="disable" />
+                    <span>{t("vault-settings.not-unlocked")}</span>
+                </ContentNotice>
+            )}
+        </>
+    );
     const pageBackup = () => (
         <>
             <FormGroup label={t("vault-settings.backup.title")}>
@@ -240,6 +278,11 @@ export function VaultSettingsDialog() {
                     })}
                     value={settings.localBackupLocation || ""}
                 />
+                {settings.localBackup && settings.localBackupLocation && (
+                    <Callout intent={Intent.WARNING} icon="warning-sign">
+                        {t("vault-settings.backup.path.warning")}
+                    </Callout>
+                )}
             </FormGroup>
         </>
     );
@@ -317,12 +360,21 @@ export function VaultSettingsDialog() {
                                         onClick={() => setCurrentPage(PAGE_BIOMETRIC)}
                                         text={t("vault-settings.biometric.title")}
                                     />
+                                    {sourceType === SourceType.Dropbox && (
+                                        <Button
+                                            active={currentPage === PAGE_DROPBOX}
+                                            icon="cloud"
+                                            onClick={() => setCurrentPage(PAGE_DROPBOX)}
+                                            text={t("vault-settings.dropbox.title")}
+                                        />
+                                    )}
                                 </SettingsMenu>
                             </SettingsSidebar>
                             <PageContent>
                                 {currentPage === PAGE_FORMAT && pageFormat()}
                                 {currentPage === PAGE_BACKUP && pageBackup()}
                                 {currentPage === PAGE_BIOMETRIC && pageBiometric()}
+                                {currentPage === PAGE_DROPBOX && pageDropbox()}
                             </PageContent>
                         </SettingsContent>
                     )}

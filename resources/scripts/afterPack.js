@@ -36,8 +36,10 @@ async function addElectronFuses(context) {
         [FuseV1Options.OnlyLoadAppFromAsar]: true,
         // Mac app crashes when enabled for us on arm, might be fine for you
         [FuseV1Options.LoadBrowserProcessSpecificV8Snapshot]: false,
-        // https://github.com/electron/fuses/issues/7
-        [FuseV1Options.EnableEmbeddedAsarIntegrityValidation]: false
+        // Windows: refuse a modified app.asar (audit 2026-12-08, W3). Linux has
+        // no support; macOS stays off (https://github.com/electron/fuses/issues/7).
+        // CI starts the packaged Windows app with --smoke-test to check it.
+        [FuseV1Options.EnableEmbeddedAsarIntegrityValidation]: electronPlatformName === "win32"
     });
 }
 

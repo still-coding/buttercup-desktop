@@ -20,24 +20,9 @@
             "new-password": "输入新的主保险柜密码:",
             "password-placeholder": "保险柜密码..."
         },
-        "google-auth-button": "认证",
-        "google-auth-button-title": "使用 Google Drive 进行身份验证",
-        "google-auth-error": "Google 认证失败",
         "loader": {
             "dropbox-auth": "将打开一个单独的窗口进行身份验证",
-            "file-prompt": "将打开一个对话框以选择保险柜文件",
-            "google-auth": {
-                "instr-1": "您可以选择 Buttercup 在访问您的 <strong>Google Drive</strong> 帐户时使用的权限级别。",
-                "instr-2": "选择<strong>打开</strong>权限设置将授予 Buttercup 访问您帐户和关联共享中的所有文件和文件夹的权限。",
-                "instr-3": "选择<i>非</i>打开设置将授予 Buttercup 访问它之前创建/访问的文件的权限。"
-            },
-            "webdav-auth": {
-                "password-label": "密码",
-                "password-plc": "WebDAV 密码",
-                "url-label": "WebDAV 服务",
-                "username-label": "用户名",
-                "username-plc": "WebDAV 用户名"
-            }
+            "file-prompt": "将打开一个对话框以选择保险柜文件"
         },
         "page-choose-next": "下一步",
         "page-choose-next-title": "继续添加保险柜",
@@ -45,9 +30,7 @@
         "page-confirm-cancel-title": "取消解锁",
         "page-confirm-finish": "添加保险柜",
         "page-confirm-finish-title": "确认保险柜添加",
-        "title": "添加保险柜",
-        "webdav-continue": "下一步",
-        "webdav-continue-title": "使用 WebDAV 连接"
+        "title": "添加保险柜"
     },
     "add-vault-page": {
         "cta-button": "添加保险柜",
@@ -134,19 +117,6 @@
                 "confirm-button": "创建",
                 "title": "添加新的保险柜"
             }
-        },
-        "google-reauth": {
-            "close-button": {
-                "text": "取消",
-                "title": "取消认证"
-            },
-            "description": "重新验证 Google Drive 保险柜: {{vault}}",
-            "error": {
-                "reauth-failed": "重新认证失败"
-            },
-            "header": "保险柜的身份验证已过期",
-            "success": "已成功重新验证 Google Drive：请重新解锁",
-            "title": "Google 重新认证"
         },
         "import-file-chooser": {
             "submit-button": "导入",
@@ -244,27 +214,11 @@
     },
     "source-type": {
         "dropbox": "Dropbox",
-        "file": "文件",
-        "googledrive": "Google Drive",
-        "webdav": "WebDAV"
+        "file": "文件"
     },
     "theme": {
         "dark": "深色",
         "light": "浅色"
-    },
-    "update": {
-        "available": "更新可用: {{version}}",
-        "dialog": {
-            "close-button": "关闭",
-            "close-button-title": "关闭更新信息",
-            "title": "更新到 {{version}}",
-            "update-button": "更新",
-            "update-button-title": "立即更新应用程序"
-        },
-        "downloaded": "已下载更新",
-        "installed-restart": "重新启动",
-        "ready": "更新就绪: {{version}}",
-        "view": "查看"
     },
     "vault-editor": {
         "locked-state": "保险柜已锁定",

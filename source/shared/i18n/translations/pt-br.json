@@ -20,24 +20,9 @@
             "new-password": "Insira a senha para este novo cofre:",
             "password-placeholder": "Senha do cofre..."
         },
-        "google-auth-button": "Autenticar",
-        "google-auth-button-title": "Autenticar com o Google Drive",
-        "google-auth-error": "Falha na autenticação do Google",
         "loader": {
             "dropbox-auth": "Uma janela separada será aberta para realizar a autenticação",
-            "file-prompt": "Uma janela será aberta para escolher um arquivo de cofre",
-            "google-auth": {
-                "instr-1": "É necessário selecionar o modelo de permissão que o Buttercup usará ao acessar sua conta do <strong>Google Drive</strong>.",
-                "instr-2": "Ao selecionar o modelo de permissão <strong>'Aberta'</strong>, será concedida ao Buttercup o acesso a todos os arquivos e pastas da sua conta e compartilhamentos conectados.",
-                "instr-3": "Selecionar a configuração <i>não-aberto</i> concederá ao Buttercup acesso aos arquivos que ele criou/acessou anteriormente."
-            },
-            "webdav-auth": {
-                "password-label": "Senha",
-                "password-plc": "WebDAV Senha",
-                "url-label": "Serviço WebDAV",
-                "username-label": "Usuário",
-                "username-plc": "WebDAV Usuário"
-            }
+            "file-prompt": "Uma janela será aberta para escolher um arquivo de cofre"
         },
         "page-choose-next": "Next",
         "page-choose-next-title": "Continuar adicionando o cofre",
@@ -45,9 +30,7 @@
         "page-confirm-cancel-title": "Cancelar desbloqueio",
         "page-confirm-finish": "Adicionar cofre",
         "page-confirm-finish-title": "Confirmar adição de cofre",
-        "title": "Adicionar cofre",
-        "webdav-continue": "Próximo",
-        "webdav-continue-title": "Conectar usando WebDAV"
+        "title": "Adicionar cofre"
     },
     "add-vault-page": {
         "cta-button": "Adicionar cofre",
@@ -134,19 +117,6 @@
                 "confirm-button": "Criar",
                 "title": "Adicionar um novo cofre"
             }
-        },
-        "google-reauth": {
-            "close-button": {
-                "text": "Cancelar",
-                "title": "Cancelar autenticação"
-            },
-            "description": "Reautenticando um cofre do Google Drive: {{vault}}",
-            "error": {
-                "reauth-failed": "Falha ao autenticar novamente"
-            },
-            "header": "Expirou a autenticação para o cofre",
-            "success": "O Google Drive foi autenticado novamente: desbloqueie novamente",
-            "title": "Reautenticação do Google"
         },
         "import-file-chooser": {
             "submit-button": "Importar",
@@ -244,27 +214,11 @@
     },
     "source-type": {
         "dropbox": "Dropbox",
-        "file": "Arquivo",
-        "googledrive": "Google Drive",
-        "webdav": "WebDAV"
+        "file": "Arquivo"
     },
     "theme": {
         "dark": "Escuro",
         "light": "Claro"
-    },
-    "update": {
-        "available": "Atualização disponível: {{version}}",
-        "dialog": {
-            "close-button": "Fechar",
-            "close-button-title": "Fechar informações de atualização",
-            "title": "Atualizar para {{version}}",
-            "update-button": "Atualizar",
-            "update-button-title": "Atualizar a aplicação neste instante"
-        },
-        "downloaded": "Atualização baixada",
-        "installed-restart": "Reiniciar",
-        "ready": "Atualização pronta: {{version}}",
-        "view": "Visualizar"
     },
     "vault-editor": {
         "locked-state": "Cofre bloqueado",

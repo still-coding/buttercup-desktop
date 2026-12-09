@@ -33,7 +33,7 @@ interface FileChooserProps {
         isNew: boolean,
         fileName: string | null
     ) => void;
-    fsInterface: FileSystemInterface;
+    fsInterface: Pick<FileSystemInterface, "getDirectoryContents">;
 }
 
 const FILE_COLOUR = "#222";

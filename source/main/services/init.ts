@@ -7,12 +7,15 @@ import { applyCurrentTheme } from "./theme";
 import { updateTrayIcon } from "../actions/tray";
 import { updateAppMenu } from "../actions/appMenu";
 import { getConfigValue, initialise as initialiseConfig } from "./config";
-import { getConfigPath, getVaultSettingsPath, getVaultStoragePath } from "./storage";
+import {
+    getConfigPath,
+    getVaultSettingsPath,
+    getVaultStoragePath,
+    removeLegacyVaultCache
+} from "./storage";
 import { getOSLocale } from "./locale";
 import { isPortable } from "../library/portability";
 import { getLogPath } from "./log";
-import { startUpdateWatcher } from "./update";
-import { registerGoogleDriveAuthHandlers } from "./googleDrive";
 import { processLaunchConfiguration } from "./arguments";
 import { supportsBiometricUnlock } from "./biometrics";
 import { startAutoVaultLockTimer } from "./autoLock";
@@ -29,6 +32,7 @@ export async function initialise() {
     logInfo(`Vault config storage location: ${getVaultStoragePath()}`);
     logInfo(`Vault-specific settings path: ${getVaultSettingsPath("<ID>")}`);
     await initialiseConfig();
+    await removeLegacyVaultCache();
     const preferences = await getConfigValue("preferences");
     const locale = await getOSLocale();
     logInfo(`System locale detected: ${locale}`);
@@ -55,10 +59,8 @@ export async function initialise() {
         await closeAndReopenMainWindow();
     });
     await applyCurrentTheme();
-    registerGoogleDriveAuthHandlers();
     logInfo(`Portable mode: ${isPortable() ? "yes" : "no"}`);
     logInfo(`Biometrics: ${supportsBiometricUnlock() ? "yes" : "no"}`);
-    setTimeout(() => startUpdateWatcher(), 0);
     logInfo(
         `Auto-lock: ${
             preferences.lockVaultsAfterTime ? preferences.lockVaultsAfterTime + "s" : "no"

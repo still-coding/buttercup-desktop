@@ -20,24 +20,9 @@
             "new-password": "Setze ein neues Primärpasswort für den Tresor:",
             "password-placeholder": "Tresor Passwort..."
         },
-        "google-auth-button": "Authentifiziere",
-        "google-auth-button-title": "Authentifiziere mit Google Drive",
-        "google-auth-error": "Google Authentifizierung fehlgeschlagen",
         "loader": {
             "dropbox-auth": "Es wird sich ein neues Fenster für die Authentifizierung öffnen",
-            "file-prompt": "Es wird sich ein Dialogfenster für die Auswahl des Tresors öffnen",
-            "google-auth": {
-                "instr-1": "Du kannst die Berechtigung auswählen, die Buttercup nutzen wird, während es auf deinen <strong>Google Drive</strong> Konto zugreift.",
-                "instr-2": "Wenn Du eine <strong>offene</strong> Berechtigung auswählst, erlaubst Du Buttercup auf alle deine Dateien und Ordner deines Accounts und verbundenen Freigaben zuzugreifen.",
-                "instr-3": "Wenn Du eine <i>nicht-</i>offene Berechtigung auswählst, erlaubst Du Buttercup auf Dateien zuzugreifen, die zuvor erstellt oder auf die zuvor zugegriffen wurde."
-            },
-            "webdav-auth": {
-                "password-label": "Passwort",
-                "password-plc": "WebDAV Passwort",
-                "url-label": "WebDAV Service",
-                "username-label": "Nutzername",
-                "username-plc": "WebDAV Nutzername"
-            }
+            "file-prompt": "Es wird sich ein Dialogfenster für die Auswahl des Tresors öffnen"
         },
         "page-choose-next": "Weiter",
         "page-choose-next-title": "Setze das Erstellen des Tresors fort",
@@ -45,9 +30,7 @@
         "page-confirm-cancel-title": "Das Entsperren abbrechen",
         "page-confirm-finish": "Tresor hinzufügen",
         "page-confirm-finish-title": "Bestätige das Hinzufügen des Tresors",
-        "title": "Tresor hinzufügen",
-        "webdav-continue": "Weiter",
-        "webdav-continue-title": "Verbinde via WebDAV"
+        "title": "Tresor hinzufügen"
     },
     "add-vault-page": {
         "cta-button": "Füge Tresor hinzu",
@@ -134,19 +117,6 @@
                 "confirm-button": "Hinzufügen",
                 "title": "Füge neuen Tresor hinzu"
             }
-        },
-        "google-reauth": {
-            "close-button": {
-                "text": "Abbrechen",
-                "title": "Authentifizierung abbrechen"
-            },
-            "description": "Erneute Authentifizierung eines Google Drive Tresors: {{vault}}",
-            "error": {
-                "reauth-failed": "Erneute Authentifizierung fehlgeschlagen"
-            },
-            "header": "Authentifizierung für Tresor abgelaufen",
-            "success": "Google Drive wurde erfolgreich erneut authentifiziert: Bitte erneut entsperren",
-            "title": "Erneute Google Authentifizierung"
         },
         "import-file-chooser": {
             "submit-button": "Importieren",
@@ -244,27 +214,11 @@
     },
     "source-type": {
         "dropbox": "Dropbox",
-        "file": "Datei",
-        "googledrive": "Google Drive",
-        "webdav": "WebDAV"
+        "file": "Datei"
     },
     "theme": {
         "dark": "Dunkel",
         "light": "Hell"
-    },
-    "update": {
-        "available": "Aktualisierung verfügbar: {{version}}",
-        "dialog": {
-            "close-button": "Schließen",
-            "close-button-title": "Schließe die Aktualisierungs-Informationen",
-            "title": "Aktualisiere auf {{version}}",
-            "update-button": "Aktualisieren",
-            "update-button-title": "Jetzt die Applikation aktualisieren"
-        },
-        "downloaded": "Aktualisierung heruntergeladen",
-        "installed-restart": "Neustart",
-        "ready": "Aktualisierung bereit: {{version}}",
-        "view": "Ansicht"
     },
     "vault-editor": {
         "locked-state": "Tresor gesperrt",

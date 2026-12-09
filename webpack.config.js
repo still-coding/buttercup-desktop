@@ -15,17 +15,10 @@ module.exports = [
 
         entry: path.resolve(__dirname, "./source/main/index.ts"),
 
-        externals: [
-            "@electron/remote",
-            "delayable-setinterval",
-            "electron",
-            "electron-builder",
-            "electron-updater",
-            "express",
-            "os-locale",
-            "stacktracey",
-            "zod"
-        ].reduce((output, name) => ({ ...output, [name]: name }), {}),
+        externals: ["electron", "electron-builder", "os-locale", "stacktracey"].reduce(
+            (output, name) => ({ ...output, [name]: name }),
+            {}
+        ),
 
         module: {
             rules: [
@@ -51,6 +44,13 @@ module.exports = [
         },
 
         resolve: {
+            alias: {
+                // csv-parse 7 for @buttercup/importer (see the shim)
+                "csv-parse/lib/sync$": path.resolve(
+                    __dirname,
+                    "./source/main/library/csvParseSync.js"
+                )
+            },
             extensions: [".ts", ".js"]
         },
 
@@ -60,6 +60,43 @@ module.exports = [
             poll: 1000,
             ignored: /node_modules/
         }
+    },
+    {
+        // Preload for the sandboxed vault window: the only bridge to main
+        devtool: false,
+
+        entry: path.resolve(__dirname, "./source/preload/index.ts"),
+
+        externals: { electron: "electron" },
+
+        module: {
+            rules: [
+                {
+                    test: /\.ts$/,
+                    use: [
+                        {
+                            loader: "ts-loader",
+                            options: {
+                                configFile: path.resolve(__dirname, "./tsconfig.json")
+                            }
+                        }
+                    ],
+                    exclude: /node_modules/
+                }
+            ]
+        },
+
+        output: {
+            filename: "index.js",
+            libraryTarget: "commonjs2",
+            path: path.resolve(__dirname, "./build/preload")
+        },
+
+        resolve: {
+            extensions: [".ts", ".js"]
+        },
+
+        target: "electron-preload"
     },
     {
         devtool: false,
@@ -89,8 +126,12 @@ module.exports = [
                     use: "file-loader"
                 },
                 {
+                    // Fonts are only referenced from CSS: plain file-loader
+                    // output, without webpack 5 also emitting an asset (which
+                    // used to replace the font files with JS)
                     test: /\.(ttf|otf|woff|woff2|eot)$/i,
-                    use: "file-loader"
+                    use: { loader: "file-loader", options: { esModule: false } },
+                    type: "javascript/auto"
                 },
                 {
                     test: /\.css$/i,
@@ -146,7 +187,12 @@ module.exports = [
             extensions: [".tsx", ".ts", ".js"]
         },
 
-        target: "electron-renderer",
+        // Sandboxed page: no Node, no Electron (audit 2026-12-08, finding 3)
+        target: "web",
+
+        node: {
+            global: true
+        },
 
         watchOptions: {
             poll: 1000,

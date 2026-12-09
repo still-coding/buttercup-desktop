@@ -1,3 +1,4 @@
+import fs from "fs/promises";
 import path from "path";
 import envPaths from "env-paths";
 import { FileStorage } from "../library/FileStorage";
@@ -38,7 +39,11 @@ const CONFIG_PATH = path.join(__envPaths.config, "desktop.config.json");
 export const LOG_FILENAME = "buttercup-desktop.log";
 export const LOG_PATH = path.join(__envPaths.log, LOG_FILENAME);
 export const VAULTS_BACKUP_PATH = path.join(__envPaths.data, "backup");
-const VAULTS_CACHE_PATH = path.join(__envPaths.temp, "vaults-offline.cache.json");
+// In the user's own cache directory, not the shared temp folder, where
+// another local user could pre-create or redirect it (audit 2026-12-08, 9)
+const VAULTS_CACHE_PATH = path.join(__envPaths.cache, "vaults-offline.cache.json");
+/** Where versions before 2.31 kept it */
+export const LEGACY_VAULTS_CACHE_PATH = path.join(__envPaths.temp, "vaults-offline.cache.json");
 const VAULTS_PATH = path.join(__envPaths.data, "vaults.json");
 const VAULT_SETTINGS_PATH = path.join(__envPaths.config, "vault-config-SOURCEID.json");
 
@@ -81,4 +86,20 @@ export function getVaultStorage(): FileStorage {
 
 export function getVaultStoragePath(): string {
     return VAULTS_PATH;
+}
+
+/**
+ * Delete the offline cache earlier versions kept in the shared temp folder.
+ * Only a regular file this user owns: never follow a link someone else made.
+ */
+export async function removeLegacyVaultCache(): Promise<void> {
+    try {
+        const stat = await fs.lstat(LEGACY_VAULTS_CACHE_PATH);
+        const owned = typeof process.getuid !== "function" || stat.uid === process.getuid();
+        if (stat.isFile() && owned) {
+            await fs.unlink(LEGACY_VAULTS_CACHE_PATH);
+        }
+    } catch (err) {
+        // Not there (the usual case) or not ours
+    }
 }

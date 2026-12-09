@@ -20,24 +20,9 @@
             "new-password": "Wprowadź nowe hasło do archiwum:",
             "password-placeholder": "Hasło archiwum..."
         },
-        "google-auth-button": "Uwierzytelnienie",
-        "google-auth-button-title": "Uwierzytelnienie z Google Drive",
-        "google-auth-error": "Uwierzytelnienie Google nie powiodło się",
         "loader": {
             "dropbox-auth": "W celu uwierzytelnienia otworzy się osobne okno",
-            "file-prompt": "Otworzy się okno dialogowe umożliwiające wybór pliku archiwum",
-            "google-auth": {
-                "instr-1": "Możesz wybrać poziom uprawnień, których będzie używać Buttercup podczas uzyskiwania dostępu do twojego konta <strong>Google Drive</strong>.",
-                "instr-2": "Wybranie <strong>pełnych</strong> uprawnień zapewni Buttercup dostęp do wszystkich plików i folderów na twoim koncie oraz podłączonych udostępnień.",
-                "instr-3": "Wybranie <i>nie-</i>pełnych uprawnień zapewni Buttercup dostęp do plików, które menedżer haseł wcześniej utworzył lub do których uzyskał dostęp."
-            },
-            "webdav-auth": {
-                "password-label": "Hasło",
-                "password-plc": "Hasło WebDAV",
-                "url-label": "Usługa WebDAV",
-                "username-label": "Nazwa użytkownika",
-                "username-plc": "Nazwa użytkownika WebDAV"
-            }
+            "file-prompt": "Otworzy się okno dialogowe umożliwiające wybór pliku archiwum"
         },
         "page-choose-next": "Następnie",
         "page-choose-next-title": "Kontynuuj dodawanie archiwum",
@@ -45,9 +30,7 @@
         "page-confirm-cancel-title": "Anuluj odblokowanie",
         "page-confirm-finish": "Dodaj archiwum",
         "page-confirm-finish-title": "Potwierdź dodanie archiwum",
-        "title": "Dodaj archiwum",
-        "webdav-continue": "Następnie",
-        "webdav-continue-title": "Połącz za pomocą WebDAV"
+        "title": "Dodaj archiwum"
     },
     "add-vault-page": {
         "cta-button": "Dodaj archiwum",
@@ -177,27 +160,11 @@
     },
     "source-type": {
         "dropbox": "Dropbox",
-        "file": "Plik",
-        "googledrive": "Google Drive",
-        "webdav": "WebDAV"
+        "file": "Plik"
     },
     "theme": {
         "dark": "Ciemny",
         "light": "Jasny"
-    },
-    "update": {
-        "available": "Dostępna aktualizacja: {{version}}",
-        "dialog": {
-            "close-button": "Zamknij",
-            "close-button-title": "Zamknij informacje o aktualizacji",
-            "title": "Zaktualizuj do {{version}}",
-            "update-button": "Aktualizacja",
-            "update-button-title": "Zaktualizuj aplikację teraz"
-        },
-        "downloaded": "Pobrano aktualizację",
-        "installed-restart": "Uruchom ponownie",
-        "ready": "Aktualizacja gotowa: {{version}}",
-        "view": "Widok"
     },
     "vault-management": {
         "close-button": "Zamknij",

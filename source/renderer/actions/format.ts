@@ -1,4 +1,4 @@
-import { ipcRenderer } from "electron";
+import { ipcRenderer } from "../library/ipc";
 import { VaultFormatID, VaultSourceID } from "buttercup";
 import { setBusy } from "../state/app";
 import { showError, showSuccess, showWarning } from "../services/notifications";

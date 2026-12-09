@@ -13,10 +13,8 @@ import { AddVaultMenu } from "./components/AddVaultMenu";
 import { PreferencesDialog } from "./components/PreferencesDialog";
 import { Notifications } from "./components/Notifications";
 import { CreateNewFilePrompt } from "./components/standalone/CreateNewFilePrompt";
-import { UpdateDialog } from "./components/standalone/UpdateDialog";
 import { AboutDialog } from "./components/standalone/AboutDialog";
 import { BiometricRegistrationDialog } from "./components/standalone/BiometricRegistrationDialog";
-import { GoogleReAuthDialog } from "./components/standalone/GoogleReAuthDialog";
 import { VaultSettingsDialog } from "./components/VaultSettingsDialog";
 import { useTheme } from "./hooks/theme";
 import { userCopiedText } from "./actions/clipboard";
@@ -26,18 +24,19 @@ const BaseContainer = styled.div`
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background-color: ${props => getThemeProp(props, "base.bgColor")};
+    background-color: ${(props) => getThemeProp(props, "base.bgColor")};
 `;
 
 export function App() {
     const themeType = useTheme();
     return (
-        <ThemeProvider
-            theme={themeType === Theme.Dark ? THEME_DARK: THEME_LIGHT}
-        >
+        <ThemeProvider theme={themeType === Theme.Dark ? THEME_DARK : THEME_LIGHT}>
             <ThemeProvider theme={themeType === Theme.Dark ? themes.dark : themes.light}>
                 <DndProvider backend={HTML5Backend}>
-                    <BaseContainer className={`theme-${themeType}`} onCopy={() => userCopiedText(document.getSelection()?.toString() ?? "")}>
+                    <BaseContainer
+                        className={`theme-${themeType}`}
+                        onCopy={() => userCopiedText(document.getSelection()?.toString() ?? "")}
+                    >
                         <Router>
                             <Switch>
                                 <Route path="/add-vault">
@@ -56,8 +55,6 @@ export function App() {
                                 <AddVaultMenu />
                                 <PreferencesDialog />
                                 <VaultSettingsDialog />
-                                <GoogleReAuthDialog />
-                                <UpdateDialog />
                                 <AboutDialog />
                                 <BiometricRegistrationDialog />
                                 <Notifications />

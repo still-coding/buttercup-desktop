@@ -1,5 +1,5 @@
 import { VaultSourceID } from "buttercup";
-import { ipcRenderer } from "electron";
+import { ipcRenderer } from "../library/ipc";
 import { VaultSettingsLocal } from "../types";
 
 export async function getVaultSettings(sourceID: VaultSourceID): Promise<VaultSettingsLocal> {

@@ -5,11 +5,7 @@ import {
     consumeVaultFacade,
     createVaultFacade,
     Credentials,
-    Entry,
     EntryID,
-    EntryType,
-    GroupID,
-    TextDatasource,
     Vault,
     VaultFacade,
     VaultFormatID,
@@ -30,8 +26,7 @@ import { updateSearchCaches } from "./search";
 import { setAutoLockEnabled } from "./autoLock";
 import { logErr, logInfo } from "../library/log";
 import { attachSourceEncryptedListeners } from "./backup";
-import { extractVaultOTPItems } from "../library/otp";
-import { OTP, SourceType, VaultSourceDescription } from "../types";
+import { SourceType, VaultSourceDescription } from "../types";
 
 const __watchedVaultSources: Array<VaultSourceID> = [];
 let __vaultManager: VaultManager;
@@ -66,7 +61,9 @@ export async function addVault(
     const vaultManager = getVaultManager();
     const source = new VaultSource(name, type, credsSecure);
     await vaultManager.interruptAutoUpdate(async () => {
-        await vaultManager.addSource(source);
+        // Stored only after the first unlock (dehydrateSource below), so a
+        // format C vault's record is never written in its PBKDF2 form (R5)
+        await vaultManager.addSource(source, { store: false });
         try {
             await source.unlock(passCredentials, { initialiseRemote: createNew });
         } catch (err) {
@@ -109,25 +106,6 @@ export async function convertVaultFormatAToB(sourceID: VaultSourceID): Promise<v
     await source.write();
 }
 
-export async function createNewEntry(
-    sourceID: VaultSourceID,
-    groupID: GroupID,
-    type: EntryType,
-    properties: Record<string, string>
-): Promise<string> {
-    const vaultManager = getVaultManager();
-    const source = vaultManager.getSourceForID(sourceID);
-    const group = source.vault.findGroupByID(groupID);
-    const title = (properties.title || "").trim() || "Untitled";
-    const entry = group.createEntry(title);
-    entry.setAttribute(Entry.Attributes.FacadeType, type);
-    for (const key in properties) {
-        entry.setProperty(key, properties[key]);
-    }
-    await source.save();
-    return entry.id;
-}
-
 export async function deleteAttachment(
     sourceID: VaultSourceID,
     entryID: EntryID,
@@ -145,13 +123,6 @@ export async function exportVault(sourceID: VaultSourceID): Promise<string> {
     const source = vaultManager.getSourceForID(sourceID);
     const exported = await exportVaultToCSV(source.vault);
     return exported;
-}
-
-export function getAllOTPs(): Array<OTP> {
-    const vaultManager = getVaultManager();
-    return vaultManager.unlockedSources.reduce((otps: Array<OTP>, source: VaultSource) => {
-        return [...otps, ...extractVaultOTPItems(source)];
-    }, [] as Array<OTP>);
 }
 
 export async function getAttachmentData(
@@ -176,30 +147,6 @@ export async function getAttachmentDetails(
     return source.attachmentManager.getAttachmentDetails(entry, attachmentID);
 }
 
-export async function getEmptyVault(password: string): Promise<string> {
-    const creds = Credentials.fromPassword(password);
-    const vault = Vault.createWithDefaults();
-    const tds = new TextDatasource(Credentials.fromPassword(password));
-    return tds.save(vault.format.getHistory(), creds);
-}
-
-export async function getEntries(
-    entries: Array<{ entryID: EntryID; sourceID: VaultSourceID }>
-): Promise<Array<{ entry: Entry; sourceID: VaultSourceID }>> {
-    const vaultManager = getVaultManager();
-    return entries.reduce((output, item) => {
-        const source = vaultManager.getSourceForID(item.sourceID);
-        if (!source || source.status !== VaultSourceStatus.Unlocked) return output;
-        return [
-            ...output,
-            {
-                entry: source.vault.findEntryByID(item.entryID),
-                sourceID: item.sourceID
-            }
-        ];
-    }, []);
-}
-
 export function getSourceDescription(sourceID: VaultSourceID): VaultSourceDescription {
     const vaultManager = getVaultManager();
     const source = vaultManager.getSourceForID(sourceID);
@@ -221,11 +168,6 @@ export function getSourceStatus(sourceID: VaultSourceID): VaultSourceStatus | nu
     const mgr = getVaultManager();
     const source = mgr.getSourceForID(sourceID);
     return (source && source.status) || null;
-}
-
-export function getUnlockedSourceIDs(): Array<VaultSourceID> {
-    const mgr = getVaultManager();
-    return mgr.unlockedSources.map((src) => src.id);
 }
 
 export function getUnlockedSourcesCount(): number {
@@ -367,6 +309,17 @@ export async function toggleAutoUpdate(autoUpdateEnabled: boolean = true) {
 export async function unlockSource(sourceID: VaultSourceID, password: string) {
     const vaultManager = getVaultManager();
     const source = vaultManager.getSourceForID(sourceID);
+    if (source.type === "googledrive") {
+        // Sign-in relied on the closed upstream project's domain (audit 2026-12-08, 4)
+        throw new Error(
+            "Google Drive vaults are no longer supported. Remove this vault, then add the vault file again from Dropbox or a local file."
+        );
+    }
+    if (source.type === "webdav") {
+        throw new Error(
+            "WebDAV vaults are no longer supported. Remove this vault, then add the vault file again from Dropbox or a local file."
+        );
+    }
     try {
         await source.unlock(Credentials.fromPassword(password));
     } catch (err) {
@@ -378,18 +331,4 @@ export async function unlockSource(sourceID: VaultSourceID, password: string) {
 function withFormatCMessage(err: Error): Error {
     const message = describeFormatCError(err);
     return message ? new Error(message) : err;
-}
-
-export async function updateExistingEntry(
-    sourceID: VaultSourceID,
-    entryID: EntryID,
-    properties: Record<string, string>
-): Promise<void> {
-    const vaultManager = getVaultManager();
-    const source = vaultManager.getSourceForID(sourceID);
-    const entry = source.vault.findEntryByID(entryID);
-    for (const key in properties) {
-        entry.setProperty(key, properties[key]);
-    }
-    await source.save();
 }

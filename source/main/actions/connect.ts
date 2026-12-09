@@ -9,16 +9,7 @@ import { AddVaultPayload, SourceType } from "../types";
 export async function addVaultFromPayload(payload: AddVaultPayload): Promise<VaultSourceID> {
     let credentials: Credentials, name: string;
     switch (payload.datasourceConfig.type) {
-        case SourceType.GoogleDrive:
-            credentials = Credentials.fromDatasource(
-                payload.datasourceConfig,
-                payload.masterPassword
-            );
-            name = payload.fileNameOverride || payload.datasourceConfig.fileID;
-            break;
         case SourceType.Dropbox:
-        /* falls-through */
-        case SourceType.WebDAV:
         /* falls-through */
         case SourceType.File: {
             credentials = Credentials.fromDatasource(

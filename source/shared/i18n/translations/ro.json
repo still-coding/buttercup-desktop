@@ -20,24 +20,9 @@
             "new-password": "Adaugă o nouă parolă primară pentru seif:",
             "password-placeholder": "Parola seifului..."
         },
-        "google-auth-button": "Autentificare",
-        "google-auth-button-title": "Autentificare cu Google Drive",
-        "google-auth-error": "Autentificare Google nereușită",
         "loader": {
             "dropbox-auth": "O fereastră separată se va deschide pentru autentificare",
-            "file-prompt": "O fereastră de dialog se va deschide pentru alegerea fișierului seif",
-            "google-auth": {
-                "instr-1": "Poți selecta nivelul permisiunilor pe care Buttercup le va folosi în timp ce-ți accesează contul <strong>Google Drive</strong>.",
-                "instr-2": "Selectând permisiunea <strong>deschisă</strong>, vei permite aplicației Buttercup să acceseze toate fișierele și dosarele contului tău și totodată toate conexiunile împărtășite.",
-                "instr-3": "Selectând permisiunea <i>non-</i>deschisă, vei permite aplicației Buttercup să acceseze doar fișierele pe care le-a creat/accesat anterior."
-            },
-            "webdav-auth": {
-                "password-label": "Parolă",
-                "password-plc": "Parolă WebDAV",
-                "url-label": "Serviciu WebDAV",
-                "username-label": "Nume de utilizator",
-                "username-plc": "Nume de utilizator WebDAV"
-            }
+            "file-prompt": "O fereastră de dialog se va deschide pentru alegerea fișierului seif"
         },
         "page-choose-next": "Continuă",
         "page-choose-next-title": "Continuă adăugarea seifului",
@@ -45,9 +30,7 @@
         "page-confirm-cancel-title": "Anulează deblocarea",
         "page-confirm-finish": "Adaugă Seiful",
         "page-confirm-finish-title": "Confirmă adăugarea seifului",
-        "title": "Adaugă Seif",
-        "webdav-continue": "Continuă",
-        "webdav-continue-title": "Conectează-te folosind WebDAV"
+        "title": "Adaugă Seif"
     },
     "add-vault-page": {
         "cta-button": "Adaugă Seif",
@@ -222,27 +205,11 @@
     },
     "source-type": {
         "dropbox": "Dropbox",
-        "file": "Fișier",
-        "googledrive": "Google Drive",
-        "webdav": "WebDAV"
+        "file": "Fișier"
     },
     "theme": {
         "dark": "Întunecată",
         "light": "Luminoasă"
-    },
-    "update": {
-        "available": "Actualizare disponibilă: {{version}}",
-        "dialog": {
-            "close-button": "Închide",
-            "close-button-title": "Închide fereastra informațiilor despre actualizare",
-            "title": "Actualizează la {{version}}",
-            "update-button": "Actualizează",
-            "update-button-title": "Actualizează acum aplicația"
-        },
-        "downloaded": "Actualizare descărcată",
-        "installed-restart": "Repornire",
-        "ready": "Actualizare terminată: {{version}}",
-        "view": "Vizualizează"
     },
     "vault-editor": {
         "locked-state": "Seif Blocat"

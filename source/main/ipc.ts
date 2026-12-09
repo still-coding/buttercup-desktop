@@ -1,5 +1,5 @@
 import { EntryID, VaultFacade, VaultFormatID, VaultSourceID, VaultSourceStatus } from "buttercup";
-import { BrowserWindow, clipboard, ipcMain } from "electron";
+import { BrowserWindow, ipcMain } from "electron";
 import { Layerr } from "layerr";
 import {
     addVaultFromPayload,
@@ -7,6 +7,7 @@ import {
     showNewFileVaultDialog
 } from "./actions/connect";
 import { unlockSourceWithID } from "./actions/unlock";
+import { reconnectDropboxSource } from "./actions/reconnectDropbox";
 import { lockSourceWithID } from "./actions/lock";
 import { removeSourceWithID } from "./actions/remove";
 import { handleConfigUpdate } from "./actions/config";
@@ -15,14 +16,12 @@ import {
     addAttachment,
     deleteAttachment,
     getAttachmentData,
-    getEmptyVault,
     getSourceAttachmentsSupport,
     getSourceDescription,
     getSourceStatus,
     saveSource,
     saveVaultFacade,
     sendSourcesToWindows,
-    setSourceOrder,
     setSourcesOrder,
     toggleAutoUpdate
 } from "./services/buttercup";
@@ -35,14 +34,6 @@ import {
 } from "./services/config";
 import { getOSLocale } from "./services/locale";
 import { searchSingleVault } from "./services/search";
-import { addGoogleTokens } from "./services/googleDrive";
-import {
-    getCurrentUpdate,
-    getReadyUpdate,
-    installUpdate,
-    muteUpdate,
-    startUpdate
-} from "./services/update";
 import { getLastSourceID, setLastSourceID } from "./services/lastVault";
 import {
     enableSourceBiometricUnlock,
@@ -54,7 +45,14 @@ import { restartAutoClearClipboardTimer } from "./services/autoClearClipboard";
 import { startAutoVaultLockTimer } from "./services/autoLock";
 import { log as logRaw, logInfo, logErr } from "./library/log";
 import { isPortable } from "./library/portability";
-import { openExternalSafely } from "./library/external";
+import { writeSecretToClipboard } from "./library/secureClipboard";
+import { cancelDropboxSignIn, signInToDropbox } from "./services/dropboxAuth";
+import {
+    RemoteConnectionSettings,
+    connectRemote,
+    disconnectRemote,
+    listRemoteDirectory
+} from "./services/remoteFiles";
 import { convertVaultFormat } from "./services/format";
 import { FormatCProfile, upgradeVaultToFormatC } from "./services/formatC";
 import {
@@ -63,6 +61,7 @@ import {
     LogLevel,
     Preferences,
     SearchResult,
+    SourceType,
     VaultSettingsLocal
 } from "./types";
 
@@ -91,12 +90,6 @@ ipcMain.on("add-vault-config", async (evt, payload) => {
             })
         );
     }
-});
-
-ipcMain.on("get-empty-vault", async (evt, payload) => {
-    const { password } = JSON.parse(payload);
-    const vault = await getEmptyVault(password);
-    evt.reply("get-empty-vault:reply", vault);
 });
 
 ipcMain.on("get-preferences", async (evt, sourceID) => {
@@ -224,6 +217,13 @@ ipcMain.handle("copied-into-clipboard", (_, text: string) => {
     restartAutoClearClipboardTimer(text);
 });
 
+// Every copy from the vault window (audit W1: kept out of Windows clipboard history)
+ipcMain.handle("write-clipboard", async (_, text: string) => {
+    const value = String(text);
+    await writeSecretToClipboard(value);
+    restartAutoClearClipboardTimer(value);
+});
+
 ipcMain.handle(
     "get-app-environment",
     async (): Promise<AppEnvironmentFlags> => ({
@@ -234,8 +234,6 @@ ipcMain.handle(
 ipcMain.handle("get-biometric-source-password", async (_, sourceID: VaultSourceID) => {
     return getSourcePasswordViaBiometrics(sourceID);
 });
-
-ipcMain.handle("get-current-update", getCurrentUpdate);
 
 ipcMain.handle("get-existing-vault-filename", async (evt) => {
     const win = BrowserWindow.fromWebContents(evt.sender);
@@ -257,13 +255,6 @@ ipcMain.handle("get-new-vault-filename", async (evt) => {
     return filename;
 });
 
-ipcMain.handle("get-ready-update", getReadyUpdate);
-
-ipcMain.handle("get-selected-source", async () => {
-    const sourceID = await getConfigValue("selectedSource");
-    return sourceID;
-});
-
 ipcMain.handle("get-vault-description", (evt, sourceID: VaultSourceID) => {
     return getSourceDescription(sourceID);
 });
@@ -282,14 +273,23 @@ ipcMain.handle("get-vault-settings", async (evt, sourceID: VaultSourceID) => {
     return settings;
 });
 
-ipcMain.handle("install-update", installUpdate);
+ipcMain.handle("dropbox-sign-in", () => signInToDropbox());
 
-ipcMain.handle("mute-current-update", muteUpdate);
+ipcMain.handle("dropbox-sign-in-cancel", () => cancelDropboxSignIn());
 
-ipcMain.handle("open-link", (_, link: string) => {
-    logInfo(`Opening external link: ${link}`);
-    openExternalSafely(link);
-});
+ipcMain.handle("dropbox-reconnect", (_, sourceID: VaultSourceID) =>
+    reconnectDropboxSource(sourceID)
+);
+
+ipcMain.handle("remote-connect", (_, type: SourceType, settings: RemoteConnectionSettings) =>
+    connectRemote(type, settings)
+);
+
+ipcMain.handle("remote-list", (_, id: string, pathIdentifier: unknown) =>
+    listRemoteDirectory(id, pathIdentifier)
+);
+
+ipcMain.handle("remote-disconnect", (_, id: string) => disconnectRemote(id));
 
 ipcMain.handle(
     "register-biometric-unlock",
@@ -317,13 +317,6 @@ ipcMain.handle("search-single-vault", async (_, sourceID, term): Promise<Array<S
     }));
 });
 
-ipcMain.handle(
-    "set-reauth-google-tokens",
-    function (_, sourceID: VaultSourceID, tokens: { accessToken: string; refreshToken: string }) {
-        addGoogleTokens(sourceID, tokens);
-    }
-);
-
 ipcMain.handle("set-selected-source", async (_, sourceID: VaultSourceID) => {
     await setConfigValue("selectedSource", sourceID);
     const status = getSourceStatus(sourceID);
@@ -332,10 +325,6 @@ ipcMain.handle("set-selected-source", async (_, sourceID: VaultSourceID) => {
     } else {
         setLastSourceID(null);
     }
-});
-
-ipcMain.handle("set-source-order", async (_, sourceID: VaultSourceID, newOrder: number) => {
-    await setSourceOrder(sourceID, newOrder);
 });
 
 ipcMain.handle("set-sources-order", async (_, sources: Array<VaultSourceID>) => {
@@ -348,10 +337,6 @@ ipcMain.handle(
         await setVaultSettings(sourceID, vaultSettings);
     }
 );
-
-ipcMain.handle("start-current-update", async () => {
-    await startUpdate();
-});
 
 ipcMain.handle("toggle-auto-update", async (_, enable: boolean) => {
     await toggleAutoUpdate(enable);
@@ -378,8 +363,4 @@ ipcMain.handle("unlock-source", async (evt, sourceID: VaultSourceID, password: s
         logErr("Failed unlocking vault source", err);
         throw new Layerr(err, "Failed unlocking vault source");
     }
-});
-
-ipcMain.handle("write-clipboard", (_, text: string) => {
-    clipboard.writeText(text);
 });

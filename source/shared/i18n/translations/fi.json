@@ -20,24 +20,9 @@
             "new-password": "Anna uusi ensisijainen holvin salasana:",
             "password-placeholder": "Holvin salasana..."
         },
-        "google-auth-button": "Todennus",
-        "google-auth-button-title": "Todenna Google Drivella",
-        "google-auth-error": "Googlen tunnistautuminen epäonnistui",
         "loader": {
             "dropbox-auth": "Todennusta varten avautuu erillinen ikkuna",
-            "file-prompt": "Valintaikkuna avautuu holvitiedoston valitsemista varten",
-            "google-auth": {
-                "instr-1": "Voit valita käyttöoikeustason, jota Buttercup käyttää käyttäessään <strong>Google Drive</strong> tiliäsi.",
-                "instr-2": "Selecting an <strong>open</strong> Avoimen käyttöoikeusasetuksen valitseminen antaa Buttercupille pääsyn kaikkiin tilisi tiedostoihin ja kansioihin sekä yhdistettyihin jaettuihin jakoihin.",
-                "instr-3": "<i>ei-</i>avoin asetuksen valitseminen antaa Buttercupille pääsyn tiedostoihin, jotka se on luonut tai käyttänyt aiemmin."
-            },
-            "webdav-auth": {
-                "password-label": "Salasana",
-                "password-plc": "WebDAV salasana",
-                "url-label": "WebDAV palvelu",
-                "username-label": "Käyttäjätunnus",
-                "username-plc": "WebDAV käyttäjänimi"
-            }
+            "file-prompt": "Valintaikkuna avautuu holvitiedoston valitsemista varten"
         },
         "page-choose-next": "Seuraava",
         "page-choose-next-title": "Jatka holvin lisäämistä",
@@ -45,9 +30,7 @@
         "page-confirm-cancel-title": "Peruuta lukituksen avaus",
         "page-confirm-finish": "Lisää Holvi",
         "page-confirm-finish-title": "Vahvista holvin lisäys",
-        "title": "Lisää Holvi",
-        "webdav-continue": "Seuraava",
-        "webdav-continue-title": "Muodosta yhteys WebDAV:n avulla"
+        "title": "Lisää Holvi"
     },
     "add-vault-page": {
         "cta-button": "Lisää Holvi",
@@ -134,19 +117,6 @@
                 "confirm-button": "Luo",
                 "title": "Lisää Uusi Holvi"
             }
-        },
-        "google-reauth": {
-            "close-button": {
-                "text": "Peruuta",
-                "title": "Peruuta todennus"
-            },
-            "description": "Holvin uudelleen todentaminen Google Drive:sta: {{vault}}",
-            "error": {
-                "reauth-failed": "Uudelleentodennus epäonnistui"
-            },
-            "header": "Holvin todennus on vanhentunut",
-            "success": "Google Driven uudelleentodennus onnistui: avaa lukitus uudelleen",
-            "title": "Googlen uudelleentodennus"
         },
         "import-file-chooser": {
             "submit-button": "Tuo",
@@ -244,27 +214,11 @@
     },
     "source-type": {
         "dropbox": "Dropbox",
-        "file": "Tiedosto",
-        "googledrive": "Google Drive",
-        "webdav": "WebDAV"
+        "file": "Tiedosto"
     },
     "theme": {
         "dark": "Tumma",
         "light": "Vaalea"
-    },
-    "update": {
-        "available": "Päivitys saatavilla: {{version}}",
-        "dialog": {
-            "close-button": "Sulje",
-            "close-button-title": "Sulje päivityksen tiedot",
-            "title": "Päivitä {{version}}",
-            "update-button": "Päivitys",
-            "update-button-title": "Päivitä sovellus nyt"
-        },
-        "downloaded": "Päivitys ladattu",
-        "installed-restart": "Uudelleenkäynnistä",
-        "ready": "Päivitys valmis: {{version}}",
-        "view": "Näytä"
     },
     "vault-editor": {
         "locked-state": "Holvi lukittu",

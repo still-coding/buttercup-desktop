@@ -20,24 +20,9 @@
             "new-password": "Saisissez un nouveau mot de passe pour le coffre-fort principal :",
             "password-placeholder": "Mot de passe du coffre-fort..."
         },
-        "google-auth-button": "S’authentifier",
-        "google-auth-button-title": "S’authentifier avec Google Drive",
-        "google-auth-error": "L’authentification Google a échoué",
         "loader": {
             "dropbox-auth": "Une fenêtre séparée s’ouvrira pour l’authentification",
-            "file-prompt": "Une boîte de dialogue s’ouvrira pour choisir un fichier de coffre-fort.",
-            "google-auth": {
-                "instr-1": "Vous pouvez sélectionner le niveau de permission que Buttercup utilisera lors de l’accès à votre compte <strong>Google Drive</strong>.",
-                "instr-2": "En sélectionnant un paramètre de permission <strong>étendu</strong>, Buttercup aura accès à tous les fichiers et dossiers de votre compte et aux partages connectés.",
-                "instr-3": "La sélection d’un paramètre <i>non-</i>étendu permettra à Buttercup d'accéder aux fichiers qu’il a créés ou auxquels il a accédé précédemment."
-            },
-            "webdav-auth": {
-                "password-label": "Mot de passe",
-                "password-plc": "Mot de passe WebDAV",
-                "url-label": "Service WebDAV",
-                "username-label": "Nom d’utilisateur :",
-                "username-plc": "Nom d’utilisateur WebDAV"
-            }
+            "file-prompt": "Une boîte de dialogue s’ouvrira pour choisir un fichier de coffre-fort."
         },
         "page-choose-next": "Suivant",
         "page-choose-next-title": "Continuer en ajoutant le coffre-fort",
@@ -45,9 +30,7 @@
         "page-confirm-cancel-title": "Annuler le déverrouillage",
         "page-confirm-finish": "Ajouter le coffre-fort",
         "page-confirm-finish-title": "Confirmer l’ajout du coffre-fort",
-        "title": "Ajout d’un coffre-fort",
-        "webdav-continue": "Suivant",
-        "webdav-continue-title": "Se connecter à l’aide de WebDAV"
+        "title": "Ajout d’un coffre-fort"
     },
     "add-vault-page": {
         "cta-button": "Ajouter un coffre-fort",
@@ -134,19 +117,6 @@
                 "confirm-button": "Créer",
                 "title": "Ajout d’un nouveau coffre-fort"
             }
-        },
-        "google-reauth": {
-            "close-button": {
-                "text": "Annuler",
-                "title": "Annuler l'authentification"
-            },
-            "description": "Réauthentification d'un coffre-fort Google Drive : {{vault}}",
-            "error": {
-                "reauth-failed": "Échec de la réauthentification"
-            },
-            "header": "L'authentification a expiré pour le coffre-fort",
-            "success": "Réauthentification réussie de Google Drive : Veuillez déverrouiller à nouveau",
-            "title": "Réauthentification Google"
         },
         "import-file-chooser": {
             "submit-button": "Importer",
@@ -259,27 +229,11 @@
     },
     "source-type": {
         "dropbox": "Dropbox",
-        "file": "Fichier",
-        "googledrive": "Google Drive",
-        "webdav": "WebDAV"
+        "file": "Fichier"
     },
     "theme": {
         "dark": "Foncé",
         "light": "Clair"
-    },
-    "update": {
-        "available": "Mise à jour disponible : {{version}}",
-        "dialog": {
-            "close-button": "Fermer",
-            "close-button-title": "Fermer les informations de mise à jour",
-            "title": "Mise à jour vers {{version}}",
-            "update-button": "Mise à jour",
-            "update-button-title": "Mise à jour de l’application maintenant"
-        },
-        "downloaded": "Mise à jour téléchargée",
-        "installed-restart": "Redémarrer",
-        "ready": "Prêt pour la mise à jour : {{version}}",
-        "view": "Voir"
     },
     "vault-editor": {
         "locked-state": "Coffre-fort verrouillé",

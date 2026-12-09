@@ -1,5 +1,4 @@
-import { ipcRenderer } from "electron";
-import { UpdateInfo } from "electron-updater";
+import { ipcRenderer } from "./library/ipc";
 import { VaultSourceID } from "buttercup";
 import { VAULTS_STATE } from "./state/vaults";
 import { showAddVaultMenu } from "./state/addVault";
@@ -7,31 +6,16 @@ import { showPreferences } from "./state/preferences";
 import { showAbout } from "./state/about";
 import { setSearchVisible } from "./state/search";
 import { showRegistrationPrompt } from "./state/biometrics";
-import { setGoogleReAuthSource } from "./state/google";
 import { setBusy } from "./state/app";
 import { fetchUpdatedFacade } from "./actions/facade";
 import { unlockVaultSource } from "./actions/unlockVault";
 import { logInfo, logWarn } from "./library/log";
-import {
-    applyCurrentUpdateState,
-    applyReadyUpdateState,
-    applyUpdateProgress
-} from "./services/update";
 import { updateVaultsBiometricsStates } from "./services/biometrics";
-import { showError, showSuccess, showUpdateError } from "./services/notifications";
-import { UpdateProgressInfo, VaultSourceDescription } from "./types";
+import { showError, showSuccess } from "./services/notifications";
+import { VaultSourceDescription } from "./types";
 
 ipcRenderer.on("add-vault", (evt) => {
     showAddVaultMenu(true);
-});
-
-ipcRenderer.on("google-reauth", (evt, sourceID: VaultSourceID) => {
-    if (!sourceID) {
-        logWarn("Google re-authentication requested with no source ID");
-        return;
-    }
-    logInfo(`Google re-authentication requested for source: ${sourceID}`);
-    setGoogleReAuthSource(sourceID);
 });
 
 ipcRenderer.on("notify-error", (_, message: string) => {
@@ -86,25 +70,6 @@ ipcRenderer.on("unlock-vault", async (evt, sourceID) => {
 ipcRenderer.on("unlock-vault-open", async (evt, sourceID) => {
     window.location.hash = `/source/${sourceID}`;
     await unlockVaultSource(sourceID);
-});
-
-ipcRenderer.on("update-available", async (evt, updatePayload) => {
-    const updateInfo = JSON.parse(updatePayload) as UpdateInfo;
-    applyCurrentUpdateState(updateInfo);
-});
-
-ipcRenderer.on("update-downloaded", async (evt, updatePayload) => {
-    const updateInfo = JSON.parse(updatePayload) as UpdateInfo;
-    applyReadyUpdateState(updateInfo);
-});
-
-ipcRenderer.on("update-error", (evt, err) => {
-    showUpdateError(err);
-});
-
-ipcRenderer.on("update-progress", (evt, prog) => {
-    const progress = JSON.parse(prog) as UpdateProgressInfo;
-    applyUpdateProgress(progress);
 });
 
 ipcRenderer.on("vaults-list", (evt, payload) => {

@@ -20,24 +20,9 @@
             "new-password": "Introdueix una nova contrasenya principal:",
             "password-placeholder": "Contrasenya principal del cofre..."
         },
-        "google-auth-button": "Autentificar",
-        "google-auth-button-title": "Autentificar amb Google Drive",
-        "google-auth-error": "Autentificació amb Google fallida",
         "loader": {
             "dropbox-auth": "Una finestra separada s'obrirà per autentificar",
-            "file-prompt": "Una finestra s'obrirà per triar un cofre",
-            "google-auth": {
-                "instr-1": "Pots seleccionar el nivell de permisos que utilitzarà Buttercup al accedir a la teva compte de <strong>Google Drive</strong>.",
-                "instr-2": "Seleccionar una configuració de permís <strong>oberta</strong> atorgarà a Buttercup accés a tots els arxius i carpetes del seu compte i els recursos compartits connectats.",
-                "instr-3": "Seleccionar una configuració <i>no</i> oberta atorgarà a Buttercup accés als arxius que ha creat / accedit prèviament."
-            },
-            "webdav-auth": {
-                "password-label": "Contrasenya",
-                "password-plc": "Contrasenya WebDAV",
-                "url-label": "Servei WebDAV ",
-                "username-label": "Usuari",
-                "username-plc": "Usuari WebDAV"
-            }
+            "file-prompt": "Una finestra s'obrirà per triar un cofre"
         },
         "page-choose-next": "Següent",
         "page-choose-next-title": "Continuar afegint cofre",
@@ -45,9 +30,7 @@
         "page-confirm-cancel-title": "Cancel·lar desbloqueig",
         "page-confirm-finish": "Afegir cofre",
         "page-confirm-finish-title": "Confirmar adició del cofre",
-        "title": "Afegir cofre",
-        "webdav-continue": "Següent",
-        "webdav-continue-title": "Connectar fent servir WebDAV"
+        "title": "Afegir cofre"
     },
     "add-vault-page": {
         "cta-button": "Afegir cofre",
@@ -217,27 +200,11 @@
     },
     "source-type": {
         "dropbox": "Dropbox",
-        "file": "Archivo",
-        "googledrive": "Google Drive",
-        "webdav": "WebDAV"
+        "file": "Archivo"
     },
     "theme": {
         "dark": "Fosc",
         "light": "Clar"
-    },
-    "update": {
-        "available": "Actualizació disponible: {{version}}",
-        "dialog": {
-            "close-button": "Tancar",
-            "close-button-title": "Tancar informació de l'actualització",
-            "title": "Actualitzar a {{version}}",
-            "update-button": "Actualitzar",
-            "update-button-title": "Actualitzar l'aplicació ara"
-        },
-        "downloaded": "Actualització descarregada",
-        "installed-restart": "Reiniciar",
-        "ready": "Actualització preparada: {{version}}",
-        "view": "Veure"
     },
     "vault-management": {
         "close-button": "Tancar",
