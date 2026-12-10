@@ -20,6 +20,7 @@ ButtercuPQ is an **independent fork**. It is not affiliated with or endorsed by 
 
 * **Vault format C** (optional, per vault): Argon2id key derivation, XChaCha20-Poly1305 encryption, and post-quantum key slots (X-Wing: X25519 + ML-KEM-768) for device and recovery keys. Key changes are signed and linked, so an old or forged copy of a vault is detected instead of opened. Upgrade a vault in *Vault settings → Format*.
 * **Security audits**, with every finding fixed or documented; vault data and Dropbox tokens stay out of logs, URLs and errors, and credentials are cleared from memory when a vault locks.
+* **Linux**: on Wayland (with `wl-clipboard` installed), copied passwords are marked as secret, so clipboard history managers that respect the KDE password hint leave them out (KDE Klipper, CopyQ, and others). Xfce Clipman does not, and on X11 they aren't marked yet: turn clipboard history off there.
 * **Windows**: copied passwords are left out of clipboard history (Win+V) and cloud clipboard sync. If that ever fails, ButtercuPQ falls back to a plain copy; to be sure, turn clipboard history off in *Settings → System → Clipboard*. Vault windows are hidden from screenshots, screen sharing and Recall (configurable in *Preferences*).
 * **Smaller attack surface**: no Google Drive, WebDAV, browser extension, site-icon requests or auto-updater. Dependencies are current, with no deprecated or known-vulnerable packages in the shipped app.
 
