@@ -1,6 +1,6 @@
-import { clipboard } from "electron";
 import { Preferences } from "../../shared/types";
 import { logInfo } from "../library/log";
+import { clearClipboard, readClipboardText } from "../library/secureClipboard";
 import { getConfigValue } from "./config";
 
 let autoClipboardClearTimeout: NodeJS.Timeout | null = null;
@@ -16,9 +16,9 @@ export async function restartAutoClearClipboardTimer(text: string) {
         clearTimeout(autoClipboardClearTimeout);
     }
     autoClipboardClearTimeout = setTimeout(async () => {
-        if ((await clipboard.readText()) === lastCopiedText) {
+        if ((await readClipboardText()) === lastCopiedText) {
             logInfo("Timer elapsed. Auto clear clipboard");
-            clipboard.clear();
+            await clearClipboard();
         }
     }, autoClearClipboard * 1000);
 }
