@@ -64,6 +64,8 @@ ipcRenderer.on("source-updated", (evt, sourceID) => {
 });
 
 ipcRenderer.on("unlock-vault", async (evt, sourceID) => {
+    // Show the vault being unlocked (as from the tray)
+    window.location.hash = `/source/${sourceID}`;
     await unlockVaultSource(sourceID);
 });
 
@@ -76,6 +78,7 @@ ipcRenderer.on("vaults-list", (evt, payload) => {
     const vaults = JSON.parse(payload) as Array<VaultSourceDescription>;
     logInfo(`Updated ${vaults.length} vaults from back-end`);
     VAULTS_STATE.vaultsList = vaults;
+    VAULTS_STATE.vaultsListReceived = true;
     updateVaultsBiometricsStates(vaults);
     const currentSourceID = VAULTS_STATE.currentVault;
     if (currentSourceID && !vaults.find((vault) => vault.id === currentSourceID)) {

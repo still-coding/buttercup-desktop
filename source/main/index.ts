@@ -12,7 +12,10 @@ import { AppStartMode } from "./types";
 // The app is now named ButtercuPQ, which would move Electron's own storage
 // (and the single-instance lock) to a new folder: keep using the old one.
 // Our vaults and settings live in envPaths("Buttercup") and never moved.
-app.setPath("userData", path.join(app.getPath("appData"), "Buttercup"));
+// An explicit --user-data-dir still wins (tests, a second profile).
+if (!app.commandLine.hasSwitch("user-data-dir")) {
+    app.setPath("userData", path.join(app.getPath("appData"), "Buttercup"));
+}
 
 logInfo("Application starting");
 

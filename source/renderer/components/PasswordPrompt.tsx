@@ -46,7 +46,10 @@ export function PasswordPrompt() {
     const [showPrompt, setShowPrompt] = useSingleState(PASSWORD_STATE, "showPrompt");
     const [currentPassword, setCurrentPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
-    const [sourceID] = useSingleState(VAULTS_STATE, "currentVault");
+    const [currentVault] = useSingleState(VAULTS_STATE, "currentVault");
+    const [promptSource] = useSingleState(PASSWORD_STATE, "promptSource");
+    // The vault being unlocked, which need not be the one on screen (menu, tray)
+    const sourceID = promptSource ?? currentVault;
     const [sourceDetails] = useSourceDetails(sourceID);
     const [settings, setSettings] = useState<VaultSettingsLocal | null>(null);
     const [promptedBiometrics, setPromptedBiometrics] = useState<boolean>(false);
