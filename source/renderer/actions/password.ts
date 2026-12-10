@@ -14,6 +14,7 @@ export async function getPrimaryPassword(
             biometricsEnabled = true;
         }
     }
+    PASSWORD_STATE.promptSource = sourceID ?? null;
     PASSWORD_STATE.showPrompt = true;
     const emitter = getPasswordEmitter();
     const [password, usedBiometrics] = await new Promise<[string | null, boolean]>((resolve) => {
@@ -24,5 +25,6 @@ export async function getPrimaryPassword(
         emitter.once("password", callback);
     });
     PASSWORD_STATE.passwordViaBiometricSource = null;
+    PASSWORD_STATE.promptSource = null;
     return [password, biometricsEnabled, usedBiometrics];
 }
