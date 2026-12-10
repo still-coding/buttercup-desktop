@@ -2,6 +2,10 @@ name: Node.js tests
 
 on: push
 
+# Tests only read the code (CodeQL: missing-workflow-permissions)
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ${{ matrix.os }}
