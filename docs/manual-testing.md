@@ -1,7 +1,6 @@
 # ButtercuPQ manual test plan
 
-For release drafts before publishing. Current: desktop **v2.32.3**, mobile **v2.10.0-pq**; next mobile: **React Native 0.89 build** from
-mobile `master` (to be tagged v2.11.0-pq after this test).
+For release drafts before publishing. Current: desktop **v2.32.3**, mobile **v2.11.0-pq**, core **9.0.2**.
 About 45–60 minutes. Report failures with the test number, a screenshot and the log:
 
 - Linux: `~/.local/state/Buttercup-nodejs/buttercup-desktop.log`
@@ -20,11 +19,8 @@ Most important: **1.0, 1.2, 2.1, 2.4, 3.1, 3.5, 3.7, 3.13, 3.15, 3.17**.
    gh attestation verify ButtercuPQ-*.AppImage --repo still-coding/buttercupq-desktop
    gh attestation verify ButtercuPQ-*-installer.exe --repo still-coding/buttercupq-desktop
    ```
-5. Check the APK: `sha256sum buttercupq-v2.10.0-pq.apk` matches `SHA256SUMS`.
-   For the React Native 0.89 build before it is tagged, take the APK of the latest
-   green `master` run (`gh run list -R still-coding/buttercupq-mobile -b master`,
-   then `gh run download <id> -R still-coding/buttercupq-mobile -n buttercupq-apk`).
-   CI prints its signer: SHA-256 `5d2e09fe…e8f3`, as for the releases.
+5. Check the APK: `sha256sum buttercupq-v2.11.0-pq.apk` matches `SHA256SUMS`, and its signer is
+   SHA-256 `5d2e09fe…e8f3` (`apksigner verify --print-certs`, or shown in the CI log).
 6. Add an OTP code to the test vault (desktop), for 1.8, 3.8 and 3.11. Use this
    public test secret, never a real account's:
    `otpauth://totp/ButtercuPQ:test?secret=JBSWY3DPEHPK3PXP&issuer=ButtercuPQ`
@@ -88,7 +84,7 @@ Most important: **1.0, 1.2, 2.1, 2.4, 3.1, 3.5, 3.7, 3.13, 3.15, 3.17**.
 | 3.11 | Codes screen | OTP codes show and refresh |
 | 3.12 | Walk all screens (home, vault, entry, edit, settings, about, back) | No crashes or broken navigation (first device run on navigation 7) |
 
-### 3a. React Native 0.89 build (first device run)
+### 3a. v2.11.0-pq: React Native 0.89 (first device run)
 
 Mobile moved from React Native 0.72 to 0.89: New Architecture, React 19, Android 15+
 edge-to-edge, BouncyCastle 1.87 from Maven (SpongyCastle removed), new versions of every
@@ -107,6 +103,7 @@ native library. Run 3.1–3.12 with this build too, then:
 | 3.21 | Autofill a login page in Chrome or Firefox | The logins screen says "<browser> (package) asks for <site>" and lists that site's logins |
 | 3.22 | Autofill a login in a non-browser app | It says the app (with its package name) asks, matches no site, and you search for the login; filling works |
 | 3.23 | Autofill, then leave the phone until the app's auto-lock time passes; open ButtercuPQ | The vault is locked: using autofill in between doesn't keep it unlocked |
+| 3.24 | After installing over 2.10.0-pq: fingerprint unlock and autofill of a vault set up before | Both still work (their stored data moved to the new Keystore store on first use) |
 
 ## 4. Across devices
 
