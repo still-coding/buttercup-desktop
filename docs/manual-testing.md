@@ -56,6 +56,7 @@ Most important: **1.0, 1.2, 2.1, 2.4, 3.1, 3.5, 3.7, 3.13, 3.15, 3.17**.
 | 1.9 | Test vault: Vault settings → Format → Upgrade | Text says Format C opens only in ButtercuPQ (2.9.0-pq or later) and Standard "also opens on phones"; upgrade works, backup path shown |
 | 1.10 | Add vault | Only local file and Dropbox (no Google Drive, no WebDAV) |
 | 1.11 | Add a Dropbox vault with a new sign-in | Browser page says "return to ButtercuPQ"; vault opens |
+| 1.12 | Linux, auto clear on (Settings): copy a password, quit ButtercuPQ at once (tray → Quit) | After quitting, pasting gives nothing: the password does not outlive the app |
 
 ## 2. Desktop, Windows (installer)
 
@@ -103,6 +104,9 @@ native library. Run 3.1–3.12 with this build too, then:
 | 3.18 | Open and close prompts, menus, the password generator; swipe back | Animations and gestures smooth, no freezes (Reanimated 4, gesture-handler 2.33) |
 | 3.19 | Turn the phone sideways on a vault and an entry | Content not cut off by the camera cutout |
 | 3.20 | Add a new local vault (file) and a new Dropbox vault | Both work (file access moved to @dr.pogodin/react-native-fs) |
+| 3.21 | Autofill a login page in Chrome or Firefox | The logins screen says "<browser> (package) asks for <site>" and lists that site's logins |
+| 3.22 | Autofill a login in a non-browser app | It says the app (with its package name) asks, matches no site, and you search for the login; filling works |
+| 3.23 | Autofill, then leave the phone until the app's auto-lock time passes; open ButtercuPQ | The vault is locked: using autofill in between doesn't keep it unlocked |
 
 ## 4. Across devices
 

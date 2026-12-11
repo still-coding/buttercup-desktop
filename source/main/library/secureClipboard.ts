@@ -155,15 +155,20 @@ function runWl(exe: string, args: Array<string>, input?: string): Promise<string
  */
 let usedWayland = false;
 
-export async function readClipboardText(): Promise<string> {
+/**
+ * The clipboard's text, or null when it can't be read (callers clearing a
+ * secret must then clear anyway: security review 2026-12-11, finding 5).
+ */
+export async function readClipboardText(): Promise<string | null> {
     if (usedWayland && wlCopySensitive) {
+        const wlPaste = path.join(path.dirname(wlCopySensitive), "wl-paste");
+        if (!existsSync(wlPaste)) return null;
         try {
-            return await runWl(path.join(path.dirname(wlCopySensitive), "wl-paste"), [
-                "--no-newline"
-            ]);
+            return await runWl(wlPaste, ["--no-newline"]);
         } catch (err) {
-            // Empty clipboard: wl-paste exits with an error
-            return "";
+            // An empty clipboard also lands here (wl-paste exits with an
+            // error): clearing it again does no harm
+            return null;
         }
     }
     return clipboard.readText();
