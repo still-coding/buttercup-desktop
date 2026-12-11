@@ -1,6 +1,6 @@
 {
   "name": "buttercupq-desktop",
-  "version": "2.32.2",
+  "version": "2.32.3",
   "description": "ButtercuPQ Password Manager",
   "main": "build/main/index.js",
   "scripts": {

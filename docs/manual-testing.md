@@ -1,6 +1,6 @@
 # ButtercuPQ manual test plan
 
-For release drafts before publishing. Current: desktop **v2.32.2**, mobile **v2.10.0-pq**; next mobile: **React Native 0.89 build** from
+For release drafts before publishing. Current: desktop **v2.32.3**, mobile **v2.10.0-pq**; next mobile: **React Native 0.89 build** from
 mobile `master` (to be tagged v2.11.0-pq after this test).
 About 45–60 minutes. Report failures with the test number, a screenshot and the log:
 
