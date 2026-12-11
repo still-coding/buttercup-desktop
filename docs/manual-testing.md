@@ -1,13 +1,14 @@
 # ButtercuPQ manual test plan
 
-For release drafts before publishing. Current: desktop **v2.32.2**, mobile **v2.10.0-pq**.
+For release drafts before publishing. Current: desktop **v2.32.2**, mobile **v2.10.0-pq**; next mobile: **React Native 0.89 build** from
+mobile `master` (to be tagged v2.11.0-pq after this test).
 About 45–60 minutes. Report failures with the test number, a screenshot and the log:
 
 - Linux: `~/.local/state/Buttercup-nodejs/buttercup-desktop.log`
 - Windows: `%LOCALAPPDATA%\Buttercup-nodejs\Log\buttercup-desktop.log`
 - Android: the error text on screen
 
-Most important: **1.0, 1.2, 2.1, 2.4, 3.1, 3.5, 3.7**.
+Most important: **1.0, 1.2, 2.1, 2.4, 3.1, 3.5, 3.7, 3.13, 3.15, 3.17**.
 
 ## 0. Preparation
 
@@ -20,6 +21,10 @@ Most important: **1.0, 1.2, 2.1, 2.4, 3.1, 3.5, 3.7**.
    gh attestation verify ButtercuPQ-*-installer.exe --repo still-coding/buttercupq-desktop
    ```
 5. Check the APK: `sha256sum buttercupq-v2.10.0-pq.apk` matches `SHA256SUMS`.
+   For the React Native 0.89 build before it is tagged, take the APK of the latest
+   green `master` run (`gh run list -R still-coding/buttercupq-mobile -b master`,
+   then `gh run download <id> -R still-coding/buttercupq-mobile -n buttercupq-apk`).
+   CI prints its signer: SHA-256 `5d2e09fe…e8f3`, as for the releases.
 6. Add an OTP code to the test vault (desktop), for 1.8, 3.8 and 3.11. Use this
    public test secret, never a real account's:
    `otpauth://totp/ButtercuPQ:test?secret=JBSWY3DPEHPK3PXP&issuer=ButtercuPQ`
@@ -81,6 +86,23 @@ Most important: **1.0, 1.2, 2.1, 2.4, 3.1, 3.5, 3.7**.
 | 3.10 | App switcher, screenshot inside a vault | Preview blank; screenshot blocked |
 | 3.11 | Codes screen | OTP codes show and refresh |
 | 3.12 | Walk all screens (home, vault, entry, edit, settings, about, back) | No crashes or broken navigation (first device run on navigation 7) |
+
+### 3a. React Native 0.89 build (first device run)
+
+Mobile moved from React Native 0.72 to 0.89: New Architecture, React 19, Android 15+
+edge-to-edge, BouncyCastle 1.87 from Maven (SpongyCastle removed), new versions of every
+native library. Run 3.1–3.12 with this build too, then:
+
+| # | Do | Expect |
+|---|----|--------|
+| 3.13 | Install over the current Buttercup PQ, open the app | Same vaults, settings and biometric unlock as before (nothing to re-add) |
+| 3.14 | Unlock a Format B vault with the password, edit an entry, save, lock, unlock again | Works; the change is kept (crypto now on BouncyCastle 1.87) |
+| 3.15 | Status bar and navigation bar on every screen, light and dark theme | Nothing under the bars: top bar below the status bar, bottom tabs above the navigation bar (gesture and 3-button navigation if you can switch) |
+| 3.16 | Type in: add vault, edit entry, password prompt, search, password generator | The field you type in stays visible above the keyboard |
+| 3.17 | Autofill (3.8) with the app **closed**, then with a vault **unlocked** in the app, then after the app sat in the background | Fills each time; returns to the site/app after choosing. Note whether it asks to unlock when the app already has the vault unlocked (autofill now runs inside the app's single React instance) |
+| 3.18 | Open and close prompts, menus, the password generator; swipe back | Animations and gestures smooth, no freezes (Reanimated 4, gesture-handler 2.33) |
+| 3.19 | Turn the phone sideways on a vault and an entry | Content not cut off by the camera cutout |
+| 3.20 | Add a new local vault (file) and a new Dropbox vault | Both work (file access moved to @dr.pogodin/react-native-fs) |
 
 ## 4. Across devices
 
