@@ -1,6 +1,6 @@
 {
   "name": "buttercupq-desktop",
-  "version": "2.32.3",
+  "version": "2.32.4",
   "description": "ButtercuPQ Password Manager",
   "main": "build/main/index.js",
   "scripts": {
@@ -220,7 +220,7 @@
     "@buttercup/exporter": "^1.1.0",
     "@buttercup/file-interface": "^3.0.1",
     "@buttercup/importer": "^3.1.0",
-    "buttercup": "npm:@still-coding/buttercupq@^9.0.1",
+    "buttercup": "npm:@still-coding/buttercupq@^9.0.2",
     "debounce": "^1.2.1",
     "env-paths": "^2.2.1",
     "eventemitter3": "^4.0.7",
@@ -297,7 +297,7 @@
     "electron@45.6.1": true
   },
   "overrides": {
-    "buttercup": "npm:@still-coding/buttercupq@^9.0.1",
+    "buttercup": "npm:@still-coding/buttercupq@^9.0.2",
     "xml2js": "^0.6.2",
     "minimatch@>=11.0.0 <11.0.12": "11.0.12",
     "csv-parse": "7.0.3",

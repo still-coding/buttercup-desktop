@@ -1,6 +1,6 @@
 # ButtercuPQ manual test plan
 
-For release drafts before publishing. Current: desktop **v2.32.3**, mobile **v2.11.0-pq**, core **9.0.2**.
+For release drafts before publishing. Current: desktop **v2.32.4**, mobile **v2.11.1-pq**, core **9.0.2**.
 About 45–60 minutes. Report failures with the test number, a screenshot and the log:
 
 - Linux: `~/.local/state/Buttercup-nodejs/buttercup-desktop.log`
