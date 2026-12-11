@@ -4,6 +4,7 @@ import "./ipc";
 import { initialise } from "./services/init";
 import { openMainWindow } from "./services/windows";
 import { getConfigValue } from "./services/config";
+import { clearClipboardOnQuit } from "./services/autoClearClipboard";
 import { shouldShowMainWindow, wasAutostarted } from "./services/arguments";
 import { logErr, logInfo } from "./library/log";
 import { LEGACY_PROTOCOL } from "./symbols";
@@ -37,6 +38,18 @@ if (!lock) {
 
 app.on("window-all-closed", () => {
     // Subscribing prevents the default quit behaviour
+});
+
+// Clear a copied secret before exiting (security review 2026-12-11, finding 6)
+let quitCleanupDone = false;
+app.on("before-quit", (event) => {
+    if (quitCleanupDone || !lock) return;
+    quitCleanupDone = true;
+    event.preventDefault();
+    const giveUp = new Promise<void>((resolve) => setTimeout(resolve, 5000));
+    Promise.race([clearClipboardOnQuit(), giveUp])
+        .catch((err) => logErr("Failed clearing the clipboard on quit", err))
+        .finally(() => app.quit());
 });
 
 app.on("activate", () => {
